@@ -59,6 +59,9 @@ cd frontend
 # Start dev server
 pnpm dev
 
+# Start dev server without a backend
+pnpm dev:mock
+
 # Production build
 pnpm build
 
@@ -70,6 +73,41 @@ pnpm fmt:check
 pnpm lint:fix
 pnpm fmt
 ```
+
+### Frontend without a backend
+
+`pnpm dev:mock` starts the dev server with a mock backend in place of the real one, so neither the panel, a database, nor Wings has to run:
+
+```bash
+cd frontend
+pnpm dev:mock
+```
+
+Log in with the password `password`. Every one-time code is `123456`, and emails are printed to the terminal.
+
+| User      | What it is for                                                             |
+| --------- | -------------------------------------------------------------------------- |
+| `admin`   | Administrator that owns most servers                                       |
+| `alex`    | Regular user with an own server, one as a subuser and one through a team   |
+| `support` | User whose role grants read-only access to parts of the admin area         |
+| `banned`  | Suspended user                                                             |
+
+- All state lives in memory. It is back to the seed data in `vite-plugins/mock-backend/seed/` whenever the dev server restarts, logins survive that.
+- `crash` as a console command makes the server crash. "Creative Build" asks to accept the EULA when it starts.
+- To get to the setup wizard, run this in the browser console while logged in as `admin`, then reload. Finishing the wizard leads back to the panel.
+
+  ```js
+  await fetch('/api/admin/settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ oobe_step: 'configuration' }),
+  });
+  ```
+
+- Input is validated less strictly than by the real backend. Permissions are read from `backend/src/routes/api`, the few that depend on the content of a request are not all checked. Test against the real one before you rely on either. xz, bzip2, lz4, lzip and 7z archives contain a plain tar.
+- The mock is only loaded by `dev:mock`. `pnpm dev` and production builds never include it.
+
+A new endpoint belongs into the matching file in `vite-plugins/mock-backend/routes/`. Requests without one fail with `404 route not found`. `pnpm test:mock` lists the calls in `src` that have no endpoint yet, and checks that the mock has none the backend lacks.
 
 ### Rule validator WASM
 

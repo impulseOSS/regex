@@ -56,7 +56,7 @@ export default defineConfig(({ mode }) => ({
     iconReplacements(),
     bootSpinner(),
     themeBoot(),
-    extensionVariables(),
+    mode !== 'mock' && extensionVariables(),
     viteStaticCopy({
       targets: [
         {
@@ -75,6 +75,8 @@ export default defineConfig(({ mode }) => ({
       ignoreAssets: /^assets\/(editor|css|html|json|ts)\.worker-/,
     }),
     mode === 'ci' && precompressAssets(),
+    // last, like the proxy it stands in for
+    mode === 'mock' && import('./vite-plugins/mock-backend/index.ts').then(({ mockBackend }) => mockBackend()),
   ],
   optimizeDeps: {
     include: [
