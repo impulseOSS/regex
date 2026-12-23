@@ -101,8 +101,14 @@ function mergeAllTranslations(translationDirs: string[], language: string): Reco
 }
 
 export function translationsPlugin(): Plugin {
+  let serving = false;
+
   return {
     name: 'translations',
+
+    configResolved(config) {
+      serving = config.command === 'serve';
+    },
 
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -126,6 +132,9 @@ export function translationsPlugin(): Plugin {
     },
 
     closeBundle() {
+      // vite also runs this when the dev server closes or restarts, where there is no output directory
+      if (serving) return;
+
       const outDir = path.resolve(import.meta.dirname, '..', 'dist/translations');
       const dirs = discoverTranslationDirs();
       const languages = discoverAllLanguages(dirs);
