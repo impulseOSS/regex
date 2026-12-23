@@ -1,6 +1,5 @@
 import { faCloudDownload, faDatabase, faMemory, faMicrochip, faUserLarge } from '@fortawesome/free-solid-svg-icons';
 import { faChartBar } from '@fortawesome/free-solid-svg-icons/faChartBar';
-import { Stat } from '@mantine/core';
 import { ReactNode, useMemo, useState } from 'react';
 import { z } from 'zod';
 import ChartBlock from '@/elements/charts/ChartBlock.tsx';
@@ -54,15 +53,16 @@ function ResourceStat({
   children?: ReactNode;
 }) {
   return (
-    <Stat
-      size='xs'
-      className='flex-1'
-      classNames={{ body: 'flex-1 items-center text-center md:items-end md:text-right' }}
-    >
-      <Stat.Label>{label}</Stat.Label>
-      {value !== undefined && <Stat.Value suffix={suffix}>{value}</Stat.Value>}
+    <div className='flex flex-1 flex-col items-center text-center md:items-end md:text-right'>
+      <div className='text-xs font-medium tracking-wide text-muted-foreground uppercase'>{label}</div>
+      {value !== undefined && (
+        <div className='text-xl leading-tight font-semibold'>
+          {value}
+          {suffix !== undefined && suffix !== null && <span className='ml-1 text-sm font-normal text-muted-foreground'>{suffix}</span>}
+        </div>
+      )}
       {children}
-    </Stat>
+    </div>
   );
 }
 
@@ -200,7 +200,7 @@ export default function SystemStatistics({ wsPath, labels }: { wsPath: string; l
                   <div className='flex flex-col items-center md:items-end gap-1 text-sm'>
                     <ChartLegend series={network.series} />
                   </div>
-                  <p className='flex gap-3 text-xs text-(--mantine-color-dimmed)'>
+                  <p className='flex gap-3 text-xs text-muted-foreground'>
                     <span>{labels.networkIn(bytesToString(stats.network.received))}</span>
                     <span>{labels.networkOut(bytesToString(stats.network.sent))}</span>
                   </p>

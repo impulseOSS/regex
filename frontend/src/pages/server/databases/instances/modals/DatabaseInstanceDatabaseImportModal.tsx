@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { z } from 'zod';
@@ -89,7 +89,7 @@ export default function DatabaseInstanceDatabaseImportModal({ instance, database
           label={t('pages.server.databases.instance.databases.modal.importDatabase.form.file', {})}
           accept={databaseAgentTypeDumpExtensionMapping[instance.type]}
           value={file}
-          onChange={setFile}
+          onChange={(files) => setFile(Array.isArray(files) ? (files[0] ?? null) : files)}
           clearable
         />
 

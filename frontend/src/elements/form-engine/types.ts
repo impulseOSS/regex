@@ -1,18 +1,14 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import type { ZodType } from 'zod';
-import {
-  AutocompleteProps,
-  CheckboxProps,
-  ColorInputProps,
-  MultiSelectProps,
-  NumberInputProps,
-  SelectProps,
-  SwitchProps,
-  TextareaProps,
-  TextInputProps,
-} from '@mantine/core';
-import { DateTimePickerProps } from '@mantine/dates';
-import { UseFormReturnType } from '@mantine/form';
+import type { AutocompleteProps } from '@/elements/input/Autocomplete.tsx';
+import type { CheckboxProps } from '@/elements/input/Checkbox.tsx';
+import type { ColorInputProps } from '@/elements/input/ColorInput.tsx';
+import type { DateTimePickerProps } from '@/elements/input/DateTimePicker.tsx';
+import type { NumberInputProps } from '@/elements/input/NumberInput.tsx';
+import type { SwitchProps } from '@/elements/input/Switch.tsx';
+import type { TextAreaProps } from '@/elements/input/TextArea.tsx';
+import type { TextInputProps } from '@/elements/input/TextInput.tsx';
+import type { UseFormReturnType } from '@/lib/form.ts';
 import { ReactNode } from 'react';
 import type { IconLike } from '@/elements/data-display/Icon.tsx';
 import type { MultiSelectProps as WrappedMultiSelectProps } from '@/elements/input/MultiSelect.tsx';
@@ -73,7 +69,7 @@ export interface SecretFieldDef<T extends Record<string, unknown>> extends BaseF
 export interface TextAreaFieldDef<T extends Record<string, unknown>> extends BaseFieldDef<T> {
   type: 'textarea';
   rows?: number;
-  props?: Partial<TextareaProps>;
+  props?: Partial<TextAreaProps>;
 }
 
 export interface NumberFieldDef<T extends Record<string, unknown>> extends BaseFieldDef<T> {
@@ -106,7 +102,7 @@ export interface MultiSelectFieldDef<T extends Record<string, unknown>> extends 
 export interface MultiSelectGroupFieldDef<T extends Record<string, unknown>> extends BaseFieldDef<T> {
   type: 'multiselectgroup';
   data: { group: LazyString; items: FieldOption[] }[];
-  props?: Partial<Omit<MultiSelectProps, 'data' | 'value' | 'onChange'>>;
+  props?: Partial<Omit<WrappedMultiSelectProps, 'data' | 'value' | 'onChange'>>;
 }
 
 export interface DateFieldDef<T extends Record<string, unknown>> extends BaseFieldDef<T> {
@@ -148,7 +144,7 @@ export interface SizeFieldDef<T extends Record<string, unknown>> extends BaseFie
 
 export interface TimezoneFieldDef<T extends Record<string, unknown>> extends BaseFieldDef<T> {
   type: 'timezone';
-  props?: Partial<SelectProps>;
+  props?: Partial<WrappedSelectProps>;
 }
 
 export interface LocalizedTextFieldDef<T extends Record<string, unknown>> extends BaseFieldDef<T> {

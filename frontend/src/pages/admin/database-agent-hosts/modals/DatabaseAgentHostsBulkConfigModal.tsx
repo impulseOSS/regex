@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import updateDatabaseAgentHostsConfig from '@/api/admin/database-agent-hosts/updateDatabaseAgentHostsConfig.ts';
 import BulkYamlConfigModal from '@/elements/modals/BulkYamlConfigModal.tsx';

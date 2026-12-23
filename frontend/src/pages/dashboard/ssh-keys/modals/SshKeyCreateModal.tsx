@@ -1,6 +1,6 @@
 import { faUpload } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { ChangeEvent, useRef } from 'react';
 import { z } from 'zod';
 import createSshKey from '@/api/me/ssh-keys/createSshKey.ts';

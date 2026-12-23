@@ -1,7 +1,7 @@
 import { faMagnifyingGlass, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Input, SimpleGrid } from '@mantine/core';
-import { useDebouncedValue } from '@mantine/hooks';
+import { useDebouncedValue } from '@/lib/hooks.ts';
+import { InputWrapper } from '@/elements/input/InputWrapper.tsx';
 import { useQuery } from '@tanstack/react-query';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { makeComponentHookable } from 'shared';
@@ -93,9 +93,9 @@ function IconInput({ label, description, value, onChange, fallback, size = 'sm',
   };
 
   return (
-    <Input.Wrapper label={label} description={description} error={error} size={size}>
+    <InputWrapper label={label} description={description} error={error} size={size}>
       <div>
-        <Popover opened={opened} onChange={setOpened} width={360} position='bottom-start' shadow='md' withinPortal>
+        <Popover opened={opened} onChange={setOpened} position='bottom-start' withinPortal>
           <Popover.Target>
             <Tooltip label={selected ?? t('common.elements.iconInput.defaultIcon', {})} withArrow disabled={opened}>
               <ActionIcon
@@ -109,7 +109,7 @@ function IconInput({ label, description, value, onChange, fallback, size = 'sm',
               </ActionIcon>
             </Tooltip>
           </Popover.Target>
-          <Popover.Dropdown>
+          <Popover.Dropdown w={360}>
             <Stack gap='xs'>
               <TextInput
                 size='xs'
@@ -127,7 +127,7 @@ function IconInput({ label, description, value, onChange, fallback, size = 'sm',
                   {t('common.elements.iconInput.noResults', {})}
                 </Text>
               ) : (
-                <SimpleGrid cols={8} spacing={4} verticalSpacing={4} className='max-h-64 overflow-y-auto'>
+                <div className='grid max-h-64 grid-cols-8 gap-1 overflow-y-auto'>
                   {results.slice(0, MAX_RESULTS).map((identifier) => {
                     const [width, height, path] = manifest[identifier];
 
@@ -143,7 +143,7 @@ function IconInput({ label, description, value, onChange, fallback, size = 'sm',
                       </ActionIcon>
                     );
                   })}
-                </SimpleGrid>
+                </div>
               )}
 
               {results.length > MAX_RESULTS && (
@@ -167,7 +167,7 @@ function IconInput({ label, description, value, onChange, fallback, size = 'sm',
           </Popover.Dropdown>
         </Popover>
       </div>
-    </Input.Wrapper>
+    </InputWrapper>
   );
 }
 

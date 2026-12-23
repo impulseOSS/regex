@@ -1,5 +1,6 @@
 import type { z } from 'zod';
-import { MantineColor, Stat } from '@mantine/core';
+import { MantineColor } from '@/lib/styleProps.ts';
+import Stat from '@/elements/data-display/Stat.tsx';
 import type { backupStatsByPeriodSchema } from '@/api/admin/stats/getBackupStats.ts';
 import TitleCard from '@/elements/data-display/TitleCard.tsx';
 import { bytesToString } from '@/lib/format/size.ts';

@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import createBackup from '@/api/server/backups/createBackup.ts';

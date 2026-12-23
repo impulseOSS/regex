@@ -1,7 +1,6 @@
 import { faExclamationTriangle, faKey } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useForm } from '@mantine/form';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useForm, zodResolver } from '@/lib/form.ts';
 import { AnimatePresence } from 'motion/react';
 import { ReactNode, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
@@ -104,7 +103,7 @@ function ReauthenticationFlow({ level, onConfirmed }: ReauthenticationFlowProps)
       password: '',
     },
     ...liveValidation,
-    validate: zod4Resolver(authReauthenticationPasswordSchema),
+    validate: zodResolver(authReauthenticationPasswordSchema),
   });
 
   const codeForm = useForm({
@@ -112,7 +111,7 @@ function ReauthenticationFlow({ level, onConfirmed }: ReauthenticationFlowProps)
       code: '',
     },
     ...liveValidation,
-    validate: zod4Resolver(authTotpSchema),
+    validate: zodResolver(authTotpSchema),
   });
 
   const fail = (message: string) => {
@@ -297,7 +296,7 @@ function ReauthenticationFlow({ level, onConfirmed }: ReauthenticationFlowProps)
   );
 
   return (
-    <div className='flex flex-col gap-(--mantine-spacing-md)'>
+    <div className='flex flex-col gap-4'>
       <div className='flex items-center gap-3'>
         <Avatar size={48} src={user?.avatar} name={user?.username} />
         <div className='flex flex-col min-w-0'>
@@ -338,7 +337,7 @@ function ReauthenticationFlow({ level, onConfirmed }: ReauthenticationFlowProps)
           <HiddenUsernameInput username={user?.username ?? ''} />
           <AnimatedHeight>
             <StepTransition stepKey={view ?? 'none'} direction={direction}>
-              <div className='flex flex-col gap-(--mantine-spacing-md)'>
+              <div className='flex flex-col gap-4'>
                 {view === 'password' ? (
                   <>
                     <StepItem>

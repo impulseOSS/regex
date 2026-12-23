@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import getMounts from '@/api/admin/mounts/getMounts.ts';
 import createEggMount from '@/api/admin/nests/eggs/mounts/createEggMount.ts';

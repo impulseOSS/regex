@@ -1,5 +1,6 @@
-import { Input, ModalProps } from '@mantine/core';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { Input } from '@/elements/input/InputWrapper.tsx';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import Button from '@/elements/buttons/Button.tsx';

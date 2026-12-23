@@ -7,7 +7,13 @@ import {
   faX,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Checkbox, Group, Input, Menu, Stack, Text, Title } from '@mantine/core';
+import Checkbox from '@/elements/input/Checkbox.tsx';
+import Group from '@/elements/layout/Group.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import Text from '@/elements/typography/Text.tsx';
+import Title from '@/elements/typography/Title.tsx';
+import Menu from '@/elements/overlays/Menu.tsx';
+import { cn } from '@/lib/utils.ts';
 import { useCallback, useMemo, useState } from 'react';
 import { z } from 'zod';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
@@ -167,7 +173,7 @@ export default function PermissionSelector({
         ) : (
           <div className='space-y-1'>
             {sortedSelectedPermissions.map((permission) => (
-              <Card key={permission} className='border border-(--mantine-color-default-border)' padding='xs'>
+              <Card key={permission} className='border border-border' padding='xs'>
                 <Group justify='space-between'>
                   <span className='text-sm font-mono'>{permission}</span>
                   <ActionIcon color='red' variant='light' onClick={() => togglePermission(permission)}>
@@ -192,13 +198,13 @@ export default function PermissionSelector({
         >
           {t('common.button.deselectAll', {})}
         </Button>
-        <Menu shadow='md' width={200} position='top-end'>
+        <Menu position='top-end'>
           <Menu.Target>
             <ActionIcon size='input-sm' className='ml-2'>
               <FontAwesomeIcon icon={faClipboard} />
             </ActionIcon>
           </Menu.Target>
-          <Menu.Dropdown>
+          <Menu.Dropdown w={200}>
             <Menu.Item
               leftSection={<FontAwesomeIcon icon={faClipboard} />}
               onClick={() => handleRawCopyToClipboard(sortedSelectedPermissions.join('\n'), addToast)}
@@ -231,7 +237,12 @@ export default function PermissionSelector({
 
   return (
     <Stack gap={0} className={className}>
-      {label && <Input.Label required={withAsterisk}>{label}</Input.Label>}
+      {label && (
+        <label className='mb-1.5 block text-sm font-medium'>
+          {label}
+          {withAsterisk && <span className='ml-0.5 text-destructive'>*</span>}
+        </label>
+      )}
 
       <div className='flex flex-col lg:flex-row lg:items-start gap-6'>
         <div className='flex-1 space-y-4 min-w-0'>
@@ -283,23 +294,21 @@ export default function PermissionSelector({
                         const isSelected = selectedPermissions.includes(permissionKey);
 
                         return (
-                          <Checkbox.Card
+                          <div
                             key={permission}
-                            checked={isSelected}
-                            onChange={() => togglePermission(permissionKey)}
-                            color={isSelected ? 'green' : ''}
-                            bd='0'
+                            className={cn(
+                              'rounded-md border p-3 transition-colors',
+                              isSelected ? 'border-green-500/60 bg-green-500/5' : 'border-border hover:bg-accent/50',
+                            )}
                           >
-                            <Group wrap='nowrap' align='flex-start'>
-                              <Checkbox.Indicator />
-                              <div>
-                                <Text>{permission.charAt(0).toUpperCase() + permission.slice(1)}</Text>
-                                <Text className='mt-1' size='xs' c='dimmed'>
-                                  {permDescription}
-                                </Text>
-                              </div>
-                            </Group>
-                          </Checkbox.Card>
+                            <Checkbox
+                              checked={isSelected}
+                              onChange={() => togglePermission(permissionKey)}
+                              color={isSelected ? 'green' : undefined}
+                              label={permission.charAt(0).toUpperCase() + permission.slice(1)}
+                              description={permDescription}
+                            />
+                          </div>
                         );
                       })}
                     </div>

@@ -1,4 +1,6 @@
-import { Table, Text, Title, TitleOrder } from '@mantine/core';
+import { TableBody, TableHead, TableRow, TableData } from '@/elements/data-display/Table.tsx';
+import Text from '@/elements/typography/Text.tsx';
+import Title, { type TitleOrder } from '@/elements/typography/Title.tsx';
 import { Fragment, ReactNode, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Markdown, { Components, ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -114,15 +116,15 @@ export const markdownComponents: Components = {
     <Code block={/language-/.test(className ?? '') || String(children).includes('\n')}>{children}</Code>
   ),
   table: ({ children }) => (
-    <Table withTableBorder withColumnBorders>
+    <table className='w-full border-collapse border border-border [&_td]:border [&_td]:border-border [&_th]:border [&_th]:border-border'>
       {children}
-    </Table>
+    </table>
   ),
-  thead: ({ children }) => <Table.Thead>{children}</Table.Thead>,
-  tbody: ({ children }) => <Table.Tbody>{children}</Table.Tbody>,
-  tr: ({ children }) => <Table.Tr>{children}</Table.Tr>,
-  th: ({ children }) => <Table.Th>{children}</Table.Th>,
-  td: ({ children }) => <Table.Td>{children}</Table.Td>,
+  thead: ({ children }) => <TableHead>{children}</TableHead>,
+  tbody: ({ children }) => <TableBody>{children}</TableBody>,
+  tr: ({ children }) => <TableRow>{children}</TableRow>,
+  th: ({ children }) => <td>{children}</td>,
+  td: ({ children }) => <TableData>{children}</TableData>,
   strong: ({ children }) => (
     <Text component='span' fw={700} inherit>
       {children}

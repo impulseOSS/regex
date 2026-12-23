@@ -1,6 +1,6 @@
 import { faArrowsLeftRight, faCodeCompare, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { DrawerProps } from '@mantine/core';
+import { type DrawerProps } from '@/elements/overlays/Drawer.tsx';
 import { useState } from 'react';
 import { createSearchParams, useNavigate } from 'react-router';
 import { z } from 'zod';
@@ -171,13 +171,13 @@ export default function FileRevisionsDrawer({
 
   const handleCompare = onCompare
     ? (revisionId: number, previousRevisionId?: number) => {
-        onCompare(revisionId, previousRevisionId);
-        onClose();
+        onCompare?.(revisionId, previousRevisionId);
+        onClose?.();
       }
     : undefined;
   const handleRestore = (content: string) => {
-    onRestore(content);
-    onClose();
+    onRestore?.(content);
+    onClose?.();
   };
 
   return (

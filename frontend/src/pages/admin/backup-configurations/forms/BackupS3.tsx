@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import { type FieldDef, FormEngine } from '@/elements/form-engine/index.ts';
 import { compressionTypeLabelMapping } from '@/lib/enums.ts';

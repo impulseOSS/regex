@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQuery } from '@tanstack/react-query';
 import { join, resolve } from 'pathe';
 import { useEffect, useState } from 'react';
@@ -254,7 +254,7 @@ export default function FileCopyRemoteModal({ files, ...props }: Props) {
         ...current,
         ...groupServers.filter((s) => !current.some((d) => d.uuid === s.uuid)),
       ]);
-      form.setFieldValue('destinationServers', (current) => [
+      form.setFieldValue('destinationServers', (current: any) => [
         ...new Set([...current, ...groupServers.map((s) => s.uuid)]),
       ]);
     } catch (err) {

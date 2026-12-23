@@ -1,19 +1,19 @@
-import { NumberFormatter, Skeleton } from '@mantine/core';
+const numberFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 20 });
 import { ReactNode } from 'react';
 import ScrollingText from '@/elements/ScrollingText.tsx';
 
 export default function StatTileValue({ value, loading }: { value: ReactNode; loading?: boolean }) {
   if (loading) {
     return (
-      <Skeleton width='3.5em' flex='none'>
+      <span className='inline-block w-[3.5em] animate-pulse rounded bg-muted' aria-busy='true'>
         <span aria-hidden='true'>0000</span>
-      </Skeleton>
+      </span>
     );
   }
 
   return (
     <ScrollingText>
-      {typeof value === 'number' ? <NumberFormatter value={value} thousandSeparator /> : value}
+      {typeof value === 'number' ? numberFormatter.format(value) : value}
     </ScrollingText>
   );
 }

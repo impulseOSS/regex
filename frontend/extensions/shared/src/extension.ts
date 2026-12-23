@@ -1,4 +1,4 @@
-import { CSSVariablesResolver, createTheme, type MantineThemeOverride } from '@mantine/core';
+import { type CSSVariablesResolver, createTheme, type MantineThemeOverride } from '@/lib/mantineThemeShim.ts';
 import { merge } from 'object-deep-merge';
 import { ExtensionRegistry } from 'shared';
 import type { IconLike } from '@/elements/data-display/Icon.tsx';

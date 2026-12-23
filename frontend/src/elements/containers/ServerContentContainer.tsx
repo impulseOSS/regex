@@ -1,6 +1,7 @@
 import { faCancel } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Text, TitleOrder } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
+import type { TitleOrder } from '@/elements/typography/Title.tsx';
 import { Dispatch, ReactNode, SetStateAction, useEffect, useMemo, useState } from 'react';
 import { ContainerRegistry, makeComponentHookable } from 'shared';
 import { useShallow } from 'zustand/react/shallow';

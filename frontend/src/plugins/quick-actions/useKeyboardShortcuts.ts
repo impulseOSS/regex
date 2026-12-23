@@ -61,9 +61,7 @@ let activeWindow: Element | null = null;
 function trackActiveWindow(event: Event) {
   if (!(event.target instanceof Element)) return;
 
-  const owner =
-    event.target.closest('[id^="window_"][id$="_inner"]') ??
-    event.target.closest('[data-mantine-window]')?.querySelector('[id^="window_"][id$="_inner"]');
+  const owner = event.target.closest('[data-mantine-window]');
   if (owner) activeWindow = owner;
 }
 
@@ -71,7 +69,7 @@ document.addEventListener('pointerdown', trackActiveWindow, { capture: true });
 document.addEventListener('focusin', trackActiveWindow, { capture: true });
 
 export function isActiveWindow(windowId: number | null): boolean {
-  return activeWindow?.isConnected ? activeWindow.id === `window_${windowId}_inner` : windowId === null;
+  return activeWindow?.isConnected ? activeWindow.id === `window_${windowId}` : windowId === null;
 }
 
 interface ShortcutProvider {

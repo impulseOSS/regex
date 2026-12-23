@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -11,7 +11,7 @@ interface HasUuid {
   uuid: string;
 }
 
-interface UseResourceFormOptions<T, U extends HasUuid> {
+interface UseResourceFormOptions<T extends Record<string, any>, U extends HasUuid> {
   form: UseFormReturnType<T>;
   createFn?: () => Promise<U>;
   updateFn?: () => Promise<void>;
@@ -29,7 +29,7 @@ interface UseResourceFormReturn {
   doDelete: () => void;
 }
 
-export const useResourceForm = <T, U extends HasUuid>(options: UseResourceFormOptions<T, U>): UseResourceFormReturn => {
+export const useResourceForm = <T extends Record<string, any>, U extends HasUuid>(options: UseResourceFormOptions<T, U>): UseResourceFormReturn => {
   const { t } = useTranslations();
   const queryClient = useQueryClient();
   const { addToast } = useToast();

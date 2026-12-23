@@ -1,6 +1,7 @@
 import { faLock, faRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { TextareaProps, TextInputProps } from '@mantine/core';
+import type { TextAreaProps } from '@/elements/input/TextArea.tsx';
+import type { TextInputProps } from '@/elements/input/TextInput.tsx';
 import { ChangeEvent, forwardRef, ReactNode, Ref } from 'react';
 import { makeComponentHookable } from 'shared';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
@@ -102,7 +103,7 @@ const SecretInput = forwardRef<HTMLInputElement, SecretInputProps>(
           <TextArea
             ref={ref as unknown as Ref<HTMLTextAreaElement>}
             rows={rows}
-            {...(rest as TextareaProps)}
+            {...(rest as TextAreaProps)}
             {...valueProps}
             {...storedProps}
             leftSection={undefined}

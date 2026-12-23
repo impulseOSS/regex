@@ -1,4 +1,4 @@
-import { BadgeProps } from '@mantine/core';
+import { type BadgeProps } from '@/elements/data-display/Badge.tsx';
 import Badge from '@/elements/data-display/Badge.tsx';
 import { FileUploadState } from '@/pages/server/files/hooks/useFileUpload.ts';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';

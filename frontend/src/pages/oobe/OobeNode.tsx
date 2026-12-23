@@ -7,8 +7,8 @@ import {
   faNetworkWired,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useForm } from '@mantine/form';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useForm } from '@/lib/form.ts';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import createNodeAllocations from '@/api/admin/nodes/allocations/createNodeAllocations.ts';
@@ -80,7 +80,7 @@ export default function OobeNode({ onNext, onBack, canGoBack, skipFrom, data }: 
     const { resolved, toRemove } = resolvePorts(allocationsForm.values.ports);
 
     for (const removable of toRemove) {
-      allocationsForm.setFieldValue('ports', (p) => p.filter((r) => r !== removable));
+      allocationsForm.setFieldValue('ports', (p: any) => p.filter((r: any) => r !== removable));
     }
 
     setResolvedPorts(resolved);

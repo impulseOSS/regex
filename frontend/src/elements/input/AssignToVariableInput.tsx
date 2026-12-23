@@ -1,4 +1,4 @@
-import { TextInputProps } from '@mantine/core';
+import type { TextInputProps } from '@/elements/input/TextInput.tsx';
 import TextInput from './TextInput.tsx';
 
 interface AssignToVariableInputProps extends Omit<TextInputProps, 'value' | 'onChange'> {

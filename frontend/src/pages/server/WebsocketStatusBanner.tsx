@@ -1,5 +1,5 @@
 import { faExclamationTriangle, faTimesCircle } from '@fortawesome/free-solid-svg-icons';
-import { useCountdown } from '@mantine/hooks';
+import { useCountdown } from '@/lib/hooks.ts';
 import { useMemo } from 'react';
 import Button from '@/elements/buttons/Button.tsx';
 import Alert from '@/elements/feedback/Alert.tsx';

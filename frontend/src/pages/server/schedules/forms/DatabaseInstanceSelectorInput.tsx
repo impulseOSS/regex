@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import getDatabaseInstances from '@/api/server/databases/instances/getDatabaseInstances.ts';
 import Select from '@/elements/input/Select.tsx';

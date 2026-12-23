@@ -60,7 +60,7 @@ function Container({ children, isNormal }: LayoutProps) {
         {footerHiders === 0 && (
           <div className='my-2 ml-auto mr-4 lg:mr-6 flex flex-col items-end'>
             {serverName && (
-              <span className='text-xs text-(--mantine-color-dimmed)'>
+              <span className='text-xs text-muted-foreground'>
                 {t('elements.container.connectedTo', { name: serverName })}
               </span>
             )}

@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import attachTeamServer from '@/api/admin/teams/servers/attachTeamServer.ts';
 import getAvailableTeamServers from '@/api/admin/teams/servers/getAvailableTeamServers.ts';

@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import type { UseFormReturnType } from '@/lib/form.ts';
 import { useMemo, useRef } from 'react';
 import { useKeyboardShortcut } from '@/plugins/quick-actions/useKeyboardShortcuts.ts';
 import { CollapsibleFieldGroup } from './CollapsibleFieldGroup.tsx';

@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import duplicateLocation from '@/api/admin/locations/duplicateLocation.ts';
 import ResourceDuplicateModal from '@/elements/modals/ResourceDuplicateModal.tsx';

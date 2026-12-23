@@ -1,6 +1,5 @@
-import { FormErrors, UseFormInput, UseFormReturnType, useForm } from '@mantine/form';
+import { useForm, type FormErrors, type UseFormInput, type UseFormReturnType, zodResolver } from '@/lib/form.ts';
 import { deepmerge } from 'deepmerge-ts';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useMemo } from 'react';
 import { deepMergeZods } from 'shared';
 import { type ZodType, z } from 'zod';
@@ -43,7 +42,7 @@ export function resolveFormValidation<T, P = T>(formId: FormId, schema?: Extenda
 
 export function schemaFormOptions<T, P = T>(schema?: ExtendableSchema) {
   return {
-    validate: schema ? zod4Resolver(schema) : undefined,
+    validate: schema ? zodResolver(schema) : undefined,
     transformValues: schema ? (values: T) => schema.parse(values) as P : undefined,
   };
 }

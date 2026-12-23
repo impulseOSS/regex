@@ -1,5 +1,5 @@
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { z } from 'zod';

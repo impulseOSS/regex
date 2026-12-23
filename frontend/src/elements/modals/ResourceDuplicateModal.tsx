@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import NameFormModal from '@/elements/modals/NameFormModal.tsx';

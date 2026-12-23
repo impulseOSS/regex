@@ -1,6 +1,6 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import updateDatabaseAgentHostInstance from '@/api/admin/database-agent-hosts/updateDatabaseAgentHostInstance.ts';

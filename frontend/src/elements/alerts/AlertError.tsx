@@ -1,6 +1,5 @@
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Alert } from '@mantine/core';
+import Alert from '@/elements/feedback/Alert.tsx';
 import { makeComponentHookable } from 'shared';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 
@@ -9,7 +8,7 @@ function AlertError({ error, setError }: { error: string; setError: (error: stri
 
   return (
     <Alert
-      icon={<FontAwesomeIcon icon={faExclamationTriangle} />}
+      icon={faExclamationTriangle}
       color='red'
       title={t('common.alert.error', {})}
       onClose={() => setError('')}

@@ -1,6 +1,6 @@
 import { faEllipsis } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { MantineTransition, Menu, MenuProps } from '@mantine/core';
+import Menu, { type MenuProps } from '@/elements/overlays/Menu.tsx';
 import {
   createContext,
   type MouseEvent,
@@ -76,12 +76,6 @@ const itemIcon = (item: ContextMenuActionItem) =>
   item.loading ? <Spinner size={14} /> : item.icon ? <Icon icon={item.icon} /> : undefined;
 
 const SUBMENU_WIDTH = 300;
-
-const MENU_TRANSITION: MantineTransition = {
-  in: { opacity: 1, transform: 'scaleY(1)' },
-  out: { opacity: 0, transform: 'scaleY(0)' },
-  transitionProperty: 'transform, opacity',
-};
 
 function ContextMenuItems({
   items,
@@ -199,7 +193,6 @@ export const ContextMenuProvider = ({ children }: { children: ReactNode }) => {
         styles={{ dropdown: { minWidth: 200 } }}
         withinPortal
         closeOnClickOutside
-        transitionProps={{ transition: MENU_TRANSITION, duration: 200 }}
         {...state.menuProps}
       >
         <Menu.Target>

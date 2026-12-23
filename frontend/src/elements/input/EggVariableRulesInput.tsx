@@ -1,4 +1,3 @@
-import { Combobox, Input, Pill, PillsInput, Popover, Text, UnstyledButton, useCombobox } from '@mantine/core';
 import { ReactNode, useEffect, useId, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import Button from '@/elements/buttons/Button.tsx';
@@ -12,7 +11,12 @@ import TextArea from '@/elements/input/TextArea.tsx';
 import TextInput from '@/elements/input/TextInput.tsx';
 import Group from '@/elements/layout/Group.tsx';
 import Stack from '@/elements/layout/Stack.tsx';
+import { X } from 'lucide-react';
+import UnstyledButton from '@/elements/buttons/UnstyledButton.tsx';
+import Popover from '@/elements/overlays/Popover.tsx';
 import Tooltip from '@/elements/overlays/Tooltip.tsx';
+import Text from '@/elements/typography/Text.tsx';
+import { cn } from '@/lib/utils.ts';
 import { RuleDefinition, RuleValidator, useRuleValidator } from '@/lib/ruleValidator.ts';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 
@@ -40,7 +44,7 @@ interface Problem {
 }
 
 const VERSIONS = ['1', '2', '3', '4', '5', '6', '7', '8', 'max'];
-const MONOSPACE = { input: { fontFamily: 'var(--mantine-font-family-monospace)' } };
+const MONOSPACE = { input: { fontFamily: 'var(--font-mono)' } };
 const NO_PORTAL = { withinPortal: false };
 
 const parseRule = (rule: string): [string, string] => {
@@ -119,16 +123,17 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
   const { t } = useTranslations();
   const labelId = useId();
   const validator = useRuleValidator();
-  const combobox = useCombobox({ onDropdownClose: () => combobox.resetSelectedOption() });
 
   const [mode, setMode] = useState<Mode>('editor');
   const [draft, setDraft] = useState('');
   const [search, setSearch] = useState('');
   const [searchError, setSearchError] = useState<string | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   useEffect(() => {
-    if (search) combobox.selectFirstOption();
+    if (search) setSelectedIndex(0);
   }, [search]);
 
   if (!validator) {
@@ -202,7 +207,7 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
     if (definition && definition.arguments !== 'none') {
       setEditor({ definition, slots: [], index: null, attempted: false });
       setSearch('');
-      combobox.closeDropdown();
+      setDropdownOpen(false);
       return;
     }
 
@@ -220,7 +225,7 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
     const definition = findDefinition(validator.catalog, ruleName);
     if (!definition) return;
 
-    combobox.closeDropdown();
+    setDropdownOpen(false);
     setEditor({ definition, slots: toSlots(definition, args), index, attempted: false });
   };
 
@@ -388,17 +393,26 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
     { value: 'text', label: t('common.elements.eggVariableRulesInput.textMode', {}) },
   ];
 
+  const activeOptionValue = search.includes(':') ? search.trim() : (options[selectedIndex]?.name ?? null);
+
   return (
     <Stack gap={4}>
       <Group justify='space-between' align='center' gap='xs' wrap='nowrap'>
-        {label ? <Input.Label id={labelId}>{label}</Input.Label> : <span />}
+        {label ? (
+          <span id={labelId} className='text-sm font-medium'>
+            {label}
+          </span>
+        ) : (
+          <span />
+        )}
         <Group gap={6} wrap='nowrap' align='center'>
           {modes.map(({ value: modeValue, label: modeLabel }) => (
             <UnstyledButton key={modeValue} onClick={() => changeMode(modeValue)}>
               <Text
                 size='xs'
                 fw={mode === modeValue ? 700 : 400}
-                c={mode === modeValue ? 'var(--mantine-primary-color-filled)' : 'dimmed'}
+                c={mode === modeValue ? undefined : 'dimmed'}
+                className={mode === modeValue ? 'text-primary' : undefined}
               >
                 {modeLabel}
               </Text>
@@ -406,7 +420,7 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
           ))}
         </Group>
       </Group>
-      {description && <Input.Description>{description}</Input.Description>}
+      {description && <p className='text-sm text-muted-foreground'>{description}</p>}
 
       {mode === 'text' ? (
         <TextArea
@@ -426,114 +440,148 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
       ) : (
         <Popover
           opened={editor !== null}
-          onDismiss={() => setEditor(null)}
+          onChange={(next) => {
+            if (!next) setEditor(null);
+          }}
           position='bottom-start'
-          width='target'
-          trapFocus
-          shadow='md'
         >
           <Popover.Target>
-            <div>
-              <Combobox store={combobox} onOptionSubmit={submitOption}>
-                <Combobox.DropdownTarget>
-                  <PillsInput
-                    onClick={() => combobox.openDropdown()}
-                    error={!!error || problems.some((problem) => problem.color === 'red')}
-                  >
-                    <Pill.Group>
-                      {value.map((rule, index) => {
-                        const problem = ruleProblem(rule);
-                        const pill = (
-                          <Pill
-                            key={`${index}-${rule}`}
-                            withRemoveButton
-                            onRemove={() => removeRule(index)}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if ((e.target as HTMLElement).closest('.mantine-Pill-remove')) return;
-                              openEditor(index);
-                            }}
-                            ff='monospace'
-                            bg={problem ? `var(--mantine-color-${problem.color}-light)` : undefined}
-                            c={problem ? `var(--mantine-color-${problem.color}-light-color)` : undefined}
-                            className='cursor-pointer'
-                          >
-                            {rule}
-                          </Pill>
-                        );
+            <div className='relative'>
+              <div
+                className={cn(
+                  'flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2 py-1.5',
+                  (error || problems.some((problem) => problem.color === 'red')) && 'border-destructive',
+                )}
+                onClick={() => setDropdownOpen(true)}
+              >
+                {value.map((rule, index) => {
+                  const problem = ruleProblem(rule);
+                  const pill = (
+                    <span
+                      key={`${index}-${rule}`}
+                      className={cn(
+                        'inline-flex cursor-pointer items-center gap-1 rounded-full bg-secondary py-0.5 pr-1.5 pl-2.5 font-mono text-xs text-secondary-foreground',
+                        problem?.color === 'red' && 'bg-red-500/15 text-red-600 dark:text-red-400',
+                        problem?.color === 'orange' && 'bg-orange-500/15 text-orange-600 dark:text-orange-400',
+                      )}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openEditor(index);
+                      }}
+                    >
+                      {rule}
+                      <button
+                        type='button'
+                        aria-label={t('common.button.remove', {})}
+                        className='cursor-pointer rounded-full p-0.5 opacity-60 transition-opacity hover:opacity-100'
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removeRule(index);
+                        }}
+                      >
+                        <X className='size-3' />
+                      </button>
+                    </span>
+                  );
 
-                        return problem ? (
-                          <Tooltip key={`${index}-${rule}`} label={problem.message}>
-                            {pill}
-                          </Tooltip>
-                        ) : (
-                          pill
-                        );
-                      })}
-                      <Combobox.EventsTarget>
-                        <PillsInput.Field
-                          aria-labelledby={label ? labelId : undefined}
-                          value={search}
-                          placeholder={
-                            value.length === 0 ? t('common.elements.eggVariableRulesInput.addRule', {}) : undefined
-                          }
-                          onFocus={() => combobox.openDropdown()}
-                          onBlur={() => combobox.closeDropdown()}
-                          onChange={(e) => {
-                            setSearch(e.currentTarget.value);
-                            setSearchError(null);
-                            combobox.openDropdown();
-                            combobox.updateSelectedOptionIndex();
-                          }}
-                          onKeyDown={(e) => {
-                            // the field lives inside the egg variable form, Enter must never submit it
-                            if (e.key === 'Enter') {
-                              e.preventDefault();
-                            } else if (e.key === 'Backspace' && search === '' && value.length > 0) {
-                              e.preventDefault();
-                              removeRule(value.length - 1);
-                            }
-                          }}
-                          ff='monospace'
-                        />
-                      </Combobox.EventsTarget>
-                    </Pill.Group>
-                  </PillsInput>
-                </Combobox.DropdownTarget>
+                  return problem ? (
+                    <Tooltip key={`${index}-${rule}`} label={problem.message}>
+                      {pill}
+                    </Tooltip>
+                  ) : (
+                    pill
+                  );
+                })}
+                <input
+                  aria-labelledby={label ? labelId : undefined}
+                  className='min-w-24 flex-1 bg-transparent font-mono text-sm outline-none placeholder:text-muted-foreground'
+                  value={search}
+                  placeholder={value.length === 0 ? t('common.elements.eggVariableRulesInput.addRule', {}) : undefined}
+                  onFocus={() => setDropdownOpen(true)}
+                  onBlur={() => window.setTimeout(() => setDropdownOpen(false), 120)}
+                  onChange={(e) => {
+                    setSearch(e.currentTarget.value);
+                    setSearchError(null);
+                    setDropdownOpen(true);
+                  }}
+                  onKeyDown={(e) => {
+                    // the field lives inside the egg variable form, Enter must never submit it
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      if (dropdownOpen && activeOptionValue) submitOption(activeOptionValue);
+                    } else if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      setDropdownOpen(true);
+                      setSelectedIndex((current) => (options.length > 0 ? (current + 1) % options.length : 0));
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault();
+                      setDropdownOpen(true);
+                      setSelectedIndex((current) =>
+                        options.length > 0 ? (current - 1 + options.length) % options.length : 0,
+                      );
+                    } else if (e.key === 'Escape') {
+                      setDropdownOpen(false);
+                    } else if (e.key === 'Backspace' && search === '' && value.length > 0) {
+                      e.preventDefault();
+                      removeRule(value.length - 1);
+                    }
+                  }}
+                />
+              </div>
 
-                <Combobox.Dropdown>
-                  <Combobox.Options mah={260} style={{ overflowY: 'auto' }}>
-                    {search.includes(':') ? (
-                      <Combobox.Option value={search.trim()}>
-                        <Text size='sm' ff='monospace'>
-                          {t('common.button.add', {})} {search.trim()}
-                        </Text>
-                      </Combobox.Option>
-                    ) : options.length === 0 ? (
-                      <Combobox.Empty>{t('elements.selectInput.noResults', {})}</Combobox.Empty>
-                    ) : (
-                      options.map((definition) => (
-                        <Combobox.Option key={definition.name} value={definition.name}>
-                          <Group justify='space-between' wrap='nowrap' gap='xs'>
-                            <Text size='sm' ff='monospace'>
-                              {definition.name}
+              {dropdownOpen && editor === null && (
+                <div className='absolute inset-x-0 top-full z-50 mt-1 max-h-65 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md'>
+                  {search.includes(':') ? (
+                    <button
+                      type='button'
+                      className='block w-full cursor-pointer rounded-sm bg-accent px-2 py-1.5 text-left text-sm'
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        submitOption(search.trim());
+                      }}
+                    >
+                      <Text size='sm' ff='monospace'>
+                        {t('common.button.add', {})} {search.trim()}
+                      </Text>
+                    </button>
+                  ) : options.length === 0 ? (
+                    <div className='px-2 py-1.5 text-center text-sm text-muted-foreground'>
+                      {t('elements.selectInput.noResults', {})}
+                    </div>
+                  ) : (
+                    options.map((definition, index) => (
+                      <button
+                        key={definition.name}
+                        type='button'
+                        className={cn(
+                          'block w-full cursor-pointer rounded-sm px-2 py-1.5 text-left',
+                          index === selectedIndex && 'bg-accent text-accent-foreground',
+                        )}
+                        onMouseEnter={() => setSelectedIndex(index)}
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          submitOption(definition.name);
+                        }}
+                      >
+                        <Group justify='space-between' wrap='nowrap' gap='xs'>
+                          <Text size='sm' ff='monospace'>
+                            {definition.name}
+                          </Text>
+                          {argumentHint(definition) && (
+                            <Text size='xs' c='dimmed' truncate>
+                              {argumentHint(definition)}
                             </Text>
-                            {argumentHint(definition) && (
-                              <Text size='xs' c='dimmed' truncate>
-                                {argumentHint(definition)}
-                              </Text>
-                            )}
-                          </Group>
-                        </Combobox.Option>
-                      ))
-                    )}
-                  </Combobox.Options>
-                </Combobox.Dropdown>
-              </Combobox>
+                          )}
+                        </Group>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
             </div>
           </Popover.Target>
 
-          <Popover.Dropdown>
+          <Popover.Dropdown className='w-md max-w-[90vw]'>
             {editor && (
               <Stack gap='xs'>
                 <Text size='sm' fw={600} ff='monospace'>
@@ -562,7 +610,11 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
         </Popover>
       )}
 
-      {searchError && <Input.Error>{searchError}</Input.Error>}
+      {searchError && (
+        <p role='alert' className='text-sm text-destructive'>
+          {searchError}
+        </p>
+      )}
       {problems.map((problem, index) => (
         <Text key={`${index}-${problem.rule}`} size='xs' c={problem.color}>
           <Text span ff='monospace' size='xs'>
@@ -571,7 +623,11 @@ function EggVariableRulesInput({ label, description, error, value = [], onChange
           : {problem.message}
         </Text>
       ))}
-      {error && <Input.Error>{error}</Input.Error>}
+      {error && (
+        <p role='alert' className='text-sm text-destructive'>
+          {error}
+        </p>
+      )}
     </Stack>
   );
 }

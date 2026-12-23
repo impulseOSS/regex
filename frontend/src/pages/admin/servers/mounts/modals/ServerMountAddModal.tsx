@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import createServerMount from '@/api/admin/servers/mounts/createServerMount.ts';
 import getAvailableServerMounts from '@/api/admin/servers/mounts/getAvailableServerMounts.ts';

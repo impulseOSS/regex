@@ -1,5 +1,5 @@
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { basename, dirname, join } from 'pathe';
 import { useState } from 'react';
 import { z } from 'zod';

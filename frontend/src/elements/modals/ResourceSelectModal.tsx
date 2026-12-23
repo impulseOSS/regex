@@ -1,6 +1,7 @@
 import { faCircleInfo, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ComboboxData, ModalProps } from '@mantine/core';
+import type { ComboboxData } from '@/lib/combobox.ts';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { ReactNode, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';

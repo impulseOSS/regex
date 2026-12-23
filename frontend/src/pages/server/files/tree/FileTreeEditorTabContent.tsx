@@ -6,7 +6,7 @@ import {
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { AvatarGroup } from '@mantine/core';
+import { AvatarGroup } from '@/elements/data-display/Avatar.tsx';
 import { AxiosError } from 'axios';
 import classNames from 'classnames';
 import { join } from 'pathe';

@@ -1,6 +1,6 @@
 import { faCircleQuestion } from '@fortawesome/free-regular-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { UseFormReturnType } from '@mantine/form';
+import type { UseFormReturnType } from '@/lib/form.ts';
 import classNames from 'classnames';
 import { ReactNode, useState } from 'react';
 import CollapsibleSection from '@/elements/CollapsibleSection.tsx';
@@ -52,7 +52,7 @@ function fieldLabel<T extends Record<string, unknown>>(field: FieldDef<T>): Reac
     <span className='inline-flex items-center gap-1'>
       {label}
       <Tooltip label={field.tooltip} className='inline-block'>
-        <FontAwesomeIcon icon={faCircleQuestion} className='text-(--mantine-color-dimmed) cursor-help' size='xs' />
+        <FontAwesomeIcon icon={faCircleQuestion} className='text-muted-foreground cursor-help' size='xs' />
       </Tooltip>
     </span>
   );

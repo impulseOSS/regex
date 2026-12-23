@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import discoverOAuthProvider from '@/api/admin/oauth-providers/discoverOAuthProvider.ts';
 import TextInput from '@/elements/input/TextInput.tsx';

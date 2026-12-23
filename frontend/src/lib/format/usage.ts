@@ -1,4 +1,4 @@
-import { MantineColor } from '@mantine/core';
+import { MantineColor } from '@/lib/styleProps.ts';
 
 export function usagePercent(progress?: number | null, total?: number | null): number | null {
   return typeof progress === 'number' && typeof total === 'number' && total > 0

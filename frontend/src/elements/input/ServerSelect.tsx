@@ -1,4 +1,5 @@
-import { ComboboxData, Input, SelectProps } from '@mantine/core';
+import type { ComboboxData } from '@/lib/combobox.ts';
+import type { SelectProps } from '@/elements/input/Select.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import getServers from '@/api/server/getServers.ts';
@@ -125,7 +126,10 @@ export default function ServerSelect<T extends ServerSelectItem = z.infer<typeof
     <AdminCan action='servers.read' renderOnCant={renderSelect(false)}>
       <div>
         <div className='flex items-center justify-between mb-1'>
-          <Input.Label required={withAsterisk}>{label}</Input.Label>
+          <span className='text-sm font-medium'>
+            {label}
+            {withAsterisk && <span className='ml-0.5 text-destructive'>*</span>}
+          </span>
           <Switch
             size='xs'
             labelPosition='left'

@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { useEffect, useRef } from 'react';
 import { isFormDirty } from '@/plugins/form/useFormDraft.ts';
 

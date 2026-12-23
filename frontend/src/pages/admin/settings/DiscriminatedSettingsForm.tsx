@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { ReactNode, useEffect } from 'react';
 import { type FieldDef, FormEngine, type FormId } from '@/elements/form-engine/index.ts';
 import Stack from '@/elements/layout/Stack.tsx';

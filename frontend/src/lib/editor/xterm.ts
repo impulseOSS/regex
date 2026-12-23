@@ -1,4 +1,4 @@
-import { ComboboxItem, OptionsFilter } from '@mantine/core';
+import { ComboboxItem, OptionsFilter } from '@/lib/combobox.ts';
 import { Terminal as XTerm } from '@xterm/xterm';
 
 export const commandSnippetFilter: OptionsFilter = ({ options, search }) => {

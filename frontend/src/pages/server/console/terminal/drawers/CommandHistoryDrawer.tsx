@@ -1,6 +1,6 @@
 import { faArrowLeft, faClipboard, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { DrawerProps } from '@mantine/core';
+import { type DrawerProps } from '@/elements/overlays/Drawer.tsx';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import { getEmptyPaginationSet } from '@/api/axios.ts';

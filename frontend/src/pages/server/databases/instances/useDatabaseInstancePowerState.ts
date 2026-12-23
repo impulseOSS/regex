@@ -11,7 +11,7 @@ import { useServerStore } from '@/stores/server.ts';
 
 const START_TIMEOUT_MS = 60_000;
 
-export function useDatabaseInstancePowerState(instanceUuid: string | null | undefined, enabled: boolean) {
+export function useDatabaseInstancePowerState(instanceUuid: string | null | undefined, enabled: boolean | undefined) {
   const { t } = useTranslations();
   const { addToast } = useToast();
   const server = useServerStore((state) => state.server);

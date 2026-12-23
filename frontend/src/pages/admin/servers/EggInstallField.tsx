@@ -1,4 +1,4 @@
-import { Anchor } from '@mantine/core';
+import Anchor from '@/elements/typography/Anchor.tsx';
 import { useAdminCan } from '@/plugins/usePermissions.ts';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 

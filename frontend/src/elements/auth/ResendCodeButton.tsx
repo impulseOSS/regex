@@ -1,4 +1,4 @@
-import { useCountdown } from '@mantine/hooks';
+import { useCountdown } from '@/lib/hooks.ts';
 import Button from '@/elements/buttons/Button.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 

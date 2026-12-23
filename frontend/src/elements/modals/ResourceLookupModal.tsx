@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import Button from '@/elements/buttons/Button.tsx';
 import { Modal, ModalFooter } from '@/elements/modals/Modal.tsx';
 import ResourceLookup, { type ResourceLookupLabels, type ResourceLookupProps } from '@/elements/ResourceLookup.tsx';

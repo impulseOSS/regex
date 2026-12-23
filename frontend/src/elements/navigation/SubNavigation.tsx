@@ -1,10 +1,11 @@
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { Menu, Tabs } from '@mantine/core';
 import React, { createContext, ReactNode, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { HookableComponentBase, makeComponentHookable } from 'shared';
 import { SubNavigationRegistry } from 'shared/src/registries/slices/subNavigation.ts';
 import Icon, { type IconLike } from '@/elements/data-display/Icon.tsx';
+import Tabs from '@/elements/layout/Tabs.tsx';
+import Menu from '@/elements/overlays/Menu.tsx';
 import { type LazyString, resolveString } from '@/lib/lazy.ts';
 import { pageNavigationCategoryId } from '@/lib/quickActions/coreQuickActions.tsx';
 import { to } from '@/lib/routes.ts';
@@ -83,11 +84,14 @@ function useSubNavigationQuickActions(baseUrl: string, items: ItemProp[], enable
 }
 
 function SubNavigationItem({ baseUrl, item }: { baseUrl: string; item: ItemProp }) {
+  const name = resolveString(item.name);
   return (
-    <NavLink key={resolveString(item.name)} to={itemPath(baseUrl, item)} end={item.end ?? true}>
-      <Tabs.Tab key={resolveString(item.name)} value={resolveString(item.name)} leftSection={<Icon icon={item.icon} />}>
-        {resolveString(item.name)}
-      </Tabs.Tab>
+    <NavLink key={name} to={itemPath(baseUrl, item)} end={item.end ?? true} className='contents' tabIndex={-1}>
+      {() => (
+        <Tabs.Tab value={name} className='sub-navigation-tab' leftSection={<Icon icon={item.icon} />}>
+          {name}
+        </Tabs.Tab>
+      )}
     </NavLink>
   );
 }
@@ -107,12 +111,14 @@ function SubNavigationMenu({
   label: string;
   icon?: IconLike;
 }) {
+  const navigate = useNavigate();
   return (
     <Menu position='bottom-start'>
       <Menu.Target>
         <Tabs.Tab
           value={value}
           tabIndex={0}
+          className='sub-navigation-tab'
           leftSection={icon && <Icon icon={icon} />}
           rightSection={<Icon icon={faChevronDown} />}
         >
@@ -123,12 +129,9 @@ function SubNavigationMenu({
         {items.map((item) => (
           <Menu.Item
             key={resolveString(item.name)}
-            component={NavLink}
-            to={itemPath(baseUrl, item)}
-            end={item.end ?? true}
             leftSection={<Icon icon={item.icon} />}
-            className='sub-navigation-menu-item'
-            mod={{ active: item === activeItem }}
+            className={item === activeItem ? 'sub-navigation-menu-item bg-accent font-medium' : 'sub-navigation-menu-item'}
+            onClick={() => navigate(itemPath(baseUrl, item))}
           >
             {resolveString(item.name)}
           </Menu.Item>
@@ -263,16 +266,9 @@ function SubNavigation<P>({
 
   return (
     <SubNavigationDepthContext.Provider value={depth}>
-      <Tabs
-        ref={rootRef}
-        variant='outline'
-        radius='md'
-        my={tabsShown ? 'xs' : undefined}
-        value={activeValue}
-        classNames={{ root: 'sub-navigation', list: 'sub-navigation-list', tab: 'sub-navigation-tab' }}
-      >
+      <Tabs ref={rootRef} value={activeValue} className={tabsShown ? 'sub-navigation my-2' : 'sub-navigation'}>
         {tabsShown && (
-          <Tabs.List ref={listRef}>
+          <Tabs.List ref={listRef} className='sub-navigation-list'>
             {shownTabs === null && activeItem ? (
               <SubNavigationMenu
                 baseUrl={baseUrl}
@@ -304,11 +300,7 @@ function SubNavigation<P>({
             )}
           </Tabs.List>
         )}
-        <Tabs.Panel
-          value={activeValue}
-          p={tabsShown ? { base: 'sm', md: 'md' } : undefined}
-          className={tabsShown ? 'sub-navigation-panel' : undefined}
-        >
+        <Tabs.Panel value={activeValue} className={tabsShown ? 'sub-navigation-panel p-3 md:p-4' : undefined}>
           {pathItems.length > 0 && (
             <Routes>
               {pathItems.map((item) => (

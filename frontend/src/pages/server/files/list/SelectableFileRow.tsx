@@ -1,4 +1,4 @@
-import { useMergedRef } from '@mantine/hooks';
+import { useMergedRef } from '@/lib/hooks.ts';
 import { memo, type Ref } from 'react';
 import SelectionArea from '@/elements/dnd/SelectionArea.tsx';
 import FileRow, { FileRowProps } from '@/pages/server/files/list/FileRow.tsx';

@@ -1,4 +1,6 @@
-import { MenuProps, TableTrProps } from '@mantine/core';
+import { ComponentPropsWithoutRef } from 'react';
+import type { MenuProps } from '@/elements/overlays/Menu.tsx';
+import { cn } from '@/lib/utils.ts';
 import { ReactNode, Ref } from 'react';
 import { ContextMenuRegistry } from 'shared/src/registries/slices/contextMenu';
 import { TableRow, TableSelectionCell } from '@/elements/data-display/Table.tsx';
@@ -11,7 +13,7 @@ export interface SelectableRowProps {
 }
 
 type ContextMenuTableRowProps<P> = SelectableRowProps &
-  Omit<TableTrProps, 'ref' | 'children'> & {
+  Omit<ComponentPropsWithoutRef<'tr'>, 'ref' | 'children'> & {
     items: ContextMenuItem[];
     selectionId?: string;
     enabled?: boolean;
@@ -44,8 +46,8 @@ export default function ContextMenuTableRow<P>({
       {({ items, openMenu }) => (
         <TableRow
           ref={ref}
-          bg={isSelected ? 'var(--mantine-color-blue-light)' : undefined}
           {...rowProps}
+          className={cn(isSelected && 'bg-accent', rowProps.className)}
           onContextMenu={(e) => {
             e.preventDefault();
             onContextMenu?.(e);

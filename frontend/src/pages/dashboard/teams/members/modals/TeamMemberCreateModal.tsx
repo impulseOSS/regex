@@ -1,5 +1,5 @@
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { isAxiosError } from 'axios';
 import { z } from 'zod';
 import { httpErrorToHuman } from '@/api/axios.ts';

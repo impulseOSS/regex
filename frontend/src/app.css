@@ -1,5 +1,9 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 @import 'highlight.js/styles/a11y-light.min.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import './styles/reui-nova.css';
 
 @custom-variant sm (@container page (width >= 40rem));
 @custom-variant md (@container page (width >= 48rem));
@@ -13,10 +17,20 @@
 @custom-variant max-xl (@container page (width < 80rem));
 @custom-variant max-2xl (@container page (width < 96rem));
 
-@custom-variant dark (&:where([data-mantine-color-scheme="dark"], [data-mantine-color-scheme="dark"] *));
-@custom-variant light (&:where([data-mantine-color-scheme="light"], [data-mantine-color-scheme="light"] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-mantine-color-scheme='dark'], [data-mantine-color-scheme='dark'] *));
+@custom-variant light (&:where(:not(.dark), :not(.dark) *, [data-mantine-color-scheme='light'], [data-mantine-color-scheme='light'] *));
 
-/* full-window fixed layer; html's stable scrollbar gutter would otherwise leave an empty strip on the right */
+/* ReUI nova styles use data-open/data-closed; Radix exposes data-state. */
+@custom-variant data-open (&:where([data-state='open'], [data-open]));
+@custom-variant data-closed (&:where([data-state='closed'], [data-closed]));
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility fixed-viewport {
   position: fixed;
   inset: 0;
@@ -26,20 +40,11 @@ html:has(.fixed-viewport) {
   scrollbar-gutter: auto;
 }
 
-@font-face {
-  font-family: 'Helvetica';
-  font-style: normal;
-  font-weight: normal;
-  font-display: swap;
-  src:
-    local('Helvetica'),
-    url('./assets/fonts/Helvetica.woff2') format('woff2');
-}
 
 @theme {
-  --font-sans:
-    'Helvetica', 'Arial', system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-    'Noto Color Emoji';
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-neutral-850: oklch(25.4% 0 0);
 
@@ -96,6 +101,273 @@ html:has(.fixed-viewport) {
   --color-server-status-offline: #ef4444;
   --color-server-status-starting: #eab308;
   --color-server-status-stopping: #eab308;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-highlight: var(--code-highlight);
+  --color-code-number: var(--code-number);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-collapsible-down: collapsible-down 0.2s ease-out;
+  --animate-collapsible-up: collapsible-up 0.2s ease-out;
+}
+
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+@keyframes collapsible-down { from { height: 0; } to { height: var(--radix-collapsible-content-height); } }
+@keyframes collapsible-up { from { height: var(--radix-collapsible-content-height); } to { height: 0; } }
+
+/* ReUI / shadcn semantic tokens (neutral base, extended state colors) */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --destructive-foreground: var(--color-red-800);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-900);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-900);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-900);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
+  --surface: oklch(0.98 0 0);
+  --surface-foreground: var(--foreground);
+  --code: var(--surface);
+  --code-foreground: var(--surface-foreground);
+  --code-highlight: oklch(0.96 0 0);
+  --code-number: oklch(0.56 0 0);
+  --selection: oklch(0.145 0 0);
+  --selection-foreground: oklch(1 0 0);
+  /* legacy --mantine-* bridge for hand-written CSS below */
+  --mantine-color-body: var(--background);
+  --mantine-color-text: var(--foreground);
+  --mantine-color-default-border: var(--border);
+  --mantine-color-dimmed: var(--muted-foreground);
+  --mantine-color-placeholder: var(--muted-foreground);
+  --mantine-radius-xl: var(--radius-xl);
+  --mantine-primary-color-filled: var(--primary);
+  --mantine-color-green-5: #22c55e;
+  --mantine-color-green-light: rgba(34, 197, 94, 0.12);
+  --mantine-color-green-light-hover: rgba(34, 197, 94, 0.18);
+  --mantine-color-green-light-color: #16a34a;
+  --mantine-color-blue-5: #3b82f6;
+  --mantine-color-blue-light: rgba(59, 130, 246, 0.12);
+  --mantine-color-gray-light-hover: var(--accent);
+  --mantine-color-blue-outline: #2563eb;
+  --mantine-color-blue-light-color: #2563eb;
+  --mantine-color-blue-0: var(--color-blue-50);
+  --mantine-color-blue-1: var(--color-blue-100);
+  --mantine-color-blue-2: var(--color-blue-200);
+  --mantine-color-blue-6: var(--color-blue-600);
+  --mantine-color-blue-7: var(--color-blue-700);
+  --mantine-color-red-0: var(--color-red-50);
+  --mantine-color-red-1: var(--color-red-100);
+  --mantine-color-red-2: var(--color-red-200);
+  --mantine-color-red-6: var(--color-red-600);
+  --mantine-color-red-7: var(--color-red-700);
+  --mantine-color-pink-0: var(--color-pink-50);
+  --mantine-color-pink-1: var(--color-pink-100);
+  --mantine-color-pink-2: var(--color-pink-200);
+  --mantine-color-pink-6: var(--color-pink-600);
+  --mantine-color-pink-7: var(--color-pink-700);
+  --mantine-color-green-0: var(--color-green-50);
+  --mantine-color-green-1: var(--color-green-100);
+  --mantine-color-green-2: var(--color-green-200);
+  --mantine-color-green-6: var(--color-green-600);
+  --mantine-color-green-7: var(--color-green-700);
+  --mantine-color-lime-0: var(--color-lime-50);
+  --mantine-color-lime-1: var(--color-lime-100);
+  --mantine-color-lime-2: var(--color-lime-200);
+  --mantine-color-lime-6: var(--color-lime-600);
+  --mantine-color-lime-7: var(--color-lime-700);
+  --mantine-color-teal-0: var(--color-teal-50);
+  --mantine-color-teal-1: var(--color-teal-100);
+  --mantine-color-teal-2: var(--color-teal-200);
+  --mantine-color-teal-6: var(--color-teal-600);
+  --mantine-color-teal-7: var(--color-teal-700);
+  --mantine-color-cyan-0: var(--color-cyan-50);
+  --mantine-color-cyan-1: var(--color-cyan-100);
+  --mantine-color-cyan-2: var(--color-cyan-200);
+  --mantine-color-cyan-6: var(--color-cyan-600);
+  --mantine-color-cyan-7: var(--color-cyan-700);
+  --mantine-color-yellow-0: var(--color-yellow-50);
+  --mantine-color-yellow-1: var(--color-yellow-100);
+  --mantine-color-yellow-2: var(--color-yellow-200);
+  --mantine-color-yellow-6: var(--color-yellow-600);
+  --mantine-color-yellow-7: var(--color-yellow-700);
+  --mantine-color-orange-0: var(--color-orange-50);
+  --mantine-color-orange-1: var(--color-orange-100);
+  --mantine-color-orange-2: var(--color-orange-200);
+  --mantine-color-orange-6: var(--color-orange-600);
+  --mantine-color-orange-7: var(--color-orange-700);
+  --mantine-color-violet-0: var(--color-violet-50);
+  --mantine-color-violet-1: var(--color-violet-100);
+  --mantine-color-violet-2: var(--color-violet-200);
+  --mantine-color-violet-6: var(--color-violet-600);
+  --mantine-color-violet-7: var(--color-violet-700);
+  --mantine-color-grape-0: var(--color-fuchsia-50);
+  --mantine-color-grape-1: var(--color-fuchsia-100);
+  --mantine-color-grape-2: var(--color-fuchsia-200);
+  --mantine-color-grape-6: var(--color-fuchsia-600);
+  --mantine-color-grape-7: var(--color-fuchsia-700);
+  --mantine-color-indigo-0: var(--color-indigo-50);
+  --mantine-color-indigo-1: var(--color-indigo-100);
+  --mantine-color-indigo-2: var(--color-indigo-200);
+  --mantine-color-indigo-6: var(--color-indigo-600);
+  --mantine-color-indigo-7: var(--color-indigo-700);
+  --mantine-color-gray-0: var(--color-zinc-50);
+  --mantine-color-gray-1: var(--color-zinc-100);
+  --mantine-color-gray-2: var(--color-zinc-200);
+  --mantine-color-gray-6: var(--color-zinc-600);
+  --mantine-color-gray-7: var(--color-zinc-700);
+  --mantine-color-dark-0: var(--color-zinc-50);
+  --mantine-color-dark-1: var(--color-zinc-100);
+  --mantine-color-dark-2: var(--color-zinc-200);
+  --mantine-color-dark-6: var(--color-zinc-600);
+  --mantine-color-dark-7: var(--color-zinc-700);
+  --mantine-scale: 1;
+  --tabs-radius: var(--radius-lg);
+  --tab-border-color: var(--border);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.269 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.439 0 0);
+  --destructive-foreground: var(--color-red-600);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-600);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-600);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-600);
+  --invert: var(--color-zinc-700);
+  --invert-foreground: var(--color-zinc-50);
+  --surface: oklch(0.2 0 0);
+  --surface-foreground: oklch(0.708 0 0);
+  --code: var(--surface);
+  --code-foreground: var(--surface-foreground);
+  --code-highlight: oklch(0.27 0 0);
+  --code-number: oklch(0.72 0 0);
+  --selection: oklch(0.922 0 0);
+  --selection-foreground: oklch(0.205 0 0);
+  --mantine-color-green-light-color: #4ade80;
+  --mantine-color-blue-outline: #60a5fa;
+  --mantine-color-blue-light-color: #60a5fa;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
 }
 
 /* Custom utility classes for server status colors */

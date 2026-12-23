@@ -14,7 +14,9 @@ import {
   faWindowRestore,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Text, Title, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
+import Title from '@/elements/typography/Title.tsx';
+import { useColorScheme, useComputedColorScheme } from '@/lib/colorScheme.ts';
 import classNames from 'classnames';
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -235,13 +237,12 @@ function Link({ to, end, icon, customIcon, name, title = name, className, active
               <Button
                 color={isActive ? 'blue' : 'gray'}
                 className={classNames(
-                  'transition-colors duration-150',
+                  'transition-colors duration-150 justify-start',
                   isActive && 'cursor-default! active',
                   className,
                 )}
                 variant={isLight && isActive ? 'outline' : 'subtle'}
                 fullWidth
-                styles={{ label: { width: '100%' } }}
               >
                 {resolvedIcon && <Icon icon={resolvedIcon} className='mr-2' />} {name}
               </Button>
@@ -261,7 +262,7 @@ function Footer() {
   const { t } = useTranslations();
   const { impersonating, user } = useAuth();
   const navigate = useNavigate();
-  const { colorScheme, setColorScheme } = useMantineColorScheme();
+  const { colorScheme, setColorScheme } = useColorScheme();
   const computedColorScheme = useComputedColorScheme('dark');
   const deviceOverrideCount = useDeviceOverrideCount();
   const [redactAddresses, setRedactAddresses] = useRedactAddresses();

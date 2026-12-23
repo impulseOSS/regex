@@ -1,6 +1,6 @@
 import { faCopy } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { AxiosError } from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import getExtensionBuildLogs from '@/api/admin/extensions/manage/getExtensionBuildLogs.ts';

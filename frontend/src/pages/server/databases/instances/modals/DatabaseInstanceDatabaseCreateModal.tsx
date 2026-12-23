@@ -1,6 +1,6 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { z } from 'zod';
 import { httpErrorToHuman } from '@/api/axios.ts';
 import createDatabaseInstanceDatabase from '@/api/server/databases/instances/createDatabaseInstanceDatabase.ts';

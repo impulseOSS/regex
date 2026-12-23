@@ -1,4 +1,4 @@
-import { Progress } from '@mantine/core';
+import Progress from '@/elements/feedback/Progress.tsx';
 import { z } from 'zod';
 import Tooltip from '@/elements/overlays/Tooltip.tsx';
 import {

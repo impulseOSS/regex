@@ -1,6 +1,6 @@
 import { faFile, faFolder, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { AutocompleteProps } from '@mantine/core';
+import type { AutocompleteProps } from '@/elements/input/Autocomplete.tsx';
 import { useQuery } from '@tanstack/react-query';
 import debounce from 'debounce';
 import { useEffect, useMemo, useState } from 'react';
@@ -130,7 +130,7 @@ function ServerFileInput({ serverUuid, value, onChange, mode = 'file', descripti
           <Spinner size={14} />
         ) : warning ? (
           <Tooltip label={t(`common.elements.serverFileInput.${warning}`, {})}>
-            <FontAwesomeIcon icon={faTriangleExclamation} className='text-(--mantine-color-yellow-filled)' />
+            <FontAwesomeIcon icon={faTriangleExclamation} className='text-yellow-500' />
           </Tooltip>
         ) : undefined
       }
@@ -141,7 +141,7 @@ function ServerFileInput({ serverUuid, value, onChange, mode = 'file', descripti
           <Group gap='xs' wrap='nowrap'>
             <FontAwesomeIcon
               icon={entry?.directory ? faFolder : faFile}
-              className='text-(--mantine-color-dimmed) shrink-0'
+              className='text-muted-foreground shrink-0'
             />
             <span className='truncate'>{option.value}</span>
           </Group>

@@ -83,7 +83,7 @@ export default function AvatarContainer({ requireTwoFactorActivation }: AccountC
           <FileInput
             label={t('pages.account.account.containers.avatar.form.avatar', {})}
             value={file}
-            onChange={setFile}
+            onChange={(files) => setFile(Array.isArray(files) ? (files[0] ?? null) : files)}
             accept='image/*'
             disabled={isPending}
             clearable

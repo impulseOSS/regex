@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import Button from '@/elements/buttons/Button.tsx';
 import Switch from '@/elements/input/Switch.tsx';
@@ -37,14 +37,12 @@ export default function StepRenameFiles({
                 withAsterisk
                 label={t('pages.server.schedules.steps.renameFiles.form.from', {})}
                 placeholder={t('pages.server.schedules.steps.renameFiles.form.from', {})}
-                value={file.from}
                 {...form.getInputProps(`action.files.${index}.from`)}
               />
               <TextInput
                 withAsterisk
                 label={t('pages.server.schedules.steps.renameFiles.form.to', {})}
                 placeholder={t('pages.server.schedules.steps.renameFiles.form.to', {})}
-                value={file.to}
                 {...form.getInputProps(`action.files.${index}.to`)}
               />
             </Group>

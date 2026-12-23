@@ -1,7 +1,7 @@
 import { faEnvelope, faExclamationTriangle, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useForm } from '@mantine/form';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useForm } from '@/lib/form.ts';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { z } from 'zod';

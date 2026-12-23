@@ -1,6 +1,6 @@
 import { faBan, faCheck, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Input, Text } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import debounce from 'debounce';
 import { ReactNode, RefObject, useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -62,7 +62,7 @@ function MatchIndicator({ count }: { count: number | null }) {
   if (count === null) {
     return (
       <>
-        <FontAwesomeIcon icon={faTriangleExclamation} className='text-(--mantine-color-red-filled)' />
+        <FontAwesomeIcon icon={faTriangleExclamation} className='text-destructive' />
         <Text size='xs' c='dimmed' truncate>
           {t('common.elements.ignoredFilesInput.invalid', {})}
         </Text>
@@ -74,7 +74,7 @@ function MatchIndicator({ count }: { count: number | null }) {
     <>
       <FontAwesomeIcon
         icon={count === 0 ? faTriangleExclamation : faCheck}
-        className={count === 0 ? 'text-(--mantine-color-yellow-filled)' : 'text-(--mantine-color-green-filled)'}
+        className={count === 0 ? 'text-yellow-500' : 'text-green-500'}
       />
       <Text size='xs' c='dimmed' truncate>
         {count === 0
@@ -130,7 +130,7 @@ function MatchGutter({
             <div key={index} className='flex items-center gap-1.5 px-2 overflow-hidden' style={{ height: LINE_HEIGHT }}>
               {!pattern || !settled || pattern.startsWith('#') ? null : pattern.startsWith('!') ? (
                 <>
-                  <FontAwesomeIcon icon={faBan} className='text-(--mantine-color-dimmed)' />
+                  <FontAwesomeIcon icon={faBan} className='text-muted-foreground' />
                   <Text size='xs' c='dimmed' truncate>
                     {t('common.elements.ignoredFilesInput.exception', {})}
                   </Text>
@@ -227,8 +227,12 @@ export default function IgnoredFilesInput({ serverUuid, label, description, valu
   return (
     <Stack gap='xs'>
       <Stack gap={2}>
-        {label && <Input.Label htmlFor={id}>{label}</Input.Label>}
-        {description && <Input.Description>{description}</Input.Description>}
+        {label && (
+          <label htmlFor={id} className='text-sm font-medium'>
+            {label}
+          </label>
+        )}
+        {description && <p className='text-sm text-muted-foreground'>{description}</p>}
 
         <div className='flex items-stretch border border-(--mantine-color-default-border) rounded-md overflow-hidden'>
           <TextArea
@@ -277,11 +281,11 @@ export default function IgnoredFilesInput({ serverUuid, label, description, valu
         </div>
 
         <Group justify='space-between' gap='xs' align='center' wrap='nowrap'>
-          <Input.Description>
+          <p className='text-sm text-muted-foreground'>
             {serverUuid && needsManualCount
               ? t('common.elements.ignoredFilesInput.tooManyPatterns', { max: MAX_AUTO_COUNTED_PATTERNS })
               : t('common.elements.ignoredFilesInput.onePatternPerLine', {})}
-          </Input.Description>
+          </p>
           {serverUuid && needsManualCount && <CountMatchesButton onClick={() => setCountingRequested(true)} />}
         </Group>
 

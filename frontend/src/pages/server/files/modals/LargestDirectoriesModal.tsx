@@ -1,7 +1,8 @@
 import { faFolderOpen } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Treemap } from '@mantine/charts';
-import { Anchor, ModalProps } from '@mantine/core';
+import Treemap from '@/elements/charts/Treemap.tsx';
+import Anchor from '@/elements/typography/Anchor.tsx';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { join } from 'pathe';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
@@ -22,7 +23,6 @@ import { useToast } from '@/providers/ToastProvider.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 import { useServerStore } from '@/stores/server.ts';
 
-import '@mantine/charts/styles.css';
 
 const TREEMAP_COLORS = [
   'blue.8',

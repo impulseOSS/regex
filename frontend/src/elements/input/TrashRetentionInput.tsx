@@ -1,4 +1,4 @@
-import { NumberInputProps } from '@mantine/core';
+import type { NumberInputProps } from '@/elements/input/NumberInput.tsx';
 import NumberInput from '@/elements/input/NumberInput.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 

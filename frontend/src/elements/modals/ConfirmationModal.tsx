@@ -1,4 +1,5 @@
-import { DefaultMantineColor, ModalProps } from '@mantine/core';
+import type { DefaultMantineColor } from '@/lib/styleProps.ts';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { MouseEvent as ReactMouseEvent, ReactNode, useCallback, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import { httpErrorToHuman, isCancelledError } from '@/api/axios.ts';

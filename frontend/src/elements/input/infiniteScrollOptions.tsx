@@ -1,13 +1,5 @@
-import {
-  ComboboxData,
-  ComboboxItem,
-  ComboboxLikeRenderOptionInput,
-  defaultOptionsFilter,
-  getParsedComboboxData,
-  isOptionsGroup,
-  OptionsFilter,
-} from '@mantine/core';
 import { ReactNode, useEffect, useMemo, useRef } from 'react';
+import { ComboboxData, ComboboxItem, ComboboxRenderOption, OptionsFilter, defaultOptionsFilter, getParsedComboboxData, isOptionsGroup } from '@/lib/combobox.ts';
 import Spinner from '@/elements/feedback/Spinner.tsx';
 
 export interface InfiniteScroll {
@@ -16,9 +8,9 @@ export interface InfiniteScroll {
   onLoadMore: () => void;
 }
 
-const LOAD_MORE_VALUE = '__infinite_scroll_load_more__';
+export const LOAD_MORE_VALUE = '__infinite_scroll_load_more__';
 
-function LoadMoreOption({ loadingMore, onLoadMore }: Omit<InfiniteScroll, 'hasMore'>) {
+export function LoadMoreOption({ loadingMore, onLoadMore }: Omit<InfiniteScroll, 'hasMore'>) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +26,7 @@ function LoadMoreOption({ loadingMore, onLoadMore }: Omit<InfiniteScroll, 'hasMo
   }, [loadingMore, onLoadMore]);
 
   return (
-    <div ref={ref} className='select-load-more flex w-full justify-center'>
+    <div ref={ref} className='select-load-more flex w-full justify-center py-1'>
       <Spinner size={16} />
     </div>
   );
@@ -55,7 +47,7 @@ function dedupeOptions(data: ParsedOptions): ParsedOptions {
     .filter((item) => (isOptionsGroup(item) ? item.items.length > 0 : keep(item)));
 }
 
-export function useInfiniteScrollOptions<Item extends ComboboxItem>({
+export function useInfiniteScrollOptions<Item extends ComboboxItem = ComboboxItem>({
   infiniteScroll,
   data,
   filter,
@@ -64,11 +56,11 @@ export function useInfiniteScrollOptions<Item extends ComboboxItem>({
   infiniteScroll?: InfiniteScroll;
   data?: ComboboxData;
   filter?: OptionsFilter;
-  renderOption?: (input: ComboboxLikeRenderOptionInput<Item>) => ReactNode;
-}) {
+  renderOption?: ComboboxRenderOption<Item>;
+}): { data?: ComboboxData; filter?: OptionsFilter; renderOption?: ComboboxRenderOption<Item> } {
   const parsedData = useMemo(
     () => (infiniteScroll ? (dedupeOptions(getParsedComboboxData(data)) as ComboboxData) : data),
-    [data, !infiniteScroll],
+    [data, infiniteScroll],
   );
 
   if (!infiniteScroll) return { data, filter, renderOption };
@@ -85,14 +77,16 @@ export function useInfiniteScrollOptions<Item extends ComboboxItem>({
         ...filtered,
         {
           value: LOAD_MORE_VALUE,
-          label: (<LoadMoreOption loadingMore={loadingMore} onLoadMore={onLoadMore} />) as unknown as string,
+          label: '',
           disabled: true,
         },
       ];
     }) as OptionsFilter,
-    renderOption: renderOption
-      ? (input: ComboboxLikeRenderOptionInput<Item>) =>
-          input.option.value === LOAD_MORE_VALUE ? input.option.label : renderOption(input)
-      : undefined,
+    renderOption: ((input: Parameters<ComboboxRenderOption<Item>>[0]) => {
+      if (input.option.value === LOAD_MORE_VALUE) {
+        return <LoadMoreOption loadingMore={loadingMore} onLoadMore={onLoadMore} />;
+      }
+      return renderOption ? renderOption(input) : (input.option.label as ReactNode);
+    }) as ComboboxRenderOption<Item>,
   };
 }

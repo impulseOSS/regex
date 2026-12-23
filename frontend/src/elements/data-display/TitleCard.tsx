@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Box, Group, Title } from '@mantine/core';
+import Box from '@/elements/layout/Box.tsx';
+import Group from '@/elements/layout/Group.tsx';
+import Title from '@/elements/typography/Title.tsx';
 import classNames from 'classnames';
 import { makeComponentHookable } from 'shared';
 import Card from '@/elements/data-display/Card.tsx';
@@ -32,8 +34,8 @@ function TitleCard({
     <Card withBorder radius='md' p={0} className={className}>
       <Group
         id='title-card-header'
-        className={classNames('bg-(--mantine-color-default) light:bg-(--mantine-color-gray-0)', titleClassName)}
-        style={{ borderBottom: '1px solid var(--mantine-color-default-border)' }}
+        className={classNames('bg-secondary light:bg-neutral-100', titleClassName)}
+        style={{ borderBottom: '1px solid var(--border)' }}
         gap='sm'
         px='md'
         py='sm'
@@ -43,7 +45,7 @@ function TitleCard({
           <Box
             id='title-card-icon'
             className={classNames(
-              'bg-(--mantine-color-default-hover) light:bg-(--mantine-color-gray-2)',
+              'bg-muted light:bg-neutral-200',
               iconClassName,
             )}
             style={{

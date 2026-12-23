@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import importDatabaseInstanceDatabaseRemote from '@/api/server/databases/instances/importDatabaseInstanceDatabaseRemote.ts';
 import Switch from '@/elements/input/Switch.tsx';

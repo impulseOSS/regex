@@ -7,7 +7,12 @@ import {
   faTriangleExclamation,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Box, Group, Paper, Stack, Text, useComputedColorScheme } from '@mantine/core';
+import { useComputedColorScheme } from '@/lib/colorScheme.ts';
+import Box from '@/elements/layout/Box.tsx';
+import Group from '@/elements/layout/Group.tsx';
+import Paper from '@/elements/layout/Paper.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { ComponentProps, useCallback, useMemo, useState } from 'react';
 import { RouteDefinition } from 'shared';
 import { z } from 'zod';

@@ -1,7 +1,7 @@
-import { ModalProps } from '@mantine/core';
-import { useForm } from '@mantine/form';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import { useForm } from '@/lib/form.ts';
 import { useQueryClient } from '@tanstack/react-query';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { FormEvent, useEffect, useState } from 'react';
 import { z } from 'zod';
 import createNodeAllocations from '@/api/admin/nodes/allocations/createNodeAllocations.ts';
@@ -45,7 +45,7 @@ export default function NodeAllocationsCreateModal({
     const { resolved, toRemove } = resolvePorts(form.values.ports);
 
     for (const removable of toRemove) {
-      form.setFieldValue('ports', (p) => p.filter((r) => r !== removable));
+      form.setFieldValue('ports', (p: any) => p.filter((r: any) => r !== removable));
     }
 
     setResolvedPorts(resolved);

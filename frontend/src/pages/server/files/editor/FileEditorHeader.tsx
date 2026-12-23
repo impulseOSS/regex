@@ -1,6 +1,6 @@
 import { faArrowsRotate, faClockRotateLeft, faEllipsis } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { AvatarGroup } from '@mantine/core';
+import { AvatarGroup } from '@/elements/data-display/Avatar.tsx';
 import { join } from 'pathe';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
 import Button from '@/elements/buttons/Button.tsx';

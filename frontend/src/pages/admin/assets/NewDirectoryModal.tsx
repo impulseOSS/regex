@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { join } from 'pathe';
 import { z } from 'zod';
 import TextInput from '@/elements/input/TextInput.tsx';

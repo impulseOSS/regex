@@ -1,7 +1,7 @@
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { useForm } from '@mantine/form';
+import { useForm } from '@/lib/form.ts';
 import { useQueryClient } from '@tanstack/react-query';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import getEmailTemplate from '@/api/admin/settings/email-templates/getEmailTemplate.ts';

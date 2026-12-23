@@ -1,7 +1,7 @@
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { UnstyledButton } from '@mantine/core';
-import { UseFormReturnType } from '@mantine/form';
+import UnstyledButton from '@/elements/buttons/UnstyledButton.tsx';
+import type { UseFormReturnType } from '@/lib/form.ts';
 import classNames from 'classnames';
 import Switch from '@/elements/input/Switch.tsx';
 import Divider from '@/elements/layout/Divider.tsx';
@@ -32,7 +32,7 @@ export function DividerHeader<T extends Record<string, unknown>>({ form, field, 
         <UnstyledButton
           type='button'
           className='inline-flex items-center gap-2'
-          style={{ color: collapse.invalid ? 'var(--mantine-color-error)' : 'inherit', font: 'inherit' }}
+          style={{ color: collapse.invalid ? 'var(--destructive)' : 'inherit', font: 'inherit' }}
           onClick={collapse.onToggle}
           aria-expanded={collapse.expanded}
           aria-controls={collapse.controls}

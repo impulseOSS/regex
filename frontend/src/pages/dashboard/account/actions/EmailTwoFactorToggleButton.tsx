@@ -1,5 +1,5 @@
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { useModalsStack } from '@mantine/core';
+import { useModalsStack } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { httpErrorToHuman, isCancelledError } from '@/api/axios.ts';

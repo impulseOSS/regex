@@ -1,5 +1,5 @@
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import deleteServer from '@/api/admin/servers/deleteServer.ts';

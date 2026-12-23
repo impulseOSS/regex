@@ -1,4 +1,4 @@
-import { DefaultMantineColor } from '@mantine/core';
+import type { DefaultMantineColor } from '@/lib/styleProps.ts';
 import { ReactNode } from 'react';
 import Button from '@/elements/buttons/Button.tsx';
 import { ModalFooter } from '@/elements/modals/Modal.tsx';

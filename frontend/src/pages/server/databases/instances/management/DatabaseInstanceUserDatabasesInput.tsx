@@ -1,4 +1,4 @@
-import { Input } from '@mantine/core';
+import { Input } from '@/elements/input/InputWrapper.tsx';
 import { z } from 'zod';
 import Group from '@/elements/layout/Group.tsx';
 import ScrollArea from '@/elements/layout/ScrollArea.tsx';

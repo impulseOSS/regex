@@ -1,15 +1,14 @@
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { AreaChart, ChartTooltip } from '@mantine/charts';
-import { useReducedMotion } from '@mantine/hooks';
+import { useReducedMotion } from '@/lib/hooks.ts';
 import { CSSProperties, PointerEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import { CHART_TICK, CHART_WINDOW, StreamChartProps, StreamChartSeries } from '@/lib/chart.ts';
 import { formatRelativeSeconds } from '@/lib/format/time.ts';
 import { useChartSync } from '@/providers/contexts/chartSyncContext.ts';
+import { mantineColorCss } from '@/lib/styleProps.ts';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 
-import '@mantine/charts/styles.css';
 
 const PLOT_INSET = 3;
 const EDGE = CHART_TICK * 1.5;
@@ -44,6 +43,38 @@ function toChartLines(series: StreamChartSeries[]) {
 
 function plotY(value: number, max: number, plotHeight: number): number {
   return PLOT_INSET + (1 - value / max) * plotHeight;
+}
+
+
+type Pt = [number, number];
+
+function smoothLinePath(points: Pt[]): string {
+  if (points.length === 0) return '';
+  if (points.length === 1) return `M ${points[0][0]} ${points[0][1]}`;
+  let d = `M ${points[0][0]} ${points[0][1]}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(i - 1, 0)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(i + 2, points.length - 1)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+  }
+  return d;
+}
+
+function segmentsOf(points: Array<Pt | null>): Pt[][] {
+  const segments: Pt[][] = [];
+  let current: Pt[] = [];
+  for (const point of points) {
+    if (point) current.push(point);
+    else if (current.length) { segments.push(current); current = []; }
+  }
+  if (current.length) segments.push(current);
+  return segments;
 }
 
 function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, limit, compact }: StreamChartProps) {
@@ -338,7 +369,7 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
         ))}
         {pointer && (
           <span
-            className='absolute right-1 z-10 -translate-y-1/2 whitespace-nowrap rounded-sm bg-(--mantine-color-body) px-1 text-xs tabular-nums ring-1 ring-(--mantine-color-default-border)'
+            className='absolute right-1 z-10 -translate-y-1/2 whitespace-nowrap rounded-sm bg-background px-1 text-xs tabular-nums ring-1 ring-border'
             style={{ top: pointerY }}
           >
             {format(pointerValue)}
@@ -363,11 +394,11 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
 
         {limit !== null && limit !== undefined && limit > 0 && limit <= yMax && (
           <div
-            className='pointer-events-none absolute inset-x-0 border-t border-dashed border-(--mantine-color-red-filled)/70'
+            className='pointer-events-none absolute inset-x-0 border-t border-dashed border-destructive/70'
             style={{ top: `max(${toY(limit)}, 0px)` }}
           >
             <span
-              className={`absolute whitespace-nowrap text-[10px] text-(--mantine-color-red-filled) tabular-nums ${compact ? 'right-4' : 'right-1'} ${plotY(limit, displayMax, plotHeight) < 16 ? 'top-0.5' : 'bottom-0.5'}`}
+              className={`absolute whitespace-nowrap text-[10px] text-destructive tabular-nums ${compact ? 'right-4' : 'right-1'} ${plotY(limit, displayMax, plotHeight) < 16 ? 'top-0.5' : 'bottom-0.5'}`}
             >
               {t('common.stat.limit', { limit: format(limit) })}
             </span>
@@ -375,7 +406,7 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
         )}
         {limit !== null && limit !== undefined && limit > yMax && (
           <span
-            className={`pointer-events-none absolute top-0 whitespace-nowrap text-[10px] text-(--mantine-color-dimmed) tabular-nums ${compact ? 'right-4' : 'right-1'}`}
+            className={`pointer-events-none absolute top-0 whitespace-nowrap text-[10px] text-muted-foreground tabular-nums ${compact ? 'right-4' : 'right-1'}`}
           >
             <FontAwesomeIcon icon={faArrowUp} className='mr-1' />
             {t('common.stat.limit', { limit: format(limit) })}
@@ -391,37 +422,66 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
             {size.width > 0 && (
               <div className='overflow-hidden'>
                 <div ref={plot} style={{ transformOrigin: `0 ${size.height - PLOT_INSET}px` }}>
-                  <AreaChart
-                    h={size.height}
-                    data={data}
-                    dataKey='t'
-                    series={lines.series}
-                    curveType='monotone'
-                    withGradient
-                    fillOpacity={0.25}
-                    strokeWidth={2}
-                    withDots={false}
-                    withXAxis={false}
-                    withYAxis={false}
-                    withTooltip={false}
-                    gridAxis='none'
-                    connectNulls={false}
-                    xAxisProps={{
-                      type: 'number',
-                      domain: [start - EDGE, end + EDGE],
-                      allowDataOverflow: true,
-                      hide: true,
-                      tick: false,
-                    }}
-                    yAxisProps={{ domain: [0, yMax], allowDataOverflow: true, hide: true, tick: false }}
-                    rightYAxisProps={{ tick: false }}
-                    areaProps={(entry) => ({
-                      isAnimationActive: false,
-                      fillOpacity: highlighted && highlighted !== entry.name ? 0 : 1,
-                      strokeOpacity: highlighted && highlighted !== entry.name ? 0.3 : 1,
+                  <svg
+                    width={size.width + edgePixels * 2}
+                    height={size.height}
+                    className='block'
+                    aria-hidden='true'
+                  >
+                    <defs>
+                      {lines.series.map((entry) => (
+                        <linearGradient key={entry.name} id={`stream-grad-${entry.name}`} x1='0' y1='0' x2='0' y2='1'>
+                          <stop offset='0%' stopColor={mantineColorCss(entry.color)} stopOpacity={0.25} />
+                          <stop offset='100%' stopColor={mantineColorCss(entry.color)} stopOpacity={0} />
+                        </linearGradient>
+                      ))}
+                    </defs>
+                    {lines.series.map((entry) => {
+                      const dimmed = highlighted !== null && highlighted !== undefined && highlighted !== entry.name;
+                      const xDomain: [number, number] = [start - EDGE, end + EDGE];
+                      const xFor = (t: number) =>
+                        (((t - xDomain[0]) / (xDomain[1] - xDomain[0])) * (size.width + edgePixels * 2)) || 0;
+                      const yFor = (value: number) => PLOT_INSET + (1 - value / yMax) * plotHeight;
+                      const points = data.map((row) => {
+                        const value = row[entry.name];
+                        return typeof value === 'number' && typeof row.t === 'number' ? ([xFor(row.t), yFor(value)] as Pt) : null;
+                      });
+                      const segs = segmentsOf(points);
+                      return (
+                        <g key={entry.name}>
+                          {segs.map((seg, segIndex) => {
+                            const line = smoothLinePath(seg);
+                            const area =
+                              seg.length > 1
+                                ? `${line} L ${seg[seg.length - 1][0].toFixed(2)} ${(size.height - PLOT_INSET).toFixed(2)} L ${seg[0][0].toFixed(2)} ${(size.height - PLOT_INSET).toFixed(2)} Z`
+                                : '';
+                            return (
+                              <g key={segIndex}>
+                                {area && (
+                                  <path
+                                    d={area}
+                                    fill={`url(#stream-grad-${entry.name})`}
+                                    fillOpacity={dimmed ? 0 : 1}
+                                    stroke='none'
+                                  />
+                                )}
+                                {line && (
+                                  <path
+                                    d={line}
+                                    fill='none'
+                                    stroke={mantineColorCss(entry.color)}
+                                    strokeWidth={2}
+                                    strokeDasharray={entry.strokeDasharray || undefined}
+                                    strokeOpacity={dimmed ? 0.3 : 1}
+                                  />
+                                )}
+                              </g>
+                            );
+                          })}
+                        </g>
+                      );
                     })}
-                    areaChartProps={{ margin: { top: PLOT_INSET, right: 0, bottom: PLOT_INSET, left: 0 } }}
-                  />
+                  </svg>
                 </div>
               </div>
             )}
@@ -439,14 +499,14 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
                     style={{
                       left: hoveredX,
                       top: toClampedY(hoveredRow[item.name]!),
-                      backgroundColor: item.color,
+                      backgroundColor: mantineColorCss(item.color),
                       opacity: highlighted && highlighted !== item.name ? 0.3 : 1,
                     }}
                   />
                 ))}
                 {(compact || !hovering) && payload.length > 0 && (
                   <span
-                    className={`absolute top-1 flex gap-2 whitespace-nowrap rounded-sm bg-(--mantine-color-body) px-1 text-[10px] tabular-nums ring-1 ring-(--mantine-color-default-border) ${compact ? '' : hoveredX - edgePixels > size.width / 2 ? '-translate-x-[calc(100%+6px)]' : 'translate-x-1.5'}`}
+                    className={`absolute top-1 flex gap-2 whitespace-nowrap rounded-sm bg-background px-1 text-[10px] tabular-nums ring-1 ring-border ${compact ? '' : hoveredX - edgePixels > size.width / 2 ? '-translate-x-[calc(100%+6px)]' : 'translate-x-1.5'}`}
                     style={{
                       left: hoveredX,
                       transform: compact
@@ -455,7 +515,7 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
                     }}
                   >
                     {payload.map((item) => (
-                      <span key={item.name} style={{ color: payload.length > 1 ? item.color : undefined }}>
+                      <span key={item.name} style={{ color: payload.length > 1 ? mantineColorCss(item.color) : undefined }}>
                         {format(hoveredRow[item.name]!)}
                       </span>
                     ))}
@@ -479,12 +539,22 @@ function StreamChart({ data, domain, ticks, yMax, series, format, highlighted, l
             className='pointer-events-none absolute z-10'
             style={{ left: tooltipLeft, top: tooltipTop }}
           >
-            <ChartTooltip
-              label={formatOffset(hoveredRow.t!, end)}
-              payload={payload}
-              series={lines.series}
-              valueFormatter={format}
-            />
+            <div className='rounded-md border border-border bg-popover px-2.5 py-2 text-xs text-popover-foreground shadow-md'>
+              <div className='mb-1 font-medium text-muted-foreground'>{formatOffset(hoveredRow.t!, end)}</div>
+              <div className='flex flex-col gap-0.5'>
+                {payload.map((item) => {
+                  const entry = lines.series.find((candidate) => candidate.name === item.name);
+                  const value = hoveredRow[item.name];
+                  return (
+                    <div key={item.name} className='flex items-center gap-1.5' style={{ opacity: highlighted && highlighted !== item.name ? 0.5 : 1 }}>
+                      <span className='size-2 shrink-0 rounded-full' style={{ backgroundColor: mantineColorCss(item.color) }} />
+                      <span className='text-muted-foreground'>{entry?.label ?? item.name}</span>
+                      <span className='ml-auto pl-2 font-medium tabular-nums'>{typeof value === 'number' ? format(value) : ''}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         )}
       </div>

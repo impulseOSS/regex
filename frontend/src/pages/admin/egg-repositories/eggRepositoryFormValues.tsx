@@ -1,5 +1,5 @@
 import { faExclamationTriangle, faUnlockKeyhole } from '@fortawesome/free-solid-svg-icons';
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import CollapsibleSection from '@/elements/CollapsibleSection.tsx';
 import Alert from '@/elements/feedback/Alert.tsx';

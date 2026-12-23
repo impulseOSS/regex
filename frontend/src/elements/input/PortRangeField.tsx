@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import type { UseFormReturnType } from '@/lib/form.ts';
 import Group from '@/elements/layout/Group.tsx';
 import NumberInput from './NumberInput.tsx';
 

@@ -1,4 +1,4 @@
-import { MultiSelectProps } from '@mantine/core';
+import type { MultiSelectProps } from '@/elements/input/MultiSelect.tsx';
 import { useQueries } from '@tanstack/react-query';
 import MultiSelect from '@/elements/input/MultiSelect.tsx';
 import { asSinglePage, useInfiniteSearchableResource } from '@/plugins/resource/useInfiniteSearchableResource.ts';

@@ -1,5 +1,5 @@
-import { ModalProps } from '@mantine/core';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { join } from 'pathe';
 import { useEffect, useState } from 'react';
 import { createSearchParams, useNavigate } from 'react-router';

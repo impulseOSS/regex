@@ -1,5 +1,5 @@
-import { useForm } from '@mantine/form';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useForm } from '@/lib/form.ts';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { z } from 'zod';
 import updateActivitySettings from '@/api/admin/settings/updateActivitySettings.ts';
 import AdminSubContentContainer from '@/elements/containers/AdminSubContentContainer.tsx';

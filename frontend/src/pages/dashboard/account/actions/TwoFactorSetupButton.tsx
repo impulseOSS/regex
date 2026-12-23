@@ -1,5 +1,6 @@
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { QRCode, useModalsStack } from '@mantine/core';
+import { QRCodeSVG } from 'qrcode.react';
+import { useModalsStack } from '@/elements/modals/Modal.tsx';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import enableTwoFactor from '@/api/me/account/enableTwoFactor.ts';
@@ -92,7 +93,7 @@ export default function TwoFactorSetupButton() {
               <Spinner.Centered />
             ) : (
               <div className='flex flex-col items-center justify-center my-4'>
-                <QRCode value={token.otpUrl} size={224} margin={2} className='rounded-md overflow-hidden' />
+                <QRCodeSVG value={token.otpUrl} size={224} marginSize={2} className='rounded-md overflow-hidden bg-white p-1' />
                 <div className='mt-2'>
                   <CopyOnClick content={token.secret}>
                     <Code>{token.secret.match(/.{1,4}/g)?.join(' ')}</Code>

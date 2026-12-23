@@ -1,6 +1,6 @@
 import { faFile, faFolder } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ModalProps } from '@mantine/core';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useEffect, useMemo, useState } from 'react';
 import Button from '@/elements/buttons/Button.tsx';
 import Card from '@/elements/data-display/Card.tsx';

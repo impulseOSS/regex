@@ -7,7 +7,7 @@ import {
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Anchor } from '@mantine/core';
+import Anchor from '@/elements/typography/Anchor.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { join } from 'pathe';
 import { useState } from 'react';

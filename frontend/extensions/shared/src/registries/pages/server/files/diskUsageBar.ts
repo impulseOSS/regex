@@ -1,4 +1,4 @@
-import type { MantineColor } from '@mantine/core';
+import { MantineColor } from '@/lib/styleProps.ts';
 import { Registry } from 'shared';
 
 export interface DiskUsageSection {

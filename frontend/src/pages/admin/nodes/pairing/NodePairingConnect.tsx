@@ -1,6 +1,6 @@
 import { faCheck, faExclamationTriangle, faPlug, faServer } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Text } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
 import { useState } from 'react';
 import probeNode from '@/api/admin/nodes/probeNode.ts';
 import { httpErrorToHuman } from '@/api/axios.ts';

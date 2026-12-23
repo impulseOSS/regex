@@ -1,4 +1,4 @@
-import { SelectProps } from '@mantine/core';
+import type { SelectProps } from '@/elements/input/Select.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import getNests from '@/api/admin/nests/getNests.ts';

@@ -1,6 +1,9 @@
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Box, Collapse, Text, UnstyledButton } from '@mantine/core';
+import UnstyledButton from '@/elements/buttons/UnstyledButton.tsx';
+import Box from '@/elements/layout/Box.tsx';
+import Collapse from '@/elements/layout/Collapse.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { makeComponentHookable } from 'shared';
 import Icon, { type IconLike } from '@/elements/data-display/Icon.tsx';
 import ThemeIcon from '@/elements/data-display/ThemeIcon.tsx';
@@ -19,8 +22,8 @@ function CollapsibleSection({ icon, title, className, enabled, onToggle, childre
     <Box
       className={className}
       style={{
-        background: enabled ? 'var(--mantine-color-default)' : 'transparent',
-        border: `1px solid var(--mantine-color-default-border)`,
+        background: enabled ? 'var(--secondary)' : 'transparent',
+        border: `1px solid var(--border)`,
         borderRadius: 8,
         overflow: 'hidden',
         transition: 'all 0.15s ease',
@@ -46,7 +49,7 @@ function CollapsibleSection({ icon, title, className, enabled, onToggle, childre
           icon={faChevronDown}
           size='xs'
           style={{
-            color: 'var(--mantine-color-dimmed)',
+            color: 'var(--muted-foreground)',
             transform: enabled ? 'rotate(0deg)' : 'rotate(-90deg)',
             transition: 'transform 0.15s ease',
           }}

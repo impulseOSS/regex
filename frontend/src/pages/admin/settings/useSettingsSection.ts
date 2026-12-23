@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { useState } from 'react';
 import { z } from 'zod';
 import getSettings from '@/api/admin/settings/getSettings.ts';

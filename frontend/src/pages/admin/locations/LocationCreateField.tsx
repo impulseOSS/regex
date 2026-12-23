@@ -1,4 +1,4 @@
-import { Anchor } from '@mantine/core';
+import Anchor from '@/elements/typography/Anchor.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import { adminLocationSchema } from '@/lib/schemas/admin/locations.ts';

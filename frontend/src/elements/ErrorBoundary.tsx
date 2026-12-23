@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 import { faChevronDown, faChevronUp, faRotateRight, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Code, Collapse, MantineProvider, type MantineThemeOverride, Stack, Text } from '@mantine/core';
+import Code from '@/elements/typography/Code.tsx';
+import Collapse from '@/elements/layout/Collapse.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { Component, type ErrorInfo } from 'react';
 import { globalTranslationHandle } from 'shared';
 import Button from '@/elements/buttons/Button.tsx';
@@ -11,7 +14,7 @@ import { useAssetReloadStore } from '@/stores/assetReload.ts';
 import { getGlobalStore } from '@/stores/global.ts';
 
 interface Props {
-  theme: MantineThemeOverride;
+  theme?: unknown;
   children?: ReactNode;
 }
 
@@ -83,7 +86,6 @@ class ErrorBoundary extends Component<Props, State> {
     const appDebug = getGlobalStore().settings.app.debug;
 
     return (
-      <MantineProvider theme={this.props.theme} defaultColorScheme='dark'>
         <div className='flex justify-center w-full p-6'>
           <Stack align='center' gap='sm' className='w-full max-w-4xl'>
             <ThemeIcon size='xl' radius='md' variant='light' color='red'>
@@ -101,7 +103,7 @@ class ErrorBoundary extends Component<Props, State> {
             </Button>
 
             {error && appDebug && (
-              <div className='w-full mt-4 rounded-md border border-(--mantine-color-default-border) bg-(--mantine-color-default) overflow-hidden'>
+              <div className='w-full mt-4 rounded-md border border-border bg-secondary overflow-hidden'>
                 <Button
                   variant='subtle'
                   color='gray'
@@ -127,7 +129,6 @@ class ErrorBoundary extends Component<Props, State> {
             )}
           </Stack>
         </div>
-      </MantineProvider>
     );
   }
 }

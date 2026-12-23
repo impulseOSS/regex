@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import createTeamPreset from '@/api/me/teams/presets/createTeamPreset.ts';
 import updateTeamPreset from '@/api/me/teams/presets/updateTeamPreset.ts';

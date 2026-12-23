@@ -1,21 +1,17 @@
-import {
-  ComboboxItem,
-  getOptionsLockup,
-  getParsedComboboxData,
-  Select as MantineSelect,
-  OptionsFilter,
-  SelectProps as MantineSelectProps,
-} from '@mantine/core';
 import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
 import { makeComponentHookable } from 'shared';
+import { ComboboxItem, ComboboxRenderOption, OptionsFilter, parseComboboxData } from '@/lib/combobox.ts';
 import Spinner from '@/elements/feedback/Spinner.tsx';
+import { SingleCombobox, type SingleComboboxProps } from '@/elements/input/Combobox.tsx';
 import { InfiniteScroll, useInfiniteScrollOptions } from '@/elements/input/infiniteScrollOptions.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 
 const passthroughFilter: OptionsFilter = ({ options }) => options;
 
-export interface SelectProps extends MantineSelectProps {
+export interface SelectProps extends Omit<SingleComboboxProps, 'filter' | 'renderOption'> {
   infiniteScroll?: InfiniteScroll;
+  filter?: OptionsFilter;
+  renderOption?: ComboboxRenderOption;
 }
 
 const Select = forwardRef<HTMLInputElement, SelectProps>(
@@ -44,8 +40,11 @@ const Select = forwardRef<HTMLInputElement, SelectProps>(
       renderOption,
     });
 
-    const optionsLockup = useMemo(() => getOptionsLockup(getParsedComboboxData(data)), [data]);
     const lastSelected = useRef<ComboboxItem | null>(null);
+    const parsedItems = useMemo(
+      () => parseComboboxData(data).flatMap((group) => group.items),
+      [data],
+    );
 
     const [displaySearch, setDisplaySearch] = useState(searchValue ?? '');
     const lastForwardedSearch = useRef(searchValue);
@@ -62,12 +61,12 @@ const Select = forwardRef<HTMLInputElement, SelectProps>(
       if (selectedValue == null) return null;
 
       return (
-        optionsLockup[selectedValue]?.label ??
+        parsedItems.find((item) => item.value === selectedValue)?.label ??
         (lastSelected.current?.value === selectedValue ? lastSelected.current.label : null)
       );
     };
 
-    const searchProps: Pick<MantineSelectProps, 'searchValue' | 'onSearchChange'> = onSearchChange
+    const searchProps: Pick<SingleComboboxProps, 'searchValue' | 'onSearchChange'> = onSearchChange
       ? {
           searchValue: displaySearch,
           onSearchChange: (search) => {
@@ -81,7 +80,7 @@ const Select = forwardRef<HTMLInputElement, SelectProps>(
       : { searchValue };
 
     return (
-      <MantineSelect
+      <SingleCombobox
         ref={ref}
         className={className}
         allowDeselect={allowDeselect}
@@ -94,7 +93,6 @@ const Select = forwardRef<HTMLInputElement, SelectProps>(
             (nothingFoundMessage ?? t('elements.selectInput.noResults', {}))
           )
         }
-        placeholder={typeof rest.label === 'string' ? rest.label : undefined}
         data={infiniteOptions.data}
         filter={infiniteOptions.filter}
         renderOption={infiniteOptions.renderOption}

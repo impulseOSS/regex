@@ -9,7 +9,7 @@ import {
   faTrash,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useModalsStack } from '@mantine/core';
+import { useModalsStack } from '@/elements/modals/Modal.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import deleteApiKey from '@/api/me/api-keys/deleteApiKey.ts';

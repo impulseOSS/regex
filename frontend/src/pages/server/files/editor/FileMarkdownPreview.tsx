@@ -1,6 +1,5 @@
 import { faImage } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Typography } from '@mantine/core';
 import { useDeferredValue, useState } from 'react';
 import Markdown, { Components } from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
@@ -48,11 +47,11 @@ export default function FileMarkdownPreview({ content }: { content: string }) {
 
   return (
     <div className='h-full w-full overflow-auto px-4 py-3 lg:px-6' data-file-markdown-preview>
-      <Typography className='wrap-break-word [&_ol]:list-decimal [&_ul:not(.contains-task-list)]:list-disc'>
+      <div className='wrap-break-word [&_ol]:list-decimal [&_ul:not(.contains-task-list)]:list-disc'>
         <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]} components={components}>
           {deferredContent}
         </Markdown>
-      </Typography>
+      </div>
     </div>
   );
 }

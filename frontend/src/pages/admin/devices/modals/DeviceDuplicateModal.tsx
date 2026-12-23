@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import duplicateDevice from '@/api/admin/devices/duplicateDevice.ts';

@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import Autocomplete from '@/elements/input/Autocomplete.tsx';
 import TextInput from '@/elements/input/TextInput.tsx';

@@ -1,6 +1,6 @@
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
-import { Schedule, ScheduleEventData, ScheduleViewLevel } from '@mantine/schedule';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import ScheduleCalendar, { type ScheduleCalendarEvent, type ScheduleCalendarView } from '@/elements/time/ScheduleCalendar.tsx';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import getAllSchedules from '@/api/server/schedules/getAllSchedules.ts';
@@ -15,14 +15,12 @@ import { useResource } from '@/plugins/resource/useResource.ts';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 import { useServerStore } from '@/stores/server.ts';
 
-import '@mantine/dates/styles.css';
-import '@mantine/schedule/styles.css';
 
 const MAX_OCCURRENCES_PER_TRIGGER = 500;
 const MAX_TOTAL_EVENTS = 300;
 const EVENT_DURATION_MS = 30 * 60 * 1000;
 const RATE_LIMIT_MS = 5 * 60 * 1000;
-const VISIBLE_VIEWS: ScheduleViewLevel[] = ['day', 'week', 'month'];
+const VISIBLE_VIEWS: ScheduleCalendarView[] = ['day', 'week', 'month'];
 const FIRST_DAY_OF_WEEK = 1;
 const CATEGORICAL_COLORS = ['blue', 'orange', 'cyan', 'yellow', 'pink', 'green', 'violet', 'red'];
 
@@ -59,7 +57,7 @@ function endOfMonth(date: Date): Date {
   return endOfDay(new Date(date.getFullYear(), date.getMonth() + 1, 0));
 }
 
-function getVisibleRange(date: Date, view: ScheduleViewLevel): [Date, Date] {
+function getVisibleRange(date: Date, view: ScheduleCalendarView): [Date, Date] {
   switch (view) {
     case 'day':
       return [startOfDay(date), endOfDay(date)];
@@ -76,7 +74,7 @@ export default function ScheduleCalendarModal(props: ModalProps) {
   const navigate = useNavigate();
 
   const [date, setDate] = useState(new Date());
-  const [view, setView] = useState<ScheduleViewLevel>('week');
+  const [view, setView] = useState<ScheduleCalendarView>('week');
 
   const { data: schedules, loading } = useResource({
     queryKey: [...queryKeys.server(server.uuid).schedules.all(), 'unpaginated'],
@@ -108,15 +106,15 @@ export default function ScheduleCalendarModal(props: ModalProps) {
   }, [date, view]);
 
   const { events, truncated } = useMemo(() => {
-    if (!schedules) return { events: [] as ScheduleEventData[], truncated: false };
+    if (!schedules) return { events: [] as ScheduleCalendarEvent<{ scheduleUuid: string; cronDescription: string }>[], truncated: false };
 
     const timezone = server.timezone || 'UTC';
     const now = new Date();
     const [rangeStart, rangeEnd] = getVisibleRange(date, view);
     const from = rangeStart > now ? rangeStart : now;
-    if (from > rangeEnd) return { events: [] as ScheduleEventData[], truncated: false };
+    if (from > rangeEnd) return { events: [] as ScheduleCalendarEvent<{ scheduleUuid: string; cronDescription: string }>[], truncated: false };
 
-    const list: ScheduleEventData[] = [];
+    const list: ScheduleCalendarEvent<{ scheduleUuid: string; cronDescription: string }>[] = [];
     let truncated = false;
 
     outer: for (const schedule of schedules) {
@@ -199,40 +197,27 @@ export default function ScheduleCalendarModal(props: ModalProps) {
             </Alert>
           )}
 
-          <Schedule
+          <ScheduleCalendar
             date={date}
-            onDateChange={(value) => setDate(new Date(value))}
+            onDateChange={setDate}
             view={view}
             onViewChange={setView}
+            views={VISIBLE_VIEWS}
             events={events}
             withAgenda
+            isPreviousDisabled={isPreviousDisabled}
+            monthYearStartYear={new Date().getFullYear()}
+            language={language}
             onEventClick={(event) => {
-              const { scheduleUuid } = event.payload as { scheduleUuid: string };
               props.onClose?.();
-              navigate(`/server/${server.uuidShort}/schedules/${scheduleUuid}`);
+              navigate(`/server/${server.uuidShort}/schedules/${event.payload.scheduleUuid}`);
             }}
-            dayViewProps={{
-              viewSelectProps: { views: VISIBLE_VIEWS },
-              previousControlProps: { disabled: isPreviousDisabled },
-              withAllDaySlot: false,
-            }}
-            weekViewProps={{
-              viewSelectProps: { views: VISIBLE_VIEWS },
-              previousControlProps: { disabled: isPreviousDisabled },
-              withAllDaySlots: false,
-            }}
-            monthViewProps={{
-              viewSelectProps: { views: VISIBLE_VIEWS },
-              previousControlProps: { disabled: isPreviousDisabled },
-              monthYearSelectProps: {
-                startYear: new Date().getFullYear(),
-              },
-            }}
-            renderEventBody={(event) => {
-              const { cronDescription } = event.payload as { scheduleUuid: string; cronDescription: string };
-
-              return <Tooltip label={`${event.title} - ${cronDescription}`}>{event.title}</Tooltip>;
-            }}
+            eventLabel={(event) => `${event.title} - ${event.payload.cronDescription}`}
+            renderEventBody={(event) => (
+              <Tooltip label={`${event.title} - ${event.payload.cronDescription}`}>
+                <span>{event.title}</span>
+              </Tooltip>
+            )}
           />
         </>
       )}

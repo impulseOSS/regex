@@ -1,4 +1,5 @@
-import { Input, Text, UnstyledButton } from '@mantine/core';
+import UnstyledButton from '@/elements/buttons/UnstyledButton.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { ReactNode, useId, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import TextArea from '@/elements/input/TextArea.tsx';
@@ -91,9 +92,10 @@ function JsonInput({ label, withAsterisk, defaultValue, value: controlledValue, 
     <Stack gap={4}>
       <Group justify='space-between' align='center' gap='xs' wrap='nowrap'>
         {label ? (
-          <Input.Label htmlFor={id} required={withAsterisk}>
+          <label htmlFor={id} className='text-sm font-medium'>
             {label}
-          </Input.Label>
+            {withAsterisk && <span className='ml-0.5 text-destructive'>*</span>}
+          </label>
         ) : (
           <span />
         )}
@@ -108,7 +110,8 @@ function JsonInput({ label, withAsterisk, defaultValue, value: controlledValue, 
               <Text
                 size='xs'
                 fw={mode === modeValue ? 700 : 400}
-                c={mode === modeValue ? 'var(--mantine-primary-color-filled)' : 'dimmed'}
+                c={mode === modeValue ? undefined : 'dimmed'}
+                className={mode === modeValue ? 'text-primary' : undefined}
               >
                 {modeLabel}
               </Text>

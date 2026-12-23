@@ -1,6 +1,7 @@
 import { faCog } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Popover, Stat } from '@mantine/core';
+import Stat from '@/elements/data-display/Stat.tsx';
+import Popover from '@/elements/overlays/Popover.tsx';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 import { SeriesKey } from '@/elements/charts/ChartLegend.tsx';
@@ -84,7 +85,7 @@ export default function MetricTile({
               <Popover.Target>
                 <button
                   type='button'
-                  className='ml-1 inline-flex shrink-0 cursor-pointer p-1 hover:text-(--mantine-color-text)'
+                  className='ml-1 inline-flex shrink-0 cursor-pointer p-1 hover:text-foreground'
                 >
                   <FontAwesomeIcon icon={faCog} size='sm' />
                 </button>
@@ -106,7 +107,7 @@ export default function MetricTile({
               </span>
               <div className='flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3'>
                 <span className='text-sm whitespace-nowrap'>
-                  <span className='text-(--mantine-color-dimmed)'>{row.label ?? row.series.label}</span>{' '}
+                  <span className='text-muted-foreground'>{row.label ?? row.series.label}</span>{' '}
                   <Text
                     component='span'
                     inherit
@@ -116,10 +117,10 @@ export default function MetricTile({
                   >
                     {row.value}
                   </Text>
-                  {row.limit && <span className='text-xs text-(--mantine-color-dimmed)'> / {row.limit}</span>}
+                  {row.limit && <span className='text-xs text-muted-foreground'> / {row.limit}</span>}
                 </span>
                 {row.details && (
-                  <span className='text-xs whitespace-nowrap text-(--mantine-color-dimmed) tabular-nums'>
+                  <span className='text-xs whitespace-nowrap text-muted-foreground tabular-nums'>
                     {row.details}
                   </span>
                 )}
@@ -128,7 +129,7 @@ export default function MetricTile({
           ))}
       </Stat>
       {overlayLabel ? (
-        <div className='flex min-h-28 flex-1 flex-col items-center justify-center gap-2 px-4 py-3 text-center text-(--mantine-color-dimmed) xl:min-h-8'>
+        <div className='flex min-h-28 flex-1 flex-col items-center justify-center gap-2 px-4 py-3 text-center text-muted-foreground xl:min-h-8'>
           {overlayIcon}
           <span className='text-sm'>{overlayLabel}</span>
         </div>

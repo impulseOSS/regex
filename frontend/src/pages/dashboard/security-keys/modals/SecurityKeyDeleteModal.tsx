@@ -1,5 +1,5 @@
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import deleteSecurityKey from '@/api/me/security-keys/deleteSecurityKey.ts';
 import Alert from '@/elements/feedback/Alert.tsx';

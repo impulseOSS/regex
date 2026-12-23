@@ -1,5 +1,5 @@
 import { faUser } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import getOAuthProviderUserByIdentifier from '@/api/admin/oauth-providers/users/getOAuthProviderUserByIdentifier.ts';
 import ResourceLookupModal from '@/elements/modals/ResourceLookupModal.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';

@@ -1,6 +1,6 @@
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ButtonVariant, DefaultMantineColor } from '@mantine/core';
+import type { DefaultMantineColor } from '@/lib/styleProps.ts';
 import { ReactNode, useState } from 'react';
 import Button from '@/elements/buttons/Button.tsx';
 import ItemPreviewList from '@/elements/data-display/ItemPreviewList.tsx';
@@ -24,7 +24,7 @@ interface BulkActionButtonProps<T> {
   label: string;
   icon: IconDefinition;
   color?: DefaultMantineColor;
-  variant?: ButtonVariant;
+  variant?: string;
   items: T[];
   itemKey: ItemKey;
   verb: string;

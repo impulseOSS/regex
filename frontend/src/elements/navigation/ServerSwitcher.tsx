@@ -1,10 +1,9 @@
-import { SelectProps } from '@mantine/core';
 import classNames from 'classnames';
 import { useCallback, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { z } from 'zod';
 import getServers from '@/api/server/getServers.ts';
-import Select from '@/elements/input/Select.tsx';
+import Select, { type SelectProps } from '@/elements/input/Select.tsx';
 import { serverStatusInfo } from '@/lib/domain/server.ts';
 import { queryKeys } from '@/lib/queryKeys.ts';
 import { serverPowerState, serverSchema, serverStatus } from '@/lib/schemas/server/server.ts';

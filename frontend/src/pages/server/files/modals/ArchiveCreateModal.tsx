@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { resolve } from 'pathe';
 import { z } from 'zod';
 import compressFiles from '@/api/server/files/compressFiles.ts';

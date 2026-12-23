@@ -1,11 +1,10 @@
-import { InputWrapper, Loader, mergeThemeOverrides, Stat, Tooltip } from '@mantine/core';
 import { createRoot } from 'react-dom/client';
 import { Extension, ExtensionContext } from 'shared';
 import getIcons from '@/api/getIcons.ts';
 import getSettings from '@/api/getSettings.ts';
 import App from '@/App.tsx';
-import { SpinnerLoader } from '@/elements/feedback/Spinner.tsx';
 import { registerIconReplacements } from '@/lib/iconReplacements.ts';
+import { mergeThemeOverrides, type MantineThemeOverride } from '@/lib/mantineThemeShim.ts';
 import { preloadRouterForPath } from '@/routers/routerImports.ts';
 import { registerAssetReloadHandler } from '@/stores/assetReload.ts';
 import { useGlobalStore } from '@/stores/global.ts';
@@ -30,31 +29,6 @@ for (const [path, module] of Object.entries({ ...extensionModulesTs, ...extensio
     console.error('Invalid frontend module', identifier, module);
   }
 }
-
-const baseTheme = {
-  cursorType: 'pointer' as const,
-  components: {
-    InputWrapper: InputWrapper.extend({
-      styles: (_theme, props) =>
-        props.description && props.description === props.error ? { description: { display: 'none' } } : {},
-    }),
-    Loader: Loader.extend({
-      defaultProps: {
-        loaders: { ...Loader.defaultLoaders, panel: SpinnerLoader },
-        type: 'panel',
-      },
-    }),
-    Stat: Stat.extend({
-      vars: (_theme, props) => ({
-        root: props.size === 'xs' ? { '--stat-label-fz': 'var(--mantine-font-size-sm)' } : {},
-      }),
-      styles: { label: { fontWeight: 500 } },
-    }),
-    Tooltip: Tooltip.extend({
-      styles: { tooltip: { '--code-bg': 'color-mix(in srgb, currentColor 15%, transparent)' } },
-    }),
-  },
-};
 
 registerAssetReloadHandler();
 
@@ -128,7 +102,7 @@ setExtensionStylesEnabled((identifier) => renderedInactiveExtensions?.includes(i
 
   createRoot(root!).render(
     <App
-      theme={mergeThemeOverrides(baseTheme, window.extensionContext.getMantineTheme())}
+      theme={mergeThemeOverrides(({} as MantineThemeOverride), window.extensionContext.getMantineTheme())}
       cssVariablesResolver={window.extensionContext.getMantineCssResolver()}
       settingsLoaded={settingsLoaded}
     />,

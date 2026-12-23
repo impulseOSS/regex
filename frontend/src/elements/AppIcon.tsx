@@ -1,4 +1,4 @@
-import { useComputedColorScheme } from '@mantine/core';
+import { useComputedColorScheme } from '@/lib/colorScheme.ts';
 import classNames from 'classnames';
 import { makeComponentHookable } from 'shared';
 import { useGlobalStore } from '@/stores/global.ts';

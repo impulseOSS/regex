@@ -1,5 +1,5 @@
 import { faCircleCheck, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import testBackupConfiguration from '@/api/admin/backup-configurations/testBackupConfiguration.ts';

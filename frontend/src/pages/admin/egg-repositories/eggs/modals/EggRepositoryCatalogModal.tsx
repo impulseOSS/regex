@@ -1,8 +1,7 @@
 import { faBook, faCheck, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Combobox, ModalProps, useCombobox, useModalsStack } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import getAllEggRepositoryEggs from '@/api/admin/egg-repositories/eggs/getAllEggRepositoryEggs.ts';
 import installEgg from '@/api/admin/egg-repositories/eggs/installEgg.ts';
@@ -14,11 +13,12 @@ import TextInput from '@/elements/input/TextInput.tsx';
 import Group from '@/elements/layout/Group.tsx';
 import Stack from '@/elements/layout/Stack.tsx';
 import FormModalFooter from '@/elements/modals/FormModalFooter.tsx';
-import { Modal } from '@/elements/modals/Modal.tsx';
+import { Modal, useModalsStack, type ModalProps } from '@/elements/modals/Modal.tsx';
 import Kbd from '@/elements/typography/Kbd.tsx';
 import Text from '@/elements/typography/Text.tsx';
 import { isInstalledEggUpdateAvailable } from '@/lib/domain/egg.ts';
 import { queryKeys } from '@/lib/queryKeys.ts';
+import { cn } from '@/lib/utils.ts';
 import {
   adminEggRepositoryCatalogEggSchema,
   adminEggRepositoryCatalogInstallSchema,
@@ -58,7 +58,9 @@ export default function EggRepositoryCatalogModal({
   const queryClient = useQueryClient();
 
   const stack = useModalsStack(['catalog', 'nest']);
-  const combobox = useCombobox();
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   const [selected, setSelected] = useState<CatalogEgg | null>(null);
   const [chosenNest, setChosenNest] = useState<Nest | null>(null);
@@ -77,7 +79,7 @@ export default function EggRepositoryCatalogModal({
   useEffect(() => {
     if (props.opened) {
       stack.open('catalog');
-      combobox.openDropdown();
+      setActiveIndex(0);
     } else {
       stack.closeAll();
       setSelected(null);
@@ -88,8 +90,12 @@ export default function EggRepositoryCatalogModal({
   }, [props.opened]);
 
   useEffect(() => {
-    if (props.opened) combobox.selectFirstOption();
-  }, [props.opened, items.map((item) => item.egg.uuid).join('|')]);
+    if (props.opened) setActiveIndex(0);
+  }, [props.opened, items.map((item) => item.egg.uuid).join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    listRef.current?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
 
   const defaultNest = selected?.egg.eggRepository.defaultNest ?? null;
   const targetNest = nest ?? chosenNest ?? defaultNest;
@@ -131,6 +137,31 @@ export default function EggRepositoryCatalogModal({
     },
   });
 
+  const submitOption = (value: string) => {
+    const item = items.find((entry) => entry.egg.uuid === value) ?? null;
+    setSelected(item);
+    form.setValues({
+      name: item?.egg.exportedEgg.name ?? '',
+      nestUuid: (nest ?? chosenNest ?? item?.egg.eggRepository.defaultNest)?.uuid ?? '',
+    });
+  };
+
+  const handleListKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (items.length === 0) return;
+      e.preventDefault();
+      setActiveIndex((current) =>
+        e.key === 'ArrowDown' ? (current + 1) % items.length : (current - 1 + items.length) % items.length,
+      );
+    } else if (e.key === 'Enter') {
+      const item = items[activeIndex] as CatalogEgg | undefined;
+      if (item) {
+        e.preventDefault();
+        submitOption(item.egg.uuid);
+      }
+    }
+  };
+
   const selectNest = (next: Nest | null) => {
     setChosenNest(next);
     form.setFieldValue('nestUuid', next?.uuid ?? '');
@@ -146,23 +177,12 @@ export default function EggRepositoryCatalogModal({
           withCloseButton={false}
           padding={0}
           size='lg'
-          transitionProps={{ transition: 'pop', duration: 150, onEntered: () => combobox.selectFirstOption() }}
         >
-          <Combobox
-            store={combobox}
-            onOptionSubmit={(value) => {
-              const item = items.find((item) => item.egg.uuid === value) ?? null;
-              setSelected(item);
-              form.setValues({
-                name: item?.egg.exportedEgg.name ?? '',
-                nestUuid: (nest ?? chosenNest ?? item?.egg.eggRepository.defaultNest)?.uuid ?? '',
-              });
-            }}
-            size='lg'
-            withinPortal={false}
-          >
+          <div onKeyDown={handleListKeyDown}>
             <div className='p-3 border-b border-(--mantine-color-default-border)'>
-              <Combobox.Search
+              <TextInput
+                autoFocus
+                size='lg'
                 value={search}
                 onChange={(e) => setSearch(e.currentTarget.value)}
                 onKeyDown={(e) => {
@@ -171,35 +191,31 @@ export default function EggRepositoryCatalogModal({
                 placeholder={t('pages.admin.eggRepositories.tabs.eggs.page.modal.catalog.searchPlaceholder', {})}
                 leftSection={<FontAwesomeIcon icon={faMagnifyingGlass} size='sm' />}
                 rightSection={loading ? <Spinner size={14} /> : undefined}
-                data-autofocus
-                styles={{
-                  input: {
-                    margin: 0,
-                    width: '100%',
-                    border: 'calc(0.0625rem * var(--mantine-scale)) solid var(--input-bd)',
-                    backgroundColor: 'var(--input-bg)',
-                    borderRadius: 'var(--input-radius)',
-                  },
-                }}
               />
             </div>
 
-            <div className='max-h-96 overflow-y-auto p-2'>
-              <Combobox.Options>
+            <div ref={listRef} className='max-h-96 overflow-y-auto p-2' role='listbox'>
+              <>
                 {items.length === 0 && (
-                  <Combobox.Empty>
+                  <div className='px-3 py-2 text-sm text-muted-foreground'>
                     {isEmpty
                       ? t('pages.admin.eggRepositories.tabs.eggs.page.modal.catalog.noEggs', {})
                       : t('elements.selectInput.noResults', {})}
-                  </Combobox.Empty>
+                  </div>
                 )}
 
                 {items.map((item, index) => (
-                  <Combobox.Option
+                  <div
                     key={item.egg.uuid}
-                    value={item.egg.uuid}
-                    selected={index === combobox.selectedOptionIndex}
-                    onMouseMove={() => combobox.selectOption(index)}
+                    role='option'
+                    aria-selected={index === activeIndex}
+                    data-active={index === activeIndex || undefined}
+                    className={cn('cursor-pointer rounded-md px-2 py-1.5', index === activeIndex && 'bg-accent')}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      submitOption(item.egg.uuid);
+                    }}
                   >
                     <Group gap='sm' wrap='nowrap' align='flex-start'>
                       <div className='flex flex-col min-w-0 flex-1'>
@@ -230,9 +246,9 @@ export default function EggRepositoryCatalogModal({
                         <FontAwesomeIcon icon={faCheck} className='shrink-0 mt-1 text-(--mantine-color-blue-5)' />
                       )}
                     </Group>
-                  </Combobox.Option>
+                  </div>
                 ))}
-              </Combobox.Options>
+              </>
 
               {data && data.total > items.length && (
                 <Text size='xs' c='dimmed' ta='center' py='xs'>
@@ -243,7 +259,7 @@ export default function EggRepositoryCatalogModal({
                 </Text>
               )}
             </div>
-          </Combobox>
+          </div>
 
           <form
             className='border-t border-(--mantine-color-default-border) px-4 py-3'

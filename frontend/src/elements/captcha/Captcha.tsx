@@ -3,7 +3,7 @@ import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import type ReCAPTCHA from 'react-google-recaptcha';
 import { faExclamationTriangle, faRotateRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useComputedColorScheme } from '@mantine/core';
+import { useComputedColorScheme } from '@/lib/colorScheme.ts';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { CapRef } from '@/elements/captcha/Cap.tsx';
 import type { FriendlyCaptchaRef } from '@/elements/captcha/FriendlyCaptcha.tsx';

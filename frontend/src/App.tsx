@@ -1,10 +1,3 @@
-import {
-  CSSVariablesResolver,
-  MantineProvider,
-  type MantineThemeOverride,
-  mergeThemeOverrides,
-  Text,
-} from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { createBrowserHistory } from 'history';
@@ -17,8 +10,10 @@ import getLanguages from './api/getLanguages.ts';
 import getSettings from './api/getSettings.ts';
 import ErrorBoundary from './elements/ErrorBoundary.tsx';
 import ExtensionSlot from './elements/ExtensionSlot.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { replaceEqualDeepWithDates } from './lib/queryCache.ts';
-import { combineCssVariablesResolvers, getForcedColorScheme, getThemeVariant } from './lib/themeVariants.ts';
+import { mergeThemeOverrides, type CSSVariablesResolver, type MantineThemeOverride } from './lib/mantineThemeShim.ts';
+import { combineCssVariablesResolvers, getThemeVariant } from './lib/themeVariants.ts';
 import { useApplyAnimationPreference } from './plugins/motion/useAnimations.ts';
 import { HistoryContext } from './providers/contexts/historyContext.ts';
 import { CurrentWindowProvider } from './providers/CurrentWindowProvider.tsx';
@@ -30,8 +25,6 @@ import TransitionHistoryRouter from './routers/TransitionHistoryRouter.tsx';
 import { useGlobalStore } from './stores/global.ts';
 import { useThemeVariantStore } from './stores/themeVariant.ts';
 
-import '@mantine/core/styles.css';
-import '@gfazioli/mantine-window/styles.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -145,13 +138,6 @@ export default function App({
     <>
       {Object.keys(settings).length > 0 ? (
         <ErrorBoundary theme={variantTheme.theme}>
-          <MantineProvider
-            theme={variantTheme.theme}
-            cssVariablesResolver={variantTheme.cssVariablesResolver}
-            defaultColorScheme='dark'
-            forceColorScheme={getForcedColorScheme()}
-            deduplicateInlineStyles
-          >
             <QueryClientProvider client={queryClient}>
               <TranslationProvider>
                 <ToastProvider>
@@ -179,24 +165,17 @@ export default function App({
                 </ToastProvider>
               </TranslationProvider>
             </QueryClientProvider>
-          </MantineProvider>
         </ErrorBoundary>
       ) : (
         <>
-          <MantineProvider
-            theme={variantTheme.theme}
-            cssVariablesResolver={variantTheme.cssVariablesResolver}
-            defaultColorScheme='dark'
-            forceColorScheme={getForcedColorScheme()}
-            deduplicateInlineStyles
-          >
+          <div className='flex min-h-svh flex-col items-center justify-center gap-4 p-6'>
             <Spinner.Centered />
             {loadWarning && (
               <Text size='sm' c='dimmed' ta='center'>
                 Having trouble connecting to the server. Retrying...
               </Text>
             )}
-          </MantineProvider>
+          </div>
         </>
       )}
 

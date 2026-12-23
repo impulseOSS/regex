@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import recreateDatabase from '@/api/server/databases/recreateDatabase.ts';
 import TextInput from '@/elements/input/TextInput.tsx';

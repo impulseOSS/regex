@@ -1,4 +1,4 @@
-import { SelectProps } from '@mantine/core';
+import type { SelectProps } from '@/elements/input/Select.tsx';
 import { useQuery } from '@tanstack/react-query';
 import getTimezones from '@/api/getTimezones.ts';
 import Select from '@/elements/input/Select.tsx';

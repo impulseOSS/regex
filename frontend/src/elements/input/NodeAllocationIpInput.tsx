@@ -1,4 +1,4 @@
-import { AutocompleteProps, ComboboxItemGroup } from '@mantine/core';
+import type { AutocompleteProps } from '@/elements/input/Autocomplete.tsx';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { makeComponentHookable } from 'shared';
@@ -46,13 +46,14 @@ function NodeAllocationIpInput({ nodeUuid, suggestedIps, ...rest }: Props) {
         return true;
       });
 
-    const groups: ComboboxItemGroup<string>[] = [
-      { group: t('common.elements.nodeAllocationIpInput.anyAddress', {}), items: ANY_ADDRESSES },
+    const toItems = (ips: string[]) => ips.map((ip) => ({ value: ip, label: ip }));
+    const groups = [
+      { group: t('common.elements.nodeAllocationIpInput.anyAddress', {}), items: toItems(ANY_ADDRESSES) },
       {
         group: t('common.elements.nodeAllocationIpInput.nodeInterfaces', {}),
-        items: unseen([...(suggestedIps ?? []), ...(systemIps ?? [])]),
+        items: toItems(unseen([...(suggestedIps ?? []), ...(systemIps ?? [])])),
       },
-      { group: t('common.elements.nodeAllocationIpInput.inUse', {}), items: unseen(allocationIps) },
+      { group: t('common.elements.nodeAllocationIpInput.inUse', {}), items: toItems(unseen(allocationIps)) },
     ];
 
     return groups.filter((group) => group.items.length > 0);

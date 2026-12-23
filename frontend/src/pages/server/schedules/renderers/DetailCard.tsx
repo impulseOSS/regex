@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Stat } from '@mantine/core';
+import Stat from '@/elements/data-display/Stat.tsx';
 import Card from '@/elements/data-display/Card.tsx';
 import Icon, { type IconLike } from '@/elements/data-display/Icon.tsx';
 import ThemeIcon from '@/elements/data-display/ThemeIcon.tsx';

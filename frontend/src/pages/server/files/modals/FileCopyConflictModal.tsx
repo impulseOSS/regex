@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { basename, dirname, join } from 'pathe';
 import { useEffect, useMemo, useState } from 'react';
 import { z } from 'zod';

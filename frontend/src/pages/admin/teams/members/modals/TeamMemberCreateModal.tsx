@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import createTeamMember from '@/api/admin/teams/members/createTeamMember.ts';

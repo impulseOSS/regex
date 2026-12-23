@@ -1,17 +1,30 @@
-import { AutocompleteProps, Autocomplete as MantineAutocomplete } from '@mantine/core';
 import { forwardRef } from 'react';
 import { makeComponentHookable } from 'shared';
+import { SingleCombobox, type SingleComboboxProps } from '@/elements/input/Combobox.tsx';
 
-const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(({ className, value, ...rest }, ref) => {
-  return (
-    <MantineAutocomplete
-      ref={ref}
-      className={className}
-      placeholder={typeof rest.label === 'string' ? rest.label : undefined}
-      value={value ?? ''}
-      {...rest}
-    />
-  );
-});
+export interface AutocompleteProps extends Omit<SingleComboboxProps, 'value' | 'onChange' | 'allowDeselect' | 'defaultValue'> {
+  value?: string;
+  onChange?: (value: string) => void;
+  onOptionSubmit?: (option: string) => void;
+  onSubmit?: (value: string) => void;
+}
+
+const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
+  ({ className, value, onChange, onOptionSubmit, onSubmit, ...rest }, ref) => {
+    return (
+      <SingleCombobox
+        ref={ref}
+        className={className}
+        freeText
+        searchable
+        value={value ?? ''}
+        onChange={(next) => onChange?.(next ?? '')}
+        onOptionSubmit={onOptionSubmit}
+        onSubmit={onSubmit}
+        {...rest}
+      />
+    );
+  },
+);
 
 export default makeComponentHookable(Autocomplete);

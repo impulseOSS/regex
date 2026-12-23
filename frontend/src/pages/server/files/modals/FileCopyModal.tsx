@@ -1,6 +1,6 @@
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { ModalProps } from '@mantine/core';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { join, resolve } from 'pathe';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';

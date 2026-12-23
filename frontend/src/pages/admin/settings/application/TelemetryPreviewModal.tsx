@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import Button from '@/elements/buttons/Button.tsx';
 import HljsCode from '@/elements/editors/HljsCode.tsx';
 import { Modal, ModalFooter } from '@/elements/modals/Modal.tsx';

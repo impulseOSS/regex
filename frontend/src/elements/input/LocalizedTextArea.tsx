@@ -1,9 +1,10 @@
-import { Box, Group, Select, Textarea, type TextareaProps } from '@mantine/core';
+import Select from '@/elements/input/Select.tsx';
+import TextArea, { type TextAreaProps } from '@/elements/input/TextArea.tsx';
 import { useCallback, useMemo, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import { getTranslations, useTranslations } from '@/providers/TranslationProvider.tsx';
 
-interface LocalizedTextAreaProps extends Omit<TextareaProps, 'value' | 'onChange'> {
+interface LocalizedTextAreaProps extends Omit<TextAreaProps, 'value' | 'onChange'> {
   languages: string[];
   value: string | null;
   setValue: (value: string | null) => void;
@@ -80,18 +81,18 @@ function LocalizedTextArea({
   );
 
   return (
-    <Textarea
+    <TextArea
       {...textareaProps}
       label={
-        <Group justify='space-between' align='center' wrap='nowrap' gap='xs' w='100%'>
-          <Box style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>
+        <div className='flex w-full items-center justify-between gap-2'>
+          <span className='flex min-w-0 flex-1 items-center'>
             {label}
             {isRequired && (
-              <span aria-hidden style={{ color: 'var(--input-asterisk-color, var(--mantine-color-error))' }}>
+              <span aria-hidden className='text-destructive'>
                 &nbsp;*
               </span>
             )}
-          </Box>
+          </span>
           <Select
             data={selectData}
             value={selectedLang}
@@ -109,9 +110,8 @@ function LocalizedTextArea({
               },
             }}
           />
-        </Group>
+        </div>
       }
-      labelProps={{ labelElement: 'div', style: { display: 'block', width: '100%' } }}
       value={currentValue}
       placeholder={placeholders?.[selectedLang] ?? (typeof label === 'string' ? label : undefined)}
       onChange={handleChange}

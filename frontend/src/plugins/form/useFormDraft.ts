@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import isEqual from 'fast-deep-equal';
 import { useEffect } from 'react';
 import { useBlocker } from '@/plugins/useBlocker.ts';
@@ -8,7 +8,7 @@ import { isWithinFormDraftScope, useFormDraftStoreApi } from '@/stores/formDraft
  * Mantine's own `isDirty()` trusts per-field flags once any field was edited, which misses
  * differences introduced by `setValues` (e.g. a restored draft). Compare against the snapshot instead.
  */
-export const isFormDirty = <T>(form: UseFormReturnType<T>) => !isEqual(form.getValues(), form.getInitialValues());
+export const isFormDirty = <T extends Record<string, any>>(form: UseFormReturnType<T>) => !isEqual(form.getValues(), form.getInitialValues());
 
 /**
  * Keeps unsaved edits of a form alive across unmounts within the nearest `FormDraftScope`, and reports
@@ -18,7 +18,7 @@ export const isFormDirty = <T>(form: UseFormReturnType<T>) => !isEqual(form.getV
  * Re-renders keep the dirty flag in sync; uncontrolled forms must also call the returned `sync` from
  * `onValuesChange`, since typing doesn't re-render them.
  */
-export function useFormDraft<T>(form: UseFormReturnType<T>, key: string) {
+export function useFormDraft<T extends Record<string, any>>(form: UseFormReturnType<T>, key: string) {
   const store = useFormDraftStoreApi();
 
   const sync = () => store?.getState().setDirty(key, isFormDirty(form));

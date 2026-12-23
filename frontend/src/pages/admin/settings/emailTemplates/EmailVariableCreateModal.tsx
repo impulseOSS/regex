@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import createEmailVariable from '@/api/admin/settings/email-templates/variables/createEmailVariable.ts';
 import Button from '@/elements/buttons/Button.tsx';

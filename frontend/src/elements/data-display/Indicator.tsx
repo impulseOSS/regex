@@ -22,7 +22,7 @@ export default function Indicator({
       {copy ? (
         <CopyOnClick
           content={copy}
-          className={classNames('flex max-w-full items-center gap-1.5 hover:text-(--mantine-color-text)', className)}
+          className={classNames('flex max-w-full items-center gap-1.5 hover:text-foreground', className)}
         >
           <Icon icon={icon} size='sm' className='shrink-0' />
           <span className='sr-only'>{label}</span>

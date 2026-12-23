@@ -1,4 +1,4 @@
-import { SelectProps } from '@mantine/core';
+import type { SelectProps } from '@/elements/input/Select.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import getTeamPresets from '@/api/me/teams/presets/getTeamPresets.ts';

@@ -1,4 +1,4 @@
-import { useComputedColorScheme } from '@mantine/core';
+import { useComputedColorScheme } from '@/lib/colorScheme.ts';
 import {
   MouseEvent as ReactMouseEvent,
   TouchEvent as ReactTouchEvent,

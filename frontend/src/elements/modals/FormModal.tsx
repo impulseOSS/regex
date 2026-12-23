@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { ReactNode, SubmitEventHandler } from 'react';
 import { Modal } from './Modal.tsx';
 

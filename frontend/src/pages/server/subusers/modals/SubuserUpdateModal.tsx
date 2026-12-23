@@ -1,6 +1,6 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useMemo } from 'react';
 import { z } from 'zod';
 import updateSubuser from '@/api/server/subusers/updateSubuser.ts';
@@ -58,7 +58,7 @@ export default function SubuserUpdateModal({ subuser, ...props }: Props) {
         ignoredFiles: stripInheritedIgnoredFiles(subuser.ignoredFiles, server.ignoredFiles),
       }),
       onSubmit: async (values) => {
-        const permissions = Array.from(values.permissions);
+        const permissions = Array.from(values.permissions as string[]);
         const permissionsChanged =
           permissions.length !== subuser.permissions.length ||
           permissions.some((permission) => !subuser.permissions.includes(permission));

@@ -1,4 +1,4 @@
-import type { MantineColor } from '@mantine/core';
+import { MantineColor } from '@/lib/styleProps.ts';
 import { AdminExtensionList } from '@/api/admin/extensions/getAdminExtensions.ts';
 import { ExtensionSupervisorState } from '@/api/admin/extensions/manage/getExtensionStatus.ts';
 import { AdminBackendExtension } from '@/lib/schemas/admin/backendExtension.ts';

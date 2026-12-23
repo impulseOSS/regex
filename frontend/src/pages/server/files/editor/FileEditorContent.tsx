@@ -1,4 +1,4 @@
-import { useMergedRef } from '@mantine/hooks';
+import { useMergedRef } from '@/lib/hooks.ts';
 import classNames from 'classnames';
 import { RefObject, useEffect, useId, useRef } from 'react';
 import { FileEditorActionContext } from 'shared/src/registries/pages/server/files';

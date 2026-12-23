@@ -1,17 +1,15 @@
-import { TimeInput as MantineTimeInput, TimeInputProps } from '@mantine/dates';
 import { forwardRef } from 'react';
 import { makeComponentHookable } from 'shared';
-import '@mantine/dates/styles.css';
+import TextInput, { type TextInputProps } from '@/elements/input/TextInput.tsx';
 
-const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(({ className, ...rest }, ref) => {
-  return (
-    <MantineTimeInput
-      ref={ref}
-      className={className}
-      placeholder={typeof rest.label === 'string' ? rest.label : undefined}
-      {...rest}
-    />
-  );
+export interface TimeInputProps extends Omit<TextInputProps, 'type'> {
+  withSeconds?: boolean;
+  withDropdown?: boolean;
+}
+
+const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(({ withSeconds, withDropdown, ...rest }, ref) => {
+  void withDropdown;
+  return <TextInput ref={ref} type='time' step={withSeconds ? 1 : 60} {...rest} />;
 });
 
 export default makeComponentHookable(TimeInput);

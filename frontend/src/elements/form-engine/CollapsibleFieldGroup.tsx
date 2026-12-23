@@ -1,4 +1,4 @@
-import { FormErrors, UseFormReturnType } from '@mantine/form';
+import type { FormErrors, UseFormReturnType } from '@/lib/form.ts';
 import { useEffect, useId, useState } from 'react';
 import Collapse from '@/elements/layout/Collapse.tsx';
 import { DividerHeader } from './DividerHeader.tsx';

@@ -1,6 +1,6 @@
 import { faFile, faFolder } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Anchor } from '@mantine/core';
+import Anchor from '@/elements/typography/Anchor.tsx';
 import classNames from 'classnames';
 import { join } from 'pathe';
 import { useMemo, useState } from 'react';

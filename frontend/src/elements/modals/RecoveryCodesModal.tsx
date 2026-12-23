@@ -1,6 +1,7 @@
 import { faDownload } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { DownloadTrigger, ModalProps } from '@mantine/core';
+import DownloadTrigger from '@/elements/feedback/DownloadTrigger.tsx';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import Button from '@/elements/buttons/Button.tsx';
 import CopyOnClick from '@/elements/CopyOnClick.tsx';
 import Stack from '@/elements/layout/Stack.tsx';

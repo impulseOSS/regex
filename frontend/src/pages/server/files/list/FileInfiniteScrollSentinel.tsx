@@ -1,4 +1,4 @@
-import { useIntersection } from '@mantine/hooks';
+import { useIntersection } from '@/lib/hooks.ts';
 import { useEffect } from 'react';
 import Button from '@/elements/buttons/Button.tsx';
 import { TableData, TableRow } from '@/elements/data-display/Table.tsx';

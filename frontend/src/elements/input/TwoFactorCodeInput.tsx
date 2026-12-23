@@ -1,4 +1,4 @@
-import { PinInputProps } from '@mantine/core';
+import type { PinInputProps } from '@/elements/input/PinInput.tsx';
 import PinInput from '@/elements/input/PinInput.tsx';
 import Center from '@/elements/layout/Center.tsx';
 

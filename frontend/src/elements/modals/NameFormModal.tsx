@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { ReactNode, useMemo } from 'react';
 import { z } from 'zod';
 import TextInput from '@/elements/input/TextInput.tsx';

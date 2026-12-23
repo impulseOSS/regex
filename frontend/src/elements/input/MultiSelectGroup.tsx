@@ -1,4 +1,9 @@
-import { Badge, Checkbox, type ComboboxItem, Group, MultiSelect, type MultiSelectProps, Text } from '@mantine/core';
+import Badge from '@/elements/data-display/Badge.tsx';
+import Checkbox from '@/elements/input/Checkbox.tsx';
+import Group from '@/elements/layout/Group.tsx';
+import MultiSelect, { type MultiSelectProps } from '@/elements/input/MultiSelect.tsx';
+import Text from '@/elements/typography/Text.tsx';
+import type { ComboboxItem } from '@/lib/combobox.ts';
 import { useMemo, useState } from 'react';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 
@@ -74,7 +79,7 @@ export default function MultiSelectGroup({ data, value, defaultValue = [], onCha
   const renderOption: MultiSelectProps['renderOption'] = ({ option, checked }) => {
     const item = option as SelectItem;
 
-    if (item.isSelectAll) {
+    if (item.isSelectAll || isSelectAll(item.value)) {
       const group = getGroup(item.value);
       const items = groupMap[group] ?? [];
 
@@ -83,12 +88,12 @@ export default function MultiSelectGroup({ data, value, defaultValue = [], onCha
       const some = selected > 0 && !all;
 
       return (
-        <Group w='100%'>
-          <Checkbox checked={all} indeterminate={some} size='xs' />
+        <Group className='w-full'>
+          <Checkbox checked={all} indeterminate={some} size='xs' onChange={() => undefined} />
           <Text size='sm' fw={600}>
             {item.label}
           </Text>
-          <Badge ml='auto' size='xs' variant='light'>
+          <Badge className='ml-auto' size='xs' variant='light'>
             {selected}/{items.length}
           </Badge>
         </Group>
@@ -97,7 +102,7 @@ export default function MultiSelectGroup({ data, value, defaultValue = [], onCha
 
     return (
       <Group>
-        <Checkbox checked={checked} size='xs' />
+        <Checkbox checked={checked} size='xs' onChange={() => undefined} />
         <Text size='sm'>{item.label}</Text>
       </Group>
     );

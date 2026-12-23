@@ -1,5 +1,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Box, Stepper, Text, Title } from '@mantine/core';
+import Box from '@/elements/layout/Box.tsx';
+import Stepper from '@/elements/navigation/Stepper.tsx';
+import Text from '@/elements/typography/Text.tsx';
+import Title from '@/elements/typography/Title.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';

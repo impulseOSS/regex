@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import leaveTeam from '@/api/me/teams/leaveTeam.ts';
 import ConfirmationModal from '@/elements/modals/ConfirmationModal.tsx';

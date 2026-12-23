@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import getServers from '@/api/admin/servers/getServers.ts';
 import createSystemBackupPolicyServer from '@/api/admin/system-backup-policies/servers/createSystemBackupPolicyServer.ts';

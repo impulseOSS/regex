@@ -1,22 +1,24 @@
 import { faCubesStacked } from '@fortawesome/free-solid-svg-icons';
-import {
-  Group,
-  GroupProps,
-  Pagination as MantinePagination,
-  MantineSpacing,
-  Table as MantineTable,
-  TableTdProps,
-  TableTrProps,
-} from '@mantine/core';
 import classNames from 'classnames';
-import { forwardRef, ReactNode, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { ComponentPropsWithoutRef, forwardRef, ReactNode, useEffect, useRef, useState } from 'react';
+import {
+  Pagination as ReuiPagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+} from '@/components/ui/pagination.tsx';
+import { Table as ReuiTable, TableBody as ReuiTableBody, TableCell, TableHead as ReuiTableHead, TableHeader as ReuiTableHeader, TableRow as ReuiTableRow } from '@/components/ui/table.tsx';
 import EmptyState from '@/elements/feedback/EmptyState.tsx';
 import ErrorState from '@/elements/feedback/ErrorState.tsx';
 import Spinner from '@/elements/feedback/Spinner.tsx';
+import Group, { type GroupProps } from '@/elements/layout/Group.tsx';
 import Checkbox from '@/elements/input/Checkbox.tsx';
 import Select from '@/elements/input/Select.tsx';
 import { isOverlayKeyEvent } from '@/lib/dom/overlayFocus.ts';
 import { type LazyString, resolveString } from '@/lib/lazy.ts';
+import { MantineSpacing, spacingCss } from '@/lib/styleProps.ts';
 import { isActiveWindow, matchesShortcut } from '@/plugins/quick-actions/useKeyboardShortcuts.ts';
 import { TABLE_PER_PAGE_OPTIONS } from '@/plugins/resource/useTablePerPage.ts';
 import { useCurrentWindow } from '@/providers/CurrentWindowProvider.tsx';
@@ -34,73 +36,89 @@ export interface TableHeaderProps {
 export const TableHeader = ({ name, hint, content, className, rightSection, onClick }: TableHeaderProps) => {
   if (content !== undefined) {
     return (
-      <MantineTable.Th className={classNames('py-2', className)} onClick={onClick}>
+      <ReuiTableHead className={classNames('py-2', className)} onClick={onClick}>
         {content}
-      </MantineTable.Th>
+      </ReuiTableHead>
     );
   }
 
   const resolvedName = resolveString(name);
   if (!resolvedName) {
-    return <MantineTable.Th className={classNames('py-2', className)} />;
+    return <ReuiTableHead className={classNames('py-2', className)} />;
   }
 
   const resolvedHint = resolveString(hint);
 
   return (
-    <MantineTable.Th className={classNames('font-normal! text-nowrap', className)} onClick={onClick}>
+    <ReuiTableHead className={classNames('font-normal! whitespace-nowrap', className)} onClick={onClick}>
       <div className='flex flex-row items-center gap-2'>
         {resolvedHint ? (
           <div className='flex flex-col'>
             <span>{resolvedName}</span>
-            <span className='text-xs text-(--mantine-color-dimmed)'>{resolvedHint}</span>
+            <span className='text-xs text-muted-foreground'>{resolvedHint}</span>
           </div>
         ) : (
           <span>{resolvedName}</span>
         )}{' '}
         {rightSection}
       </div>
-    </MantineTable.Th>
+    </ReuiTableHead>
   );
 };
 
 export const TableHead = ({ children }: { children: ReactNode }) => {
   return (
-    <MantineTable.Thead>
-      <MantineTable.Tr>{children}</MantineTable.Tr>
-    </MantineTable.Thead>
+    <ReuiTableHeader>
+      <ReuiTableRow>{children}</ReuiTableRow>
+    </ReuiTableHeader>
   );
 };
 
 export const TableBody = ({ children }: { children: ReactNode }) => {
-  return <MantineTable.Tbody>{children}</MantineTable.Tbody>;
+  return <ReuiTableBody>{children}</ReuiTableBody>;
 };
 
-export const TableRow = forwardRef<HTMLTableRowElement, TableTrProps>(
-  ({ className, children, onMouseDown, ...rest }, ref) => {
-    return (
-      <MantineTable.Tr
-        ref={ref}
-        className={className}
-        onMouseDown={(e) => {
-          if (e.shiftKey && rest.onClick) e.preventDefault();
-          onMouseDown?.(e);
-        }}
-        {...rest}
-      >
-        {children}
-      </MantineTable.Tr>
-    );
-  },
-);
+export type TableRowProps = ComponentPropsWithoutRef<'tr'> & { bg?: string };
+export type TableCellProps = ComponentPropsWithoutRef<'td'>;
 
-export const TableData = forwardRef<HTMLTableCellElement, TableTdProps>(({ className, children, ...rest }, ref) => {
+export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(({ className, children, onMouseDown, bg, style, ...rest }, ref) => {
   return (
-    <MantineTable.Td ref={ref} className={classNames('text-nowrap', className)} {...rest}>
+    <ReuiTableRow
+      ref={ref}
+      className={className}
+      style={bg ? { backgroundColor: bg, ...style } : style}
+      onMouseDown={(e) => {
+        if (e.shiftKey && rest.onClick) e.preventDefault();
+        onMouseDown?.(e);
+      }}
+      {...rest}
+    >
       {children}
-    </MantineTable.Td>
+    </ReuiTableRow>
   );
 });
+
+export const TableData = forwardRef<HTMLTableCellElement, TableCellProps>(({ className, children, ...rest }, ref) => {
+  return (
+    <TableCell ref={ref} className={classNames('whitespace-nowrap', className)} {...rest}>
+      {children}
+    </TableCell>
+  );
+});
+
+function paginationRange(current: number, total: number): Array<number | 'ellipsis'> {
+  const pages = new Set<number>([1, total]);
+  for (const page of [current - 1, current, current + 1]) {
+    if (page >= 1 && page <= total) pages.add(page);
+  }
+  const sorted = [...pages].sort((a, b) => a - b);
+  const range: Array<number | 'ellipsis'> = [];
+  sorted.forEach((page, index) => {
+    if (index > 0 && page - sorted[index - 1] > 1) range.push('ellipsis');
+    range.push(page);
+  });
+  return range;
+}
 
 interface PaginationProps<T> {
   data: Pagination<T>;
@@ -196,7 +214,7 @@ export function Pagination<T>({
 
   return isFirstPage && isLastPage && !withPerPage ? null : (
     <Group ref={rootRef} justify='space-between' hidden={rangeEnd === 0} {...props}>
-      <p className='text-sm leading-5 text-(--mantine-color-dimmed)'>
+      <p className='text-sm leading-5 text-muted-foreground'>
         {t('common.table.pagination.results', {
           start: rangeStart,
           end: rangeEnd,
@@ -217,7 +235,62 @@ export function Pagination<T>({
           />
         )}
         {totalPages > 1 && (
-          <MantinePagination boundaries={1} value={currentPage} total={totalPages} onChange={setPage} />
+          <ReuiPagination className='mx-0 w-auto'>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationLink href='#' aria-label='First page' className={isFirstPage ? 'pointer-events-none opacity-40' : ''} onClick={(e) => {
+                  e.preventDefault();
+                  setPage(1);
+                }}>
+                  <ChevronsLeft className='size-4' />
+                </PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href='#' aria-label='Previous page' className={isFirstPage ? 'pointer-events-none opacity-40' : ''} onClick={(e) => {
+                  e.preventDefault();
+                  setPage(currentPage - 1);
+                }}>
+                  <ChevronLeft className='size-4' />
+                </PaginationLink>
+              </PaginationItem>
+              {paginationRange(currentPage, totalPages).map((page, index) =>
+                page === 'ellipsis' ? (
+                  <PaginationItem key={`ellipsis-${index}`}>
+                    <PaginationEllipsis />
+                  </PaginationItem>
+                ) : (
+                  <PaginationItem key={page}>
+                    <PaginationLink
+                      href='#'
+                      isActive={page === currentPage}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setPage(page);
+                      }}
+                    >
+                      {page}
+                    </PaginationLink>
+                  </PaginationItem>
+                ),
+              )}
+              <PaginationItem>
+                <PaginationLink href='#' aria-label='Next page' className={isLastPage ? 'pointer-events-none opacity-40' : ''} onClick={(e) => {
+                  e.preventDefault();
+                  setPage(currentPage + 1);
+                }}>
+                  <ChevronRight className='size-4' />
+                </PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href='#' aria-label='Last page' className={isLastPage ? 'pointer-events-none opacity-40' : ''} onClick={(e) => {
+                  e.preventDefault();
+                  setPage(totalPages);
+                }}>
+                  <ChevronsRight className='size-4' />
+                </PaginationLink>
+              </PaginationItem>
+            </PaginationContent>
+          </ReuiPagination>
         )}
       </Group>
     </Group>
@@ -266,16 +339,8 @@ export default function Table({
 }: TableProps) {
   return (
     <div
-      style={
-        flush
-          ? undefined
-          : {
-              borderRadius: 'var(--mantine-radius-md)',
-              border: '1px solid var(--mantine-color-default-border)',
-              background: 'var(--mantine-color-default)',
-              overflow: 'hidden',
-            }
-      }
+      className={flush ? undefined : 'overflow-hidden rounded-md border border-border bg-card'}
+      style={verticalSpacing ? ({ ['--table-vspace' as string]: spacingCss(verticalSpacing) } as React.CSSProperties) : undefined}
     >
       {!error && pagination && onPageSelect && pagination.total > pagination.perPage && (
         <Pagination
@@ -287,15 +352,14 @@ export default function Table({
         />
       )}
 
-      <MantineTable.ScrollContainer minWidth={0} type='native'>
-        <div style={{ position: 'relative', ...(loading ? { minHeight: '10rem' } : {}) }}>
-          <MantineTable
-            stickyHeader
-            verticalSpacing={verticalSpacing}
-            highlightOnHover={(pagination?.total ?? 0) > 0 && !loading}
+      <div className='overflow-x-auto'>
+        <div className='relative' style={loading ? { minHeight: '10rem' } : undefined}>
+          <ReuiTable
             className={classNames(
               allowSelect ? undefined : 'select-none',
-              loading && 'opacity-50 pointer-events-none transition-opacity',
+              loading && 'pointer-events-none opacity-50 transition-opacity',
+              verticalSpacing && '[&_td]:py-[var(--table-vspace)]',
+              '[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-card',
             )}
           >
             <TableHead>
@@ -303,16 +367,16 @@ export default function Table({
                 <TableHeader key={`column-${index}`} {...(typeof column === 'object' ? column : { name: column })} />
               ))}
             </TableHead>
-            <MantineTable.Tbody>{!error && !(pagination?.total === 0 && !loading) && children}</MantineTable.Tbody>
-          </MantineTable>
+            <ReuiTableBody>{!error && !(pagination?.total === 0 && !loading) && children}</ReuiTableBody>
+          </ReuiTable>
 
           {loading && (
-            <div className='absolute inset-0 z-20 flex items-center justify-center pointer-events-none'>
+            <div className='pointer-events-none absolute inset-0 z-20 flex items-center justify-center'>
               <Spinner />
             </div>
           )}
         </div>
-      </MantineTable.ScrollContainer>
+      </div>
 
       {error ? (
         <div className='p-2.5'>
@@ -388,4 +452,12 @@ export const TableSelectionCell = ({ id, checked, disabled, onChange }: TableSel
       />
     </TableData>
   );
+};
+
+/** Compound table-parts alias matching the old `Table.Thead` etc. shape. */
+export const TableParts = {
+  Thead: TableHead,
+  Tbody: TableBody,
+  Tr: TableRow,
+  Td: TableData,
 };

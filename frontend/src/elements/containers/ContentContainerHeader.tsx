@@ -1,6 +1,8 @@
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Group, Text, Title, TitleOrder } from '@mantine/core';
+import Group from '@/elements/layout/Group.tsx';
+import Text from '@/elements/typography/Text.tsx';
+import Title, { type TitleOrder } from '@/elements/typography/Title.tsx';
 import classNames from 'classnames';
 import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';

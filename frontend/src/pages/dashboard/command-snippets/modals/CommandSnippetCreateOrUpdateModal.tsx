@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import createCommandSnippet from '@/api/me/command-snippets/createCommandSnippet.ts';
 import updateCommandSnippet from '@/api/me/command-snippets/updateCommandSnippet.ts';

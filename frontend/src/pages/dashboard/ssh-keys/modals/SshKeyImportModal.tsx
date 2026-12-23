@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import importSshKeys from '@/api/me/ssh-keys/importSshKeys.ts';
 import Select from '@/elements/input/Select.tsx';

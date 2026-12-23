@@ -1,6 +1,5 @@
 import type { HookableComponentBase } from 'shared';
 import { faCircle, faPalette, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
-import { type CSSVariablesResolver, type MantineThemeOverride } from '@mantine/core';
 import type { IconLike } from '@/elements/data-display/Icon.tsx';
 import type { LazyString } from '@/lib/lazy.ts';
 import { addIconReplacement } from '@/lib/iconReplacements.ts';
@@ -59,8 +58,9 @@ export interface ThemeVariantDefinition {
   schemes: ThemeScheme[];
   /** id of the `ThemeVariantCategory` this variant is listed under */
   category?: string;
-  mantineTheme?: MantineThemeOverride;
-  cssVariablesResolver?: CSSVariablesResolver;
+  /** @deprecated extensions could contribute a Mantine theme; ignored under ReUI. Kept for API compatibility. */
+  mantineTheme?: Record<string, unknown>;
+  cssVariablesResolver?: unknown;
   /**
    * CSS that only applies while the variant is active, e.g. `() => import('./styles/xp.css?inline')`. Variants sharing
    * a loader function share the parsed sheet.
@@ -168,21 +168,11 @@ export function getForcedColorScheme(): ThemeScheme | undefined {
 }
 
 export function combineCssVariablesResolvers(
-  resolvers: (CSSVariablesResolver | null | undefined)[],
-): CSSVariablesResolver | undefined {
-  const active = resolvers.filter((resolver): resolver is CSSVariablesResolver => Boolean(resolver));
+  resolvers: any[],
+): unknown {
+  const active = resolvers.filter((resolver) => Boolean(resolver));
   if (active.length <= 1) return active[0];
-
-  return (theme) => {
-    const combined = { variables: {}, light: {}, dark: {} };
-
-    for (const resolver of active) {
-      const result = resolver(theme);
-      Object.assign(combined.variables, result.variables);
-      Object.assign(combined.light, result.light);
-      Object.assign(combined.dark, result.dark);
-    }
-
-    return combined;
-  };
+  // CSS variable resolvers were a MantineProvider concept; under ReUI the
+  // tokens live in app.css, so merged resolvers have no effect.
+  return active[0];
 }

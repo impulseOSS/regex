@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import updateTeamMember from '@/api/me/teams/members/updateTeamMember.ts';
 import MultiSelect from '@/elements/input/MultiSelect.tsx';

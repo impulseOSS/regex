@@ -1,6 +1,6 @@
 import { faSkull } from '@fortawesome/free-solid-svg-icons';
-import { useForm } from '@mantine/form';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useForm } from '@/lib/form.ts';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useState } from 'react';
 import { z } from 'zod';
 import { httpErrorToHuman } from '@/api/axios.ts';

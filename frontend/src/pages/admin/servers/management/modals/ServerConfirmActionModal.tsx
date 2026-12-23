@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import clearServerState from '@/api/admin/servers/clearServerState.ts';
 import updateServer from '@/api/admin/servers/updateServer.ts';

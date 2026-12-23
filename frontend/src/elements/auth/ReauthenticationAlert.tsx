@@ -1,5 +1,5 @@
 import { faShieldHalved } from '@fortawesome/free-solid-svg-icons';
-import { useCountdown } from '@mantine/hooks';
+import { useCountdown } from '@/lib/hooks.ts';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReauthenticationLevel } from '@/lib/auth/reauthentication.ts';
 import endReauthentication from '@/api/me/account/reauthentication/endReauthentication.ts';

@@ -1,4 +1,4 @@
-import { useComputedColorScheme } from '@mantine/core';
+import { useComputedColorScheme } from '@/lib/colorScheme.ts';
 import {
   type BaseCodeOptions,
   DEFAULT_VIRTUAL_FILE_METRICS,

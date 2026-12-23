@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import renameTunnel from '@/api/server/tunnel/renameTunnel.ts';

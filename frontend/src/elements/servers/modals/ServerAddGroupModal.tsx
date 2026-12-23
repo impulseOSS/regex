@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import type { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import updateServerGroup from '@/api/me/servers/groups/updateServerGroup.ts';
 import ResourceSelectModal from '@/elements/modals/ResourceSelectModal.tsx';

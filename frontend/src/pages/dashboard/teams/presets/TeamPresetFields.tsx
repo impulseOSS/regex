@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { useMemo } from 'react';
 import { z } from 'zod';
 import IgnoredFilesInput from '@/elements/input/IgnoredFilesInput.tsx';

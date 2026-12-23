@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import getDatabaseHosts from '@/api/admin/database-hosts/getDatabaseHosts.ts';
 import createNodeDatabaseHost from '@/api/admin/nodes/database-hosts/createNodeDatabaseHost.ts';

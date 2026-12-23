@@ -7,9 +7,12 @@
       scheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    root.setAttribute('data-mantine-color-scheme', scheme === 'light' ? 'light' : 'dark');
+    var resolved = scheme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-mantine-color-scheme', resolved);
+    root.classList.toggle('dark', resolved === 'dark');
+    root.style.colorScheme = resolved;
     root.setAttribute('data-theme-variant', localStorage.getItem('theme_variant') || 'standard');
   } catch {
-    // storage blocked, Mantine applies its default on mount
+    // storage blocked; defaults apply on mount
   }
 })();

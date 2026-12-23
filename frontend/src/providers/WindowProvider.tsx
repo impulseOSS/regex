@@ -1,4 +1,4 @@
-import { Window } from '@gfazioli/mantine-window';
+import { Window } from '@/elements/overlays/Window.tsx';
 import { FC, ReactNode, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WindowContext } from '@/providers/contexts/windowContext.ts';
 import { CurrentWindowProvider } from '@/providers/CurrentWindowProvider.tsx';

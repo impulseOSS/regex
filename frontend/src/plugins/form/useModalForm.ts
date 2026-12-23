@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import { UseAsyncFormOptions, useAsyncForm } from '@/plugins/form/useAsyncForm.ts';
 
-interface UseModalFormOptions<T extends Record<string, unknown>> extends Omit<UseAsyncFormOptions<T>, 'onSuccess'> {
+type UseModalFormOptions<T extends Record<string, any>> = Omit<UseAsyncFormOptions<T>, 'onSuccess'> & {
   onClose: () => void;
   opened?: boolean;
   hydrate?: () => T | undefined;
   closeOnSuccess?: boolean;
-}
+};
 
-export function useModalForm<T extends Record<string, unknown>>({
+export function useModalForm<T extends Record<string, any>>({
   onClose,
   opened,
   hydrate,
@@ -35,7 +35,7 @@ export function useModalForm<T extends Record<string, unknown>>({
     } else {
       form.reset();
     }
-  }, [opened]);
+  }, [opened]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleClose = () => {
     if (loading) return;

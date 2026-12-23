@@ -1,7 +1,6 @@
 import type { AdminRouteDefinition, RouteDefinition, ServerRouteDefinition } from 'shared';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Combobox, useCombobox } from '@mantine/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { QuickActionSelectEvent } from 'shared';
@@ -11,6 +10,8 @@ import getServers from '@/api/server/getServers.ts';
 import Icon, { type IconLike } from '@/elements/data-display/Icon.tsx';
 import Spinner from '@/elements/feedback/Spinner.tsx';
 import Group from '@/elements/layout/Group.tsx';
+import TextInput from '@/elements/input/TextInput.tsx';
+import { cn } from '@/lib/utils.ts';
 import { Modal } from '@/elements/modals/Modal.tsx';
 import Kbd from '@/elements/typography/Kbd.tsx';
 import Text from '@/elements/typography/Text.tsx';
@@ -111,21 +112,17 @@ function Palette() {
     shortcuts: [{ id: 'general.quickActions', callback: () => setOpen(true) }],
   });
 
-  const combobox = useCombobox();
-  const comboboxRef = useRef(combobox);
-
-  useEffect(() => {
-    comboboxRef.current = combobox;
-  });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const server = useServerStore((state) => state.server);
   const { scope, serverId } = useQuickActionLocation();
 
   useEffect(() => {
-    if (open) {
-      comboboxRef.current.openDropdown();
-    } else {
+    if (!open) {
       setQuery('');
+    } else {
+      setSelectedIndex(0);
     }
   }, [open]);
 
@@ -383,8 +380,15 @@ function Palette() {
   const itemsKey = useMemo(() => flatItems.map((item) => item.key).join('|'), [flatItems]);
 
   useEffect(() => {
-    if (open) comboboxRef.current.selectFirstOption();
+    if (open) setSelectedIndex(0);
   }, [open, itemsKey]);
+
+  useEffect(() => {
+    if (!open) return;
+    listRef.current
+      ?.querySelector(`[data-option-index="${selectedIndex}"]`)
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [open, selectedIndex]);
 
   const handleOptionSubmit = (value: string) => {
     const item = flatItems.find((item) => item.key === value);
@@ -400,129 +404,119 @@ function Palette() {
 
   return (
     <>
-      <Modal
-        opened={open}
-        onClose={close}
-        withCloseButton={false}
-        padding={0}
-        size='lg'
-        transitionProps={{
-          transition: 'pop',
-          duration: 150,
-          onEntered: () => combobox.selectFirstOption(),
-        }}
-      >
-        <Combobox store={combobox} onOptionSubmit={handleOptionSubmit} size='lg' withinPortal={false}>
-          <style>{`
-            .mantine-Combobox-option[data-danger][data-combobox-selected] {
-              background-color: var(--mantine-color-red-light) !important;
-            }
-          `}</style>
-          <div className='p-3 border-b border-(--mantine-color-default-border)'>
-            <Combobox.Search
-              value={query}
-              onChange={(e) => setQuery(e.currentTarget.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') close();
-              }}
-              placeholder={t('elements.quickActions.placeholder', {})}
-              leftSection={<FontAwesomeIcon icon={faMagnifyingGlass} size='sm' />}
-              rightSection={
-                (scope === 'dashboard' && !mode && servers.loading) || mode?.loading ? <Spinner size={14} /> : undefined
+      <Modal opened={open} onClose={close} withCloseButton={false} padding={0} size='lg'>
+        <div className='p-3 border-b border-border'>
+          <TextInput
+            value={query}
+            onChange={(e) => setQuery(e.currentTarget.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                close();
+              } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (flatItems.length > 0) setSelectedIndex((current) => (current + 1) % flatItems.length);
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (flatItems.length > 0) setSelectedIndex((current) => (current - 1 + flatItems.length) % flatItems.length);
+              } else if (e.key === 'Enter') {
+                e.preventDefault();
+                const item = flatItems[Math.min(selectedIndex, flatItems.length - 1)];
+                if (item) handleOptionSubmit(item.key);
               }
-              data-autofocus
-              styles={{
-                input: {
-                  margin: 0,
-                  width: '100%',
-                  border: 'calc(0.0625rem * var(--mantine-scale)) solid var(--input-bd)',
-                  backgroundColor: 'var(--input-bg)',
-                  borderRadius: 'var(--input-radius)',
-                },
-              }}
-            />
-          </div>
+            }}
+            placeholder={t('elements.quickActions.placeholder', {})}
+            leftSection={<FontAwesomeIcon icon={faMagnifyingGlass} size='sm' />}
+            rightSection={
+              (scope === 'dashboard' && !mode && servers.loading) || mode?.loading ? <Spinner size={14} /> : undefined
+            }
+            data-autofocus
+            w='100%'
+          />
+        </div>
 
-          <div className='max-h-120 overflow-y-auto p-2'>
-            <Combobox.Options>
-              {flatItems.length === 0 && <Combobox.Empty>{t('elements.selectInput.noResults', {})}</Combobox.Empty>}
+        <div ref={listRef} className='max-h-120 overflow-y-auto p-2'>
+          {flatItems.length === 0 && (
+            <div className='px-3 py-2 text-center text-sm text-muted-foreground'>{t('elements.selectInput.noResults', {})}</div>
+          )}
 
-              {grouped.map((group, index) => (
-                <Combobox.Group
-                  key={group.id}
-                  label={
-                    <Group gap={6} wrap='nowrap'>
-                      {group.icon && <Icon icon={group.icon} />}
-                      {/* Stacked groups sharing a heading - a page's nested tab bars - only name the first. */}
-                      {grouped[index - 1]?.label !== group.label && <span>{group.label}</span>}
+          {grouped.map((group, index) => (
+            <div key={group.id} className='mb-1 last:mb-0'>
+              <div className='px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground'>
+                <Group gap={6} wrap='nowrap'>
+                  {group.icon && <Icon icon={group.icon} />}
+                  {/* Stacked groups sharing a heading - a page's nested tab bars - only name the first. */}
+                  {grouped[index - 1]?.label !== group.label && <span>{group.label}</span>}
+                </Group>
+              </div>
+              {group.items.map((item) => {
+                const itemIndex = flatItemIndex.get(item.key)!;
+                const isSelected = itemIndex === selectedIndex;
+
+                return (
+                  <button
+                    key={item.key}
+                    type='button'
+                    data-option-index={itemIndex}
+                    className={cn(
+                      'flex w-full cursor-pointer items-center rounded-md px-2 py-1.5 text-left',
+                      isSelected ? 'bg-accent text-accent-foreground' : '',
+                      item.danger && isSelected ? '!bg-red-500/15 !text-red-500' : '',
+                      item.danger && !isSelected ? 'text-destructive' : '',
+                    )}
+                    onMouseEnter={() => setSelectedIndex(itemIndex)}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handleOptionSubmit(item.key)}
+                  >
+                    <Group gap='sm' wrap='nowrap'>
+                      {item.icon && <Icon icon={item.icon} />}
+                      <div className='flex flex-col min-w-0'>
+                        <Text size='sm' c='inherit'>
+                          {item.label}
+                        </Text>
+                        {item.content}
+                      </div>
+                      {item.description && (
+                        <Text size='xs' c='inherit' className='opacity-60' ml='auto'>
+                          {item.description}
+                        </Text>
+                      )}
                     </Group>
-                  }
-                >
-                  {group.items.map((item) => {
-                    const index = flatItemIndex.get(item.key)!;
-                    const isSelected = index === combobox.selectedOptionIndex;
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
 
-                    return (
-                      <Combobox.Option
-                        key={item.key}
-                        value={item.key}
-                        selected={isSelected}
-                        onMouseMove={() => combobox.selectOption(index)}
-                        c={item.danger ? 'red' : undefined}
-                        mod={item.danger ? { danger: true } : undefined}
-                      >
-                        <Group gap='sm' wrap='nowrap'>
-                          {item.icon && <Icon icon={item.icon} />}
-                          <div className='flex flex-col min-w-0'>
-                            <Text size='sm' c='inherit'>
-                              {item.label}
-                            </Text>
-                            {item.content}
-                          </div>
-                          {item.description && (
-                            <Text size='xs' c='inherit' opacity={0.6} ml='auto'>
-                              {item.description}
-                            </Text>
-                          )}
-                        </Group>
-                      </Combobox.Option>
-                    );
-                  })}
-                </Combobox.Group>
-              ))}
-            </Combobox.Options>
-          </div>
-
-          <div className='flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-(--mantine-color-default-border) px-4 py-3'>
-            <Group gap={4}>
-              <Kbd size='xs'>↑</Kbd>
-              <Kbd size='xs'>↓</Kbd>
+        <div className='flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-4 py-3'>
+          <Group gap={4}>
+            <Kbd size='xs'>↑</Kbd>
+            <Kbd size='xs'>↓</Kbd>
+            <Text size='xs' c='dimmed'>
+              {t('elements.quickActions.hint.navigate', {})}
+            </Text>
+          </Group>
+          <Group gap={4}>
+            <Kbd size='xs'>Enter</Kbd>
+            <Text size='xs' c='dimmed'>
+              {t('elements.quickActions.hint.select', {})}
+            </Text>
+          </Group>
+          <Group gap={4}>
+            <Kbd size='xs'>Esc</Kbd>
+            <Text size='xs' c='dimmed'>
+              {t('elements.quickActions.hint.close', {})}
+            </Text>
+          </Group>
+          {modes.map((m) => (
+            <Group key={m.id} gap={4}>
+              <Kbd size='xs'>{m.prefix}</Kbd>
               <Text size='xs' c='dimmed'>
-                {t('elements.quickActions.hint.navigate', {})}
+                {resolveString(m.hint)}
               </Text>
             </Group>
-            <Group gap={4}>
-              <Kbd size='xs'>Enter</Kbd>
-              <Text size='xs' c='dimmed'>
-                {t('elements.quickActions.hint.select', {})}
-              </Text>
-            </Group>
-            <Group gap={4}>
-              <Kbd size='xs'>Esc</Kbd>
-              <Text size='xs' c='dimmed'>
-                {t('elements.quickActions.hint.close', {})}
-              </Text>
-            </Group>
-            {modes.map((m) => (
-              <Group key={m.id} gap={4}>
-                <Kbd size='xs'>{m.prefix}</Kbd>
-                <Text size='xs' c='dimmed'>
-                  {resolveString(m.hint)}
-                </Text>
-              </Group>
-            ))}
-          </div>
-        </Combobox>
+          ))}
+        </div>
       </Modal>
 
       {logoutModal}

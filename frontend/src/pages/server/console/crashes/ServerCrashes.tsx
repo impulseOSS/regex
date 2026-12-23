@@ -1,6 +1,6 @@
 import { faArrowLeft, faDownload, faSkull, faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { DownloadTrigger } from '@mantine/core';
+import DownloadTrigger from '@/elements/feedback/DownloadTrigger.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { useMemo, useRef, useState } from 'react';

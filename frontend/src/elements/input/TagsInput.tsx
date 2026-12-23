@@ -8,7 +8,10 @@ import {
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Group, Input, Menu, Stack, StyleProp, Text } from '@mantine/core';
+import Group from '@/elements/layout/Group.tsx';
+import Menu from '@/elements/overlays/Menu.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { ComponentProps, ReactNode, startTransition, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
@@ -42,7 +45,7 @@ interface TagsInputProps {
   placeholder?: string;
   allowDuplicates?: boolean;
   invalidTags?: string[];
-  flex?: StyleProp<React.CSSProperties['flex']>;
+  flex?: React.CSSProperties['flex'];
 }
 
 interface DndTag extends DndItem {
@@ -196,7 +199,7 @@ function TagsInput({
   const renderItem = (item: DndTag, index: number, dragHandleProps?: ComponentProps<'button'>) => (
     <Card p={6} className='h-11'>
       {editingIndex === index ? (
-        <Group gap={4} wrap='nowrap' h='100%' align='center'>
+        <Group gap={4} wrap='nowrap' className='h-full' align='center'>
           <ActionIcon size='sm' variant='subtle' color='gray' {...dragHandleProps} hidden={!allowReordering}>
             <FontAwesomeIcon icon={faGripVertical} size='xs' />
           </ActionIcon>
@@ -230,7 +233,7 @@ function TagsInput({
           </ActionIcon>
         </Group>
       ) : (
-        <Group gap={6} wrap='nowrap' h='100%' align='center'>
+        <Group gap={6} wrap='nowrap' className='h-full' align='center'>
           <ActionIcon size='sm' variant='subtle' color='gray' {...dragHandleProps} hidden={!allowReordering}>
             <FontAwesomeIcon icon={faGripVertical} size='xs' />
           </ActionIcon>
@@ -261,14 +264,15 @@ function TagsInput({
   );
 
   return (
-    <Stack gap='xs' flex={flex}>
+    <Stack gap='xs' style={flex !== undefined ? { flex } : undefined}>
       <Stack gap={2}>
         {label && (
-          <Input.Label htmlFor={id} required={withAsterisk}>
+          <label htmlFor={id} className='text-sm font-medium'>
             {label}
-          </Input.Label>
+            {withAsterisk && <span className='ml-0.5 text-destructive'>*</span>}
+          </label>
         )}
-        {description && <Input.Description>{description}</Input.Description>}
+        {description && <p className='text-sm text-muted-foreground'>{description}</p>}
         <Group gap='xs' wrap='nowrap'>
           <TextInput
             ref={inputRef}
@@ -285,13 +289,13 @@ function TagsInput({
           <Button onClick={handleAdd} size='sm' disabled={!newTag.trim()}>
             {t('common.button.add', {})}
           </Button>
-          <Menu shadow='md' width={200} position='bottom-end'>
+          <Menu position='bottom-end'>
             <Menu.Target>
               <ActionIcon size='input-sm' variant='default' aria-label={t('common.elements.tagsInput.clipboard', {})}>
                 <FontAwesomeIcon icon={faClipboard} />
               </ActionIcon>
             </Menu.Target>
-            <Menu.Dropdown>
+            <Menu.Dropdown w={200}>
               <Menu.Item
                 leftSection={<FontAwesomeIcon icon={faClipboard} />}
                 disabled={selectedTags.length === 0}
@@ -308,7 +312,11 @@ function TagsInput({
             </Menu.Dropdown>
           </Menu>
         </Group>
-        {error && <Input.Error>{error}</Input.Error>}
+        {error && (
+          <p role='alert' className='text-sm text-destructive'>
+            {error}
+          </p>
+        )}
       </Stack>
 
       {selectedTags.length > 0 && (

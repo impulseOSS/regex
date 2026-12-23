@@ -1,6 +1,7 @@
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ModalProps, Text } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import getSystemBackupPolicyRunTargets from '@/api/admin/system-backup-policies/runs/getSystemBackupPolicyRunTargets.ts';

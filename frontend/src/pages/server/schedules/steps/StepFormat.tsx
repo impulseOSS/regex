@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import TextArea from '@/elements/input/TextArea.tsx';
 import Stack from '@/elements/layout/Stack.tsx';

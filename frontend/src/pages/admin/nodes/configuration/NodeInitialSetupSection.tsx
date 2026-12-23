@@ -1,6 +1,6 @@
 import { faCheck, faCopy, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Text } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
 import { dump } from 'js-yaml';
 import { z } from 'zod';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';

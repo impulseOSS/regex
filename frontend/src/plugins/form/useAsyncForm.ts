@@ -1,4 +1,4 @@
-import { UseFormInput, useForm } from '@mantine/form';
+import { UseFormInput, useForm } from '@/lib/form.ts';
 import { deepmerge } from 'deepmerge-ts';
 import { useMemo, useState } from 'react';
 import type { ExtendableSchema, FormId } from '@/elements/form-engine/index.ts';
@@ -7,15 +7,15 @@ import { resolveFormValidation, schemaFormOptions, tagFormId } from '@/elements/
 import { liveValidation } from '@/plugins/form/liveValidation.ts';
 import { useToast } from '@/providers/ToastProvider.tsx';
 
-export interface UseAsyncFormOptions<T extends Record<string, unknown>> extends UseFormInput<T> {
+export interface UseAsyncFormOptions<T extends Record<string, any>> extends UseFormInput<T> {
   formId?: FormId;
   schema?: ExtendableSchema;
-  onSubmit: (values: T) => Promise<void> | void;
+  onSubmit: (values: any) => Promise<void> | void;
   onSuccess?: () => void;
   onError?: (error: unknown) => void;
 }
 
-export function useAsyncForm<T extends Record<string, unknown>>({
+export function useAsyncForm<T extends Record<string, any>>({
   formId,
   schema,
   onSubmit,

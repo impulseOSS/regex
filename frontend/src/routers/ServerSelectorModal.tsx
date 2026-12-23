@@ -1,6 +1,9 @@
 import { faLayerGroup, faServer } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ScrollArea, Stack, Tabs, Text } from '@mantine/core';
+import ScrollArea from '@/elements/layout/ScrollArea.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import Tabs from '@/elements/layout/Tabs.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { useCallback, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { z } from 'zod';

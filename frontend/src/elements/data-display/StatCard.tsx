@@ -1,5 +1,7 @@
 import { faCog } from '@fortawesome/free-solid-svg-icons';
-import { MantineColor, Popover, Stat } from '@mantine/core';
+import Stat from '@/elements/data-display/Stat.tsx';
+import Popover from '@/elements/overlays/Popover.tsx';
+import { mantineColorCss, type MantineColor } from '@/lib/styleProps.ts';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -72,7 +74,7 @@ export default function StatCard({
         )}
         <div className='flex w-full items-baseline justify-between gap-2'>
           <Stat.Label className='shrink-0'>{label}</Stat.Label>
-          {details && !loading && <span className='text-xs text-(--mantine-color-dimmed) truncate'>{details}</span>}
+          {details && !loading && <span className='text-xs text-muted-foreground truncate'>{details}</span>}
           {popover && (
             <Popover position='bottom' withArrow shadow='md'>
               <Popover.Target>
@@ -86,7 +88,7 @@ export default function StatCard({
         </div>
         <Stat.Value
           suffix={limit && !loading ? `/ ${limit}` : undefined}
-          style={valueColor ? { color: `var(--mantine-color-${valueColor}-text)` } : undefined}
+          style={valueColor ? { color: mantineColorCss(valueColor) } : undefined}
         >
           {!loading && copyOnClick && typeof value === 'string' ? (
             <ScrollingText>
@@ -109,7 +111,7 @@ export default function StatCard({
   return (
     <Link
       to={to}
-      className={classNames('block rounded-(--mantine-radius-default) focus-visible:outline-2', className)}
+      className={classNames('block rounded-md focus-visible:outline-2', className)}
       style={{ order }}
     >
       {card}

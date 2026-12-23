@@ -10,7 +10,7 @@ import {
   faServer,
   faUser,
 } from '@fortawesome/free-solid-svg-icons';
-import { Text } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
 import InfoRow from '@/elements/admin/InfoRow.tsx';
 import AdminSubContentContainer from '@/elements/containers/AdminSubContentContainer.tsx';
 import Badge from '@/elements/data-display/Badge.tsx';

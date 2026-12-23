@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import updateEggUsingUrl from '@/api/admin/nests/eggs/updateEggUsingUrl.ts';

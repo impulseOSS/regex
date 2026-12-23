@@ -1,6 +1,6 @@
-import { ModalProps } from '@mantine/core';
-import { useForm } from '@mantine/form';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
+import { useForm } from '@/lib/form.ts';
+import { zodResolver as zod4Resolver } from '@/lib/form.ts';
 import { useState } from 'react';
 import { z } from 'zod';
 import testSystemEmail from '@/api/admin/system/email/testSystemEmail.ts';

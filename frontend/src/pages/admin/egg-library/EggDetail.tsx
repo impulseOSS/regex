@@ -1,6 +1,6 @@
 import { faEgg } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Card as MantineCard } from '@mantine/core';
+import MantineCard from '@/elements/data-display/Card.tsx';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 import CopyOnClick from '@/elements/CopyOnClick.tsx';

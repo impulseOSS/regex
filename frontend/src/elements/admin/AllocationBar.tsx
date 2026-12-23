@@ -1,6 +1,6 @@
 import { faSliders } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { MantineColor, Progress } from '@mantine/core';
+import { mantineColorCss, type MantineColor } from '@/lib/styleProps.ts';
 import { ReactNode } from 'react';
 import { z } from 'zod';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
@@ -202,25 +202,29 @@ export default function AllocationBar({
       ) : (
         <>
           <div className='relative'>
-            <Progress.Root size='xl'>
+            <div className='flex h-4 overflow-hidden rounded-full bg-secondary' role='progressbar' aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round(share(total)))}>
               {segments.map((segment) => (
                 <Tooltip
                   unwrapped
                   key={segment.key}
                   label={`${segment.label}: ${formatValue(segment.value)}${segment.hint ? ` (${segment.hint})` : ''}`}
                 >
-                  <Progress.Section
-                    value={share(segment.value)}
-                    color={segment.color}
-                    striped={segment.striped}
-                    className='border-r border-(--mantine-color-body) last:border-r-0'
+                  <div
+                    className='h-full shrink-0 border-background not-last:border-r'
+                    style={{
+                      width: `${share(segment.value)}%`,
+                      backgroundColor: mantineColorCss(segment.color),
+                      backgroundImage: segment.striped
+                        ? 'repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0 10px, transparent 10px 20px)'
+                        : undefined,
+                    }}
                   />
                 </Tooltip>
               ))}
-            </Progress.Root>
+            </div>
             {overallocated && (
               <div
-                className='absolute -top-1 -bottom-1 w-0.5 bg-(--mantine-color-red-filled)'
+                className='absolute -top-1 -bottom-1 w-0.5 bg-destructive'
                 style={{ left: `${share(limit)}%` }}
               />
             )}
@@ -231,10 +235,10 @@ export default function AllocationBar({
               <div key={segment.key} className='flex flex-row items-center gap-1.5 text-xs'>
                 <span
                   className='inline-block size-2.5 rounded-full shrink-0'
-                  style={{ backgroundColor: `var(--mantine-color-${segment.color.replace('.', '-')})` }}
+                  style={{ backgroundColor: mantineColorCss(segment.color) }}
                 />
                 {segment.to ? <TableLink to={segment.to}>{segment.label}</TableLink> : <span>{segment.label}</span>}
-                <span className='text-(--mantine-color-dimmed) tabular-nums'>
+                <span className='text-muted-foreground tabular-nums'>
                   {formatValue(segment.value)} · {((segment.value / (limit > 0 ? limit : total)) * 100).toFixed(1)}%
                 </span>
               </div>

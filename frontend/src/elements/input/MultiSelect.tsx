@@ -1,18 +1,17 @@
-import {
-  MultiSelect as MantineMultiSelect,
-  MultiSelectProps as MantineMultiSelectProps,
-  OptionsFilter,
-} from '@mantine/core';
 import { forwardRef } from 'react';
 import { makeComponentHookable } from 'shared';
 import Spinner from '@/elements/feedback/Spinner.tsx';
+import { MultiCombobox, type MultiComboboxProps } from '@/elements/input/Combobox.tsx';
 import { InfiniteScroll, useInfiniteScrollOptions } from '@/elements/input/infiniteScrollOptions.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
+import type { OptionsFilter } from '@/lib/combobox.ts';
 
 const passthroughFilter: OptionsFilter = ({ options }) => options;
 
-export interface MultiSelectProps extends MantineMultiSelectProps {
+export interface MultiSelectProps extends Omit<MultiComboboxProps, 'filter' | 'renderOption'> {
   infiniteScroll?: InfiniteScroll;
+  filter?: OptionsFilter;
+  renderOption?: MultiComboboxProps['renderOption'];
 }
 
 const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
@@ -26,7 +25,7 @@ const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
     });
 
     return (
-      <MantineMultiSelect
+      <MultiCombobox
         ref={ref}
         className={className}
         nothingFoundMessage={
@@ -38,7 +37,6 @@ const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
             (nothingFoundMessage ?? t('elements.selectInput.noResults', {}))
           )
         }
-        placeholder={typeof rest.label === 'string' ? rest.label : undefined}
         data={infiniteOptions.data}
         filter={infiniteOptions.filter}
         renderOption={infiniteOptions.renderOption}

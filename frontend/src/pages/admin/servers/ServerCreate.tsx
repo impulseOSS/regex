@@ -477,8 +477,8 @@ export default function ServerCreate() {
                               : undefined
                           }
                           setValue={(value) =>
-                            form.setFieldValue('variables', (prev) => [
-                              ...prev.filter((v) => v.envVariable !== variable.envVariable),
+                            form.setFieldValue('variables', (prev: any) => [
+                              ...prev.filter((v: any) => v.envVariable !== variable.envVariable),
                               { envVariable: variable.envVariable, value },
                             ])
                           }

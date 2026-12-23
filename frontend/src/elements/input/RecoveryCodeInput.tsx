@@ -1,6 +1,6 @@
 import { faKey } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { TextInputProps } from '@mantine/core';
+import type { TextInputProps } from '@/elements/input/TextInput.tsx';
 import TextInput from '@/elements/input/TextInput.tsx';
 
 export default function RecoveryCodeInput(props: TextInputProps) {

@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { useState } from 'react';
 import { z } from 'zod';
 import { httpErrorToHuman } from '@/api/axios.ts';
@@ -68,7 +68,7 @@ export default function DatabaseInstanceImportModal({ instance, ...props }: Prop
           label={t('pages.server.databases.instance.databases.modal.importDatabase.form.file', {})}
           accept={databaseAgentTypeDumpExtensionMapping[instance.type]}
           value={file}
-          onChange={setFile}
+          onChange={(files) => setFile(Array.isArray(files) ? (files[0] ?? null) : files)}
           clearable
         />
 

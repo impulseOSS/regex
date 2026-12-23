@@ -1,4 +1,4 @@
-import { Stat } from '@mantine/core';
+import Stat from '@/elements/data-display/Stat.tsx';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 import Card from '@/elements/data-display/Card.tsx';
@@ -49,10 +49,10 @@ export default function SummaryTile({
           <StatTileValue value={value} loading={loading} />
         </Stat.Value>
         {!loading && rows && rows.length > 0 && (
-          <div className='mt-1 flex flex-col gap-0.5 border-t border-(--mantine-color-default-border) pt-2'>
+          <div className='mt-1 flex flex-col gap-0.5 border-t border-border pt-2'>
             {rows.map((row) => (
               <div key={row.key} className='flex items-baseline justify-between gap-3 text-sm'>
-                <span className='flex min-w-0 items-center gap-1.5 truncate text-(--mantine-color-dimmed)'>
+                <span className='flex min-w-0 items-center gap-1.5 truncate text-muted-foreground'>
                   {row.label}
                 </span>
                 <span className='shrink-0 font-semibold whitespace-nowrap tabular-nums'>{row.value}</span>

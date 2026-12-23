@@ -1,7 +1,6 @@
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Input } from '@mantine/core';
-import { UseFormReturnType } from '@mantine/form';
+import type { UseFormReturnType } from '@/lib/form.ts';
 import { ReactNode, useId } from 'react';
 import Button from '@/elements/buttons/Button.tsx';
 import NumberInput from '@/elements/input/NumberInput.tsx';
@@ -33,7 +32,11 @@ export default function BackupRetentionInput<T extends Record<string, unknown>>(
   return (
     <Stack gap='xs' role='group' aria-labelledby={label ? labelId : undefined}>
       <Group gap='xs'>
-        {label && <Input.Label id={labelId}>{label}</Input.Label>}
+        {label && (
+          <span id={labelId} className='text-sm font-medium'>
+            {label}
+          </span>
+        )}
 
         <Popover position='bottom' withArrow shadow='md'>
           <Popover.Target>
@@ -43,10 +46,10 @@ export default function BackupRetentionInput<T extends Record<string, unknown>>(
           </Popover.Target>
           <Popover.Dropdown className='max-w-md'>
             <Stack gap='xs'>
-              <p className='text-sm text-(--mantine-color-dimmed)'>
+              <p className='text-sm text-muted-foreground'>
                 {t('common.elements.backupRetention.description', {})}
               </p>
-              <p className='text-sm text-(--mantine-color-dimmed)'>
+              <p className='text-sm text-muted-foreground'>
                 {t('common.elements.backupRetention.sourcesDescription', {})}
               </p>
               {children}
@@ -70,7 +73,11 @@ export default function BackupRetentionInput<T extends Record<string, unknown>>(
         ))}
       </div>
 
-      {f.errors[path] && <Input.Error>{f.errors[path]}</Input.Error>}
+      {f.errors[path] && (
+        <p role='alert' className='text-sm text-destructive'>
+          {f.errors[path] as string}
+        </p>
+      )}
     </Stack>
   );
 }

@@ -1,5 +1,5 @@
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import { useDebouncedValue } from '@mantine/hooks';
+import { useDebouncedValue } from '@/lib/hooks.ts';
 import classNames from 'classnames';
 import { useState } from 'react';
 import { z } from 'zod';

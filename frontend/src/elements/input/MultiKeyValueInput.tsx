@@ -1,6 +1,12 @@
 import { faCheck, faGripVertical, faPencil, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ActionIcon, Badge, Button, Group, Input, Stack, Text, TextInput } from '@mantine/core';
+import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
+import Button from '@/elements/buttons/Button.tsx';
+import Badge from '@/elements/data-display/Badge.tsx';
+import Group from '@/elements/layout/Group.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import TextInput from '@/elements/input/TextInput.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { ComponentProps, startTransition, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { makeComponentHookable } from 'shared';
 import Card from '@/elements/data-display/Card.tsx';
@@ -181,7 +187,7 @@ function MultiKeyValueInput({
     return (
       <Card p={6}>
         {editingKey === key ? (
-          <Group gap={4} wrap='nowrap' h='100%' align='center'>
+          <Group gap={4} wrap='nowrap' className='h-full' align='center'>
             <ActionIcon size='sm' variant='subtle' color='gray' {...dragHandleProps} hidden={!allowReordering}>
               <FontAwesomeIcon icon={faGripVertical} size='xs' />
             </ActionIcon>
@@ -224,7 +230,7 @@ function MultiKeyValueInput({
             </ActionIcon>
           </Group>
         ) : (
-          <Group gap={6} wrap='nowrap' h='100%' align='center'>
+          <Group gap={6} wrap='nowrap' className='h-full' align='center'>
             <ActionIcon size='sm' variant='subtle' color='gray' {...dragHandleProps} hidden={!allowReordering}>
               <FontAwesomeIcon icon={faGripVertical} size='xs' />
             </ActionIcon>
@@ -275,11 +281,12 @@ function MultiKeyValueInput({
     <Stack gap='xs' role='group' aria-labelledby={label ? labelId : undefined}>
       <Stack gap={0}>
         {label && (
-          <Input.Label id={labelId} required={withAsterisk}>
+          <span id={labelId} className='text-sm font-medium'>
             {label}
-          </Input.Label>
+            {withAsterisk && <span className='ml-0.5 text-destructive'>*</span>}
+          </span>
         )}
-        {description && <Input.Description mb={4}>{description}</Input.Description>}
+        {description && <p className='mb-1 text-sm text-muted-foreground'>{description}</p>}
         <div className='grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] gap-2'>
           <TextInput
             ref={keyInputRef}

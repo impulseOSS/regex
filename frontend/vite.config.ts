@@ -84,7 +84,6 @@ export default defineConfig(({ mode }) => ({
       'react-dom',
       'react/jsx-runtime',
       'react/compiler-runtime',
-      '@mantine/core',
       '@tanstack/react-query',
     ],
     exclude: ['monaco-editor'],
@@ -136,15 +135,15 @@ export default defineConfig(({ mode }) => ({
             {
               name: 'recharts',
               test: (id: string) =>
-                /node_modules\/(recharts|@mantine\/charts|d3-[a-z-]+|victory-vendor|internmap|@reduxjs\/toolkit|redux|redux-thunk|react-redux|reselect|immer|decimal\.js-light|eventemitter3|es-toolkit)\//.test(
+                /node_modules\/(recharts|d3-[a-z-]+|victory-vendor|internmap|@reduxjs\/toolkit|redux|redux-thunk|react-redux|reselect|immer|decimal\.js-light|eventemitter3|es-toolkit)\//.test(
                   id,
                 ) && !id.endsWith('.css'),
               priority: 15,
               includeDependenciesRecursively: false,
             },
             {
-              name: 'mantine',
-              test: /node_modules\/(@mantine\/(core|hooks|form)|@floating-ui|clsx|react-textarea-autosize)\//,
+              name: 'radix',
+              test: /node_modules\/(radix-ui|@floating-ui|clsx|tailwind-merge)\//,
               priority: 12,
             },
             {

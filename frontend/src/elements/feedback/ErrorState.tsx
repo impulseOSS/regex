@@ -1,6 +1,8 @@
 import { faRotateRight, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Center, Stack, Text } from '@mantine/core';
+import Center from '@/elements/layout/Center.tsx';
+import Stack from '@/elements/layout/Stack.tsx';
+import Text from '@/elements/typography/Text.tsx';
 import { makeComponentHookable } from 'shared';
 import Button from '@/elements/buttons/Button.tsx';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
@@ -10,7 +12,7 @@ function ErrorState({ error, onRetry, retrying }: { error: string; onRetry?: () 
 
   return (
     <Center py='lg'>
-      <Stack align='center' c='red' gap='xs'>
+      <Stack align='center' gap='xs' className='text-destructive'>
         <FontAwesomeIcon icon={faTriangleExclamation} size='3x' className='-mb-2' />
         <Text fw={500}>{t('common.alert.error', {})}</Text>
         <Text c='dimmed' size='sm' ta='center'>

@@ -1,4 +1,4 @@
-import { useMergedRef } from '@mantine/hooks';
+import { useMergedRef } from '@/lib/hooks.ts';
 import classNames from 'classnames';
 import { CSSProperties, forwardRef, ReactNode, Suspense, SyntheticEvent, useContext } from 'react';
 import { makeComponentHookable, TranslationContext } from 'shared';

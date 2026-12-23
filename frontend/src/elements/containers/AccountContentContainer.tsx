@@ -1,4 +1,4 @@
-import { TitleOrder } from '@mantine/core';
+import type { TitleOrder } from '@/elements/typography/Title.tsx';
 import { Dispatch, ReactNode, SetStateAction, useMemo } from 'react';
 import { ContainerRegistry, makeComponentHookable } from 'shared';
 import { useCurrentWindow } from '@/providers/CurrentWindowProvider.tsx';

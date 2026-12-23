@@ -1,5 +1,5 @@
 import { faBan } from '@fortawesome/free-solid-svg-icons';
-import { MantineColor } from '@mantine/core';
+import { mantineColorCss, type MantineColor } from '@/lib/styleProps.ts';
 import classNames from 'classnames';
 import { forwardRef, ReactNode } from 'react';
 import { makeComponentHookable } from 'shared';
@@ -28,16 +28,16 @@ const BlockedOverlay = forwardRef<HTMLDivElement, BlockedOverlayProps>(
           className,
         )}
         style={{
-          borderColor: `var(--mantine-color-${color}-filled)`,
-          backgroundColor: 'color-mix(in srgb, var(--mantine-color-body) 95%, transparent)',
+          borderColor: mantineColorCss(color),
+          backgroundColor: 'color-mix(in srgb, var(--background) 95%, transparent)',
         }}
       >
-        <div className='flex flex-row items-center gap-3 min-w-0 rounded-lg px-4 py-3 bg-(--mantine-color-default) border border-(--mantine-color-default-border) shadow-xl'>
-          <Icon icon={icon} className='text-2xl shrink-0' style={{ color: `var(--mantine-color-${color}-filled)` }} />
+        <div className='flex flex-row items-center gap-3 min-w-0 rounded-lg px-4 py-3 bg-secondary border border-border shadow-xl'>
+          <Icon icon={icon} className='text-2xl shrink-0' style={{ color: mantineColorCss(color) }} />
           <div className='flex flex-col min-w-0'>
             <div className='font-semibold leading-tight'>{title}</div>
             {description && (
-              <div className='text-sm text-(--mantine-color-dimmed) leading-tight mt-1'>{description}</div>
+              <div className='text-sm text-muted-foreground leading-tight mt-1'>{description}</div>
             )}
           </div>
         </div>

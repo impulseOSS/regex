@@ -1,4 +1,4 @@
-import { ModalProps } from '@mantine/core';
+import { ModalProps } from '@/elements/modals/Modal.tsx';
 import { z } from 'zod';
 import getNodeSystemOverview from '@/api/admin/nodes/system/getNodeSystemOverview.ts';
 import upgradeNode from '@/api/admin/nodes/upgradeNode.ts';

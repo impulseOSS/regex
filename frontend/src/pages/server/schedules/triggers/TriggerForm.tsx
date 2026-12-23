@@ -1,4 +1,4 @@
-import { UseFormReturnType } from '@mantine/form';
+import { UseFormReturnType } from '@/lib/form.ts';
 import { z } from 'zod';
 import getAllSchedules from '@/api/server/schedules/getAllSchedules.ts';
 import NumberInput from '@/elements/input/NumberInput.tsx';

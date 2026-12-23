@@ -1,6 +1,6 @@
 import { faCopy, faLink, faPlug, faTerminal } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Text } from '@mantine/core';
+import Text from '@/elements/typography/Text.tsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import createNodeEnrollment from '@/api/admin/nodes/createNodeEnrollment.ts';
