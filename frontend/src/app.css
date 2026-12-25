@@ -1143,3 +1143,59 @@ html[data-animations='off'] *::after {
 .apple-group {
   box-shadow: none !important;
 }
+
+/* ------------------------------------------------------------------ */
+/*  Settings rows — native Settings-app layout: label left, control    */
+/*  right, hairline separators between rows.                          */
+/* ------------------------------------------------------------------ */
+.apple-settings .mantine-Stack-root {
+  gap: 0;
+}
+
+.apple-settings .mantine-Stack-root > * {
+  padding-block: 0.75rem;
+}
+
+.apple-settings .mantine-Stack-root > * + * {
+  border-top: 0.5px solid var(--apple-separator);
+}
+
+.apple-settings .mantine-Stack-root > *:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.apple-settings .mantine-Stack-root > *:last-child {
+  padding-bottom: 0;
+}
+
+.apple-settings .mantine-InputWrapper-root {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.9fr) minmax(0, 1.6fr);
+  column-gap: 1rem;
+  align-items: center;
+}
+
+.apple-settings .mantine-InputWrapper-root > .mantine-InputWrapper-label {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--apple-text);
+}
+
+.apple-settings .mantine-InputWrapper-root > :not(.mantine-InputWrapper-label) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .apple-settings .mantine-InputWrapper-root {
+    grid-template-columns: 1fr;
+    row-gap: 0.375rem;
+  }
+  .apple-settings .mantine-InputWrapper-root > .mantine-InputWrapper-label {
+    grid-row: auto;
+  }
+}
