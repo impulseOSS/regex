@@ -5,8 +5,9 @@ import getIcons from '@/api/getIcons.ts';
 import getSettings from '@/api/getSettings.ts';
 import App from '@/App.tsx';
 import { SpinnerLoader } from '@/elements/feedback/Spinner.tsx';
-import { appleTheme } from '@/lib/appleTheme.ts';
+import { appleCssVariablesResolver, appleTheme } from '@/lib/appleTheme.ts';
 import { registerIconReplacements } from '@/lib/iconReplacements.ts';
+import { combineCssVariablesResolvers } from '@/lib/themeVariants.ts';
 import { preloadRouterForPath } from '@/routers/routerImports.ts';
 import { registerAssetReloadHandler } from '@/stores/assetReload.ts';
 import { useGlobalStore } from '@/stores/global.ts';
@@ -14,6 +15,10 @@ import { registerThemeVariant } from '@/stores/themeVariant.ts';
 
 import.meta.glob('../extensions/*/src/app.css', { eager: true });
 
+/* Inter Variable: the closest UI typeface to San Francisco on platforms
+ * where the system font is unavailable (imported before app.css so the
+ * @font-face is registered). */
+import '@fontsource-variable/inter';
 import '@/app.css';
 
 const extensionModulesTs = import.meta.glob('../extensions/*/src/index.ts', { eager: true });
@@ -123,7 +128,10 @@ setExtensionStylesEnabled((identifier) => renderedInactiveExtensions?.includes(i
   createRoot(root!).render(
     <App
       theme={mergeThemeOverrides(baseTheme, window.extensionContext.getMantineTheme())}
-      cssVariablesResolver={window.extensionContext.getMantineCssResolver()}
+      cssVariablesResolver={
+        combineCssVariablesResolvers([appleCssVariablesResolver, window.extensionContext.getMantineCssResolver()]) ??
+        null
+      }
       settingsLoaded={settingsLoaded}
     />,
   );

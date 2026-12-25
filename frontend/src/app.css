@@ -36,7 +36,7 @@ html:has(.fixed-viewport) {
   /* San Francisco is the system font on every Apple platform; the rest
    * of the stack is the graceful fallback chain for other platforms. */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'SF Pro', 'Helvetica Neue', 'Segoe UI',
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'SF Pro', 'Inter Variable', 'Segoe UI',
     system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', Consolas, monospace;
 
@@ -272,11 +272,12 @@ html:has(.fixed-viewport) {
   --apple-accent-text: #409cff;
   --apple-focus-ring: rgba(10, 132, 255, 0.6);
 
-  /* Background hierarchy — true black base, elevated gray surfaces */
-  --apple-bg: #000000; /* systemGroupedBackground (dark) */
-  --apple-bg-elevated: #1c1c1e; /* secondarySystemGroupedBackground (dark) */
-  --apple-bg-elevated-2: #2c2c2e; /* tertiarySystemGroupedBackground (dark) */
-  --apple-bg-inset: #2c2c2e;
+  /* Background hierarchy — deep neutral base with lighter elevated
+   * surfaces (macOS dark window tones, HIG: dark mode depth) */
+  --apple-bg: #161618; /* base canvas */
+  --apple-bg-elevated: #1f1f22; /* cards & sheets */
+  --apple-bg-elevated-2: #2a2a2d; /* menus, popovers, hovered surfaces */
+  --apple-bg-inset: #101012;
 
   /* Label hierarchy (dark) */
   --apple-text: #ffffff;
@@ -284,19 +285,19 @@ html:has(.fixed-viewport) {
   --apple-text-tertiary: rgba(235, 235, 245, 0.3);
 
   /* Fills, separators, hairlines (dark) */
-  --apple-fill: rgba(120, 120, 128, 0.24);
-  --apple-fill-secondary: rgba(120, 120, 128, 0.32);
-  --apple-fill-hover: rgba(120, 120, 128, 0.4);
+  --apple-fill: rgba(128, 128, 136, 0.22);
+  --apple-fill-secondary: rgba(128, 128, 136, 0.3);
+  --apple-fill-hover: rgba(128, 128, 136, 0.4);
   --apple-separator: rgba(84, 84, 88, 0.65);
   --apple-hairline: rgba(255, 255, 255, 0.1);
   --apple-specular: rgba(255, 255, 255, 0.12);
 
   /* Materials (dark) */
-  --apple-material-thin: rgba(28, 28, 30, 0.6);
-  --apple-material-thick: rgba(28, 28, 30, 0.78);
-  --apple-material-chrome: rgba(22, 22, 24, 0.72);
-  --apple-material-menu: rgba(30, 30, 32, 0.82);
-  --apple-sidebar-bg: rgba(22, 22, 24, 0.72);
+  --apple-material-thin: rgba(38, 38, 42, 0.56);
+  --apple-material-thick: rgba(38, 38, 42, 0.78);
+  --apple-material-chrome: rgba(32, 32, 36, 0.65);
+  --apple-material-menu: rgba(44, 44, 48, 0.84);
+  --apple-sidebar-bg: rgba(32, 32, 36, 0.62);
 
   /* Controls (dark) */
   --apple-segmented-thumb: #636366;
@@ -651,6 +652,50 @@ strong {
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(120, 120, 128, 0.6);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Controls — press feedback, switches and checkboxes                */
+/* ------------------------------------------------------------------ */
+
+/* Push buttons compress slightly while pressed (HIG: buttons) */
+.mantine-Button-root:active:not(:disabled):not([data-loading]) {
+  transform: scale(0.965);
+}
+
+.mantine-ActionIcon-root:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.mantine-Button-root[data-variant='default']:hover:not(:disabled) {
+  background-color: var(--apple-fill-hover);
+}
+
+/* iOS switch: visible quiet track when off, systemGreen when on */
+.mantine-Switch-track {
+  border: none;
+  background-color: var(--apple-control-off);
+  transition: background-color 200ms var(--apple-ease);
+}
+
+.mantine-Switch-input:checked + .mantine-Switch-track {
+  background-color: var(--apple-green);
+}
+
+/* macOS/iOS checkbox: small rounded square, accent fill when checked */
+.mantine-Checkbox-input {
+  cursor: pointer;
+}
+
+.mantine-Checkbox-input:checked,
+.mantine-Checkbox-input[data-checked],
+.mantine-Checkbox-input:indeterminate {
+  background-color: var(--apple-accent);
+  border-color: var(--apple-accent);
+}
+
+.mantine-Checkbox-input:focus-visible {
+  box-shadow: 0 0 0 3.5px var(--apple-accent-soft);
 }
 
 /* ------------------------------------------------------------------ */

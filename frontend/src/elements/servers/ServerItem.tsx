@@ -1,7 +1,7 @@
 import {
   faAdd,
   faCheckCircle,
-  faCircleXmark,
+  faCircle,
   faEllipsisVertical,
   faInfoCircle,
   faMinus,
@@ -189,15 +189,19 @@ export default function ServerItem({
                         >
                           <ActionIcon
                             size='input-sm'
-                            variant={isSelected ? undefined : 'light'}
-                            color={isSelected ? 'green' : 'gray'}
+                            variant='subtle'
+                            color={isSelected ? 'blue' : 'gray'}
+                            className={classNames(
+                              'transition-opacity duration-150 ease-(--apple-ease)',
+                              !isSelected && 'opacity-45 hover:opacity-100',
+                            )}
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
                               onSelectionChange?.(!isSelected);
                             }}
                           >
-                            <FontAwesomeIcon icon={isSelected ? faCheckCircle : faCircleXmark} />
+                            <FontAwesomeIcon icon={isSelected ? faCheckCircle : faCircle} />
                           </ActionIcon>
                         </Tooltip>
                       )}

@@ -146,7 +146,9 @@ function Sidebar({ children, header, footer }: SidebarProps) {
       >
         <div id='sidebar-content' className='h-full flex flex-col px-1.5 py-1'>
           {header && <div className='shrink-0'>{header}</div>}
-          <div className='flex flex-col flex-1 overflow-y-auto min-h-0 -mx-1.5 px-1.5 gap-0.5'>{children}</div>
+          <div className='flex flex-col flex-1 overflow-y-auto min-h-0 -mx-1.5 px-1.5 gap-0.5 *:shrink-0'>
+            {children}
+          </div>
           {footer && <div className='shrink-0 pt-2'>{footer}</div>}
         </div>
       </nav>
@@ -264,10 +266,12 @@ function Link({ to, end, icon, customIcon, name, title = name, className, active
 /* Section header: small-caps footnote, like the Settings app sidebar. */
 function Divider({ label }: { label?: string }) {
   if (!label) {
-    return <MantineDivider className='my-2!' style={{ borderColor: 'var(--apple-separator)', opacity: 0.6 }} />;
+    return (
+      <MantineDivider className='my-2! shrink-0' style={{ borderColor: 'var(--apple-separator)', opacity: 0.6 }} />
+    );
   }
 
-  return <div className='apple-section-label pt-4 pb-1.5 px-2.5 select-none truncate'>{label}</div>;
+  return <div className='apple-section-label shrink-0 pt-4 pb-1.5 px-2.5 select-none truncate'>{label}</div>;
 }
 
 function Footer() {

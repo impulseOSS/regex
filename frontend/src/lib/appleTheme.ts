@@ -90,9 +90,9 @@ const appleDark: MantineColorsTuple = [
   '#aeaeb2',
   '#8e8e93', // secondary label
   '#636366',
-  '#2c2c2e', // tertiary system background (dark)
-  '#1c1c1e', // secondary system background (dark)
-  '#000000', // system background (dark)
+  '#2a2a2d', // tertiary system background (dark)
+  '#1f1f22', // secondary system background (dark)
+  '#161618', // system background (dark) — deep neutral, macOS-style
 ];
 
 const appleRed: MantineColorsTuple = [
@@ -217,7 +217,7 @@ const applePink: MantineColorsTuple = [
 /* ------------------------------------------------------------------ */
 
 export const APPLE_FONT_FAMILY =
-  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'SF Pro', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
+  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'SF Pro', 'Inter Variable', 'Segoe UI', system-ui, sans-serif";
 
 export const APPLE_FONT_FAMILY_MONOSPACE =
   "'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', 'Consolas', monospace";
@@ -326,12 +326,10 @@ export const appleTheme: MantineThemeOverride = {
           border: 'none',
           transition:
             'background-color 160ms var(--apple-ease), box-shadow 160ms var(--apple-ease), transform 120ms var(--apple-ease), opacity 160ms var(--apple-ease)',
-          '&:active:not(:disabled):not([data-loading])': { transform: 'scale(0.965)' },
           ...(props.variant === 'default'
             ? {
                 backgroundColor: 'var(--apple-fill-secondary)',
                 color: 'var(--mantine-color-text)',
-                '&:hover:not(:disabled)': { backgroundColor: 'var(--apple-fill-hover)' },
               }
             : {}),
           ...(props.variant === 'filled'
@@ -349,7 +347,6 @@ export const appleTheme: MantineThemeOverride = {
         root: {
           transition:
             'background-color 160ms var(--apple-ease), color 160ms var(--apple-ease), transform 120ms var(--apple-ease)',
-          '&:active:not(:disabled)': { transform: 'scale(0.9)' },
         },
       },
     }),
@@ -520,7 +517,16 @@ export const appleTheme: MantineThemeOverride = {
     }),
 
     Checkbox: Checkbox.extend({
-      defaultProps: { radius: 'sm' },
+      styles: {
+        input: {
+          borderRadius: '0.3125rem',
+          borderColor: 'var(--apple-text-tertiary)',
+          backgroundColor: 'transparent',
+          transition:
+            'background-color 140ms var(--apple-ease), border-color 140ms var(--apple-ease), box-shadow 140ms var(--apple-ease)',
+        },
+        icon: { color: '#ffffff' },
+      },
     }),
 
     Radio: Radio.extend({}),
@@ -660,3 +666,193 @@ export const appleTheme: MantineThemeOverride = {
     }),
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* Semantic variable resolver                                         */
+/* ------------------------------------------------------------------ */
+
+/* Mantine injects its own semantic variables at runtime, after any
+ * static stylesheet, with the same selectors — so overrides must go
+ * through a CSSVariablesResolver to reliably win. Every value points
+ * at an --apple-* token defined in app.css. */
+export const appleCssVariablesResolver = (): {
+  variables: Record<string, string>;
+  light: Record<string, string>;
+  dark: Record<string, string>;
+} => ({
+  variables: {
+    '--mantine-focus-ring': 'var(--apple-focus-ring)',
+  },
+  light: {
+    '--mantine-color-body': 'var(--apple-bg)',
+    '--mantine-color-text': 'var(--apple-text)',
+    '--mantine-color-dimmed': 'var(--apple-text-secondary)',
+    '--mantine-color-bright': '#000000',
+    '--mantine-color-placeholder': 'var(--apple-text-tertiary)',
+    '--mantine-color-anchor': 'var(--apple-accent-text)',
+    '--mantine-color-error': '#d70015',
+    '--mantine-color-default': 'var(--apple-bg-elevated)',
+    '--mantine-color-default-hover': 'var(--apple-fill)',
+    '--mantine-color-default-color': 'var(--apple-text)',
+    '--mantine-color-default-border': 'var(--apple-hairline)',
+    '--mantine-color-disabled': 'var(--apple-fill)',
+    '--mantine-color-disabled-color': 'var(--apple-text-tertiary)',
+    '--mantine-color-disabled-border': 'transparent',
+    '--mantine-primary-color-filled': 'var(--apple-accent)',
+    '--mantine-primary-color-filled-hover': 'color-mix(in srgb, var(--apple-accent) 88%, #000000)',
+    '--mantine-primary-color-light': 'var(--apple-accent-soft)',
+    '--mantine-primary-color-light-hover': 'var(--apple-accent-soft-hover)',
+    '--mantine-primary-color-light-color': 'var(--apple-accent-text)',
+    '--mantine-primary-color-contrast': '#ffffff',
+    '--mantine-color-blue-light': 'var(--apple-accent-soft)',
+    '--mantine-color-blue-light-hover': 'var(--apple-accent-soft-hover)',
+    '--mantine-color-blue-light-color': 'var(--apple-accent-text)',
+    '--mantine-color-blue-outline': 'var(--apple-accent-text)',
+    '--mantine-color-blue-outline-hover': 'var(--apple-accent-soft)',
+    '--mantine-color-blue-text': 'var(--apple-accent-text)',
+    '--mantine-color-red-light': 'rgba(255, 59, 48, 0.12)',
+    '--mantine-color-red-light-hover': 'rgba(255, 59, 48, 0.18)',
+    '--mantine-color-red-light-color': '#d70015',
+    '--mantine-color-red-text': '#d70015',
+    '--mantine-color-green-light': 'rgba(52, 199, 89, 0.14)',
+    '--mantine-color-green-light-hover': 'rgba(52, 199, 89, 0.2)',
+    '--mantine-color-green-light-color': '#248a3d',
+    '--mantine-color-green-text': '#248a3d',
+    '--mantine-color-yellow-light': 'rgba(255, 204, 0, 0.16)',
+    '--mantine-color-yellow-light-hover': 'rgba(255, 204, 0, 0.24)',
+    '--mantine-color-yellow-light-color': '#b39200',
+    '--mantine-color-yellow-text': '#b39200',
+    '--mantine-color-orange-light': 'rgba(255, 149, 0, 0.14)',
+    '--mantine-color-orange-light-hover': 'rgba(255, 149, 0, 0.2)',
+    '--mantine-color-orange-light-color': '#c86a00',
+    '--mantine-color-orange-text': '#c86a00',
+    '--mantine-color-gray-light': 'var(--apple-fill)',
+    '--mantine-color-gray-light-hover': 'var(--apple-fill-secondary)',
+    '--mantine-color-gray-light-color': 'var(--apple-text)',
+    '--mantine-color-gray-text': 'var(--apple-text-secondary)',
+    '--chart-grid-color': 'rgba(60, 60, 67, 0.12)',
+    '--chart-tick-color': 'rgba(60, 60, 67, 0.6)',
+    '--chart-series-1': '#007aff',
+    '--chart-series-2': '#ff9500',
+    '--chart-series-3': '#af52de',
+    '--chart-series-4': '#34c759',
+  },
+  dark: {
+    '--mantine-color-body': 'var(--apple-bg)',
+    '--mantine-color-text': 'var(--apple-text)',
+    '--mantine-color-dimmed': 'var(--apple-text-secondary)',
+    '--mantine-color-bright': '#ffffff',
+    '--mantine-color-placeholder': 'var(--apple-text-tertiary)',
+    '--mantine-color-anchor': 'var(--apple-accent-text)',
+    '--mantine-color-error': '#ff453a',
+    '--mantine-color-default': 'var(--apple-bg-elevated)',
+    '--mantine-color-default-hover': 'var(--apple-fill)',
+    '--mantine-color-default-color': 'var(--apple-text)',
+    '--mantine-color-default-border': 'var(--apple-hairline)',
+    '--mantine-color-disabled': 'var(--apple-fill)',
+    '--mantine-color-disabled-color': 'var(--apple-text-tertiary)',
+    '--mantine-color-disabled-border': 'transparent',
+    '--mantine-primary-color-filled': 'var(--apple-accent)',
+    '--mantine-primary-color-filled-hover': 'color-mix(in srgb, var(--apple-accent) 86%, #ffffff)',
+    '--mantine-primary-color-light': 'var(--apple-accent-soft)',
+    '--mantine-primary-color-light-hover': 'var(--apple-accent-soft-hover)',
+    '--mantine-primary-color-light-color': 'var(--apple-accent-text)',
+    '--mantine-primary-color-contrast': '#ffffff',
+    '--mantine-color-blue-light': 'var(--apple-accent-soft)',
+    '--mantine-color-blue-light-hover': 'var(--apple-accent-soft-hover)',
+    '--mantine-color-blue-light-color': 'var(--apple-accent-text)',
+    '--mantine-color-blue-outline': 'var(--apple-accent-text)',
+    '--mantine-color-blue-outline-hover': 'var(--apple-accent-soft)',
+    '--mantine-color-blue-text': 'var(--apple-accent-text)',
+    '--mantine-color-red-filled': '#ff453a',
+    '--mantine-color-red-filled-hover': '#ff6961',
+    '--mantine-color-red-light': 'rgba(255, 69, 58, 0.18)',
+    '--mantine-color-red-light-hover': 'rgba(255, 69, 58, 0.26)',
+    '--mantine-color-red-light-color': '#ff6961',
+    '--mantine-color-red-outline': '#ff453a',
+    '--mantine-color-red-text': '#ff6961',
+    '--mantine-color-green-filled': '#30d158',
+    '--mantine-color-green-filled-hover': '#4cd573',
+    '--mantine-color-green-light': 'rgba(48, 209, 88, 0.18)',
+    '--mantine-color-green-light-hover': 'rgba(48, 209, 88, 0.26)',
+    '--mantine-color-green-light-color': '#4cd573',
+    '--mantine-color-green-outline': '#30d158',
+    '--mantine-color-green-text': '#4cd573',
+    '--mantine-color-yellow-filled': '#ffd60a',
+    '--mantine-color-yellow-filled-hover': '#ffdf3d',
+    '--mantine-color-yellow-light': 'rgba(255, 214, 10, 0.16)',
+    '--mantine-color-yellow-light-hover': 'rgba(255, 214, 10, 0.24)',
+    '--mantine-color-yellow-light-color': '#ffd60a',
+    '--mantine-color-yellow-outline': '#ffd60a',
+    '--mantine-color-yellow-text': '#ffd60a',
+    '--mantine-color-orange-filled': '#ff9f0a',
+    '--mantine-color-orange-filled-hover': '#ffb340',
+    '--mantine-color-orange-light': 'rgba(255, 159, 10, 0.18)',
+    '--mantine-color-orange-light-hover': 'rgba(255, 159, 10, 0.26)',
+    '--mantine-color-orange-light-color': '#ffb340',
+    '--mantine-color-orange-outline': '#ff9f0a',
+    '--mantine-color-orange-text': '#ffb340',
+    '--mantine-color-teal-filled': '#40c8e0',
+    '--mantine-color-teal-filled-hover': '#6bd4e8',
+    '--mantine-color-teal-light': 'rgba(64, 200, 224, 0.18)',
+    '--mantine-color-teal-light-hover': 'rgba(64, 200, 224, 0.26)',
+    '--mantine-color-teal-light-color': '#6bd4e8',
+    '--mantine-color-teal-outline': '#40c8e0',
+    '--mantine-color-teal-text': '#6bd4e8',
+    '--mantine-color-cyan-filled': '#64d2ff',
+    '--mantine-color-cyan-filled-hover': '#8bdfff',
+    '--mantine-color-cyan-light': 'rgba(100, 210, 255, 0.18)',
+    '--mantine-color-cyan-light-hover': 'rgba(100, 210, 255, 0.26)',
+    '--mantine-color-cyan-light-color': '#8bdfff',
+    '--mantine-color-cyan-outline': '#64d2ff',
+    '--mantine-color-cyan-text': '#8bdfff',
+    '--mantine-color-violet-filled': '#bf5af2',
+    '--mantine-color-violet-filled-hover': '#cf7ff5',
+    '--mantine-color-violet-light': 'rgba(191, 90, 242, 0.18)',
+    '--mantine-color-violet-light-hover': 'rgba(191, 90, 242, 0.26)',
+    '--mantine-color-violet-light-color': '#cf7ff5',
+    '--mantine-color-violet-outline': '#bf5af2',
+    '--mantine-color-violet-text': '#cf7ff5',
+    '--mantine-color-grape-filled': '#bf5af2',
+    '--mantine-color-grape-filled-hover': '#cf7ff5',
+    '--mantine-color-grape-light': 'rgba(191, 90, 242, 0.18)',
+    '--mantine-color-grape-light-hover': 'rgba(191, 90, 242, 0.26)',
+    '--mantine-color-grape-light-color': '#cf7ff5',
+    '--mantine-color-grape-outline': '#bf5af2',
+    '--mantine-color-grape-text': '#cf7ff5',
+    '--mantine-color-pink-filled': '#ff375f',
+    '--mantine-color-pink-filled-hover': '#ff5c7c',
+    '--mantine-color-pink-light': 'rgba(255, 55, 95, 0.18)',
+    '--mantine-color-pink-light-hover': 'rgba(255, 55, 95, 0.26)',
+    '--mantine-color-pink-light-color': '#ff5c7c',
+    '--mantine-color-pink-outline': '#ff375f',
+    '--mantine-color-pink-text': '#ff5c7c',
+    '--mantine-color-indigo-filled': '#5e5ce6',
+    '--mantine-color-indigo-filled-hover': '#7b79eb',
+    '--mantine-color-indigo-light': 'rgba(94, 92, 230, 0.18)',
+    '--mantine-color-indigo-light-hover': 'rgba(94, 92, 230, 0.26)',
+    '--mantine-color-indigo-light-color': '#7b79eb',
+    '--mantine-color-indigo-outline': '#5e5ce6',
+    '--mantine-color-indigo-text': '#7b79eb',
+    '--mantine-color-gray-filled': '#8e8e93',
+    '--mantine-color-gray-filled-hover': '#aeaeb2',
+    '--mantine-color-gray-light': 'var(--apple-fill)',
+    '--mantine-color-gray-light-hover': 'var(--apple-fill-secondary)',
+    '--mantine-color-gray-light-color': 'var(--apple-text)',
+    '--mantine-color-gray-outline': '#8e8e93',
+    '--mantine-color-gray-text': 'var(--apple-text-secondary)',
+    '--mantine-color-dark-filled': 'var(--apple-fill-secondary)',
+    '--mantine-color-dark-filled-hover': 'var(--apple-fill-hover)',
+    '--mantine-color-dark-light': 'var(--apple-fill)',
+    '--mantine-color-dark-light-hover': 'var(--apple-fill-secondary)',
+    '--mantine-color-dark-light-color': 'var(--apple-text)',
+    '--mantine-color-dark-outline': '#636366',
+    '--mantine-color-dark-text': 'var(--apple-text-secondary)',
+    '--chart-grid-color': 'rgba(235, 235, 245, 0.1)',
+    '--chart-tick-color': 'rgba(235, 235, 245, 0.6)',
+    '--chart-series-1': '#0a84ff',
+    '--chart-series-2': '#ff9f0a',
+    '--chart-series-3': '#bf5af2',
+    '--chart-series-4': '#30d158',
+  },
+});

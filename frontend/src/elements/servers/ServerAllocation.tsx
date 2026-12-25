@@ -1,30 +1,30 @@
 import { z } from 'zod';
 import CopyOnClick from '@/elements/CopyOnClick.tsx';
-import Card from '@/elements/data-display/Card.tsx';
 import ScrollingText from '@/elements/ScrollingText.tsx';
 import RedactedText from '@/elements/typography/RedactedText.tsx';
 import { formatAllocation } from '@/lib/domain/server.ts';
 import { serverSchema } from '@/lib/schemas/server/server.ts';
 import { useTranslations } from '@/providers/TranslationProvider.tsx';
 
+/* Quiet inline address — secondary label text that tints on hover and
+ * copies on click, instead of a boxed chip. */
 function AllocationChip({ content, children, shrink }: { content: string; children: string; shrink?: boolean }) {
   return (
     <CopyOnClick content={content} className={shrink ? 'shrink-0' : 'min-w-0'}>
-      <Card
-        p='xs'
-        hoverable
-        className={shrink ? 'leading-[100%] text-nowrap rounded-lg!' : 'leading-[100%] min-w-0 rounded-lg!'}
+      <span
+        className={
+          'inline-flex max-w-full items-center rounded-md px-2 py-1 -my-1 text-[0.8125rem] text-(--apple-text-secondary) cursor-pointer transition-colors duration-150 ease-(--apple-ease) hover:bg-(--apple-fill) hover:text-(--mantine-color-text)' +
+          (shrink ? ' text-nowrap' : ' min-w-0')
+        }
       >
-        <p className='text-sm text-(--mantine-color-dimmed)'>
-          {shrink ? (
-            children
-          ) : (
-            <ScrollingText>
-              <RedactedText value={children} />
-            </ScrollingText>
-          )}
-        </p>
-      </Card>
+        {shrink ? (
+          children
+        ) : (
+          <ScrollingText>
+            <RedactedText value={children} />
+          </ScrollingText>
+        )}
+      </span>
     </CopyOnClick>
   );
 }
@@ -34,9 +34,9 @@ export default function ServerAllocation({ server }: { server: z.infer<typeof se
 
   if (!server.allocation) {
     return (
-      <Card p='xs' className='leading-[100%] min-w-0 rounded-lg! max-w-full'>
-        <p className='text-sm text-(--mantine-color-dimmed) truncate'>{t('common.server.noAllocation', {})}</p>
-      </Card>
+      <span className='text-[0.8125rem] text-(--apple-text-secondary) truncate'>
+        {t('common.server.noAllocation', {})}
+      </span>
     );
   }
 
