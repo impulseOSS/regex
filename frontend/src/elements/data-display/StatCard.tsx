@@ -65,7 +65,7 @@ export default function StatCard({
       <Stat size='xs' aria-busy={loading || undefined} classNames={{ body: 'flex-1' }}>
         {icon && (
           <Stat.Icon style={{ width: 'auto', height: 'auto' }}>
-            <ThemeIcon size='xl' radius='md' color={color}>
+            <ThemeIcon size='lg' radius='md' variant='light' color={color}>
               <Icon size='xl' icon={icon} />
             </ThemeIcon>
           </Stat.Icon>
