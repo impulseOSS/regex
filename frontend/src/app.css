@@ -1138,3 +1138,8 @@ html[data-animations='off'] *::after {
   color: var(--apple-text-secondary);
   margin-bottom: 0.375rem;
 }
+
+/* Grouped surfaces: flat inset groups, no drop shadow (iOS grouped lists) */
+.apple-group {
+  box-shadow: none !important;
+}

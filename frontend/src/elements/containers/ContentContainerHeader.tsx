@@ -39,9 +39,9 @@ export default function ContentContainerHeader({
   const titleBlock = (
     <div className={classNames('min-w-0', { 'hidden lg:block': hoisted })}>
       <Title
-        order={titleOrder ?? 2}
-        className='tracking-[-0.022em]! leading-tight!'
-        style={titleOrder && titleOrder > 2 ? undefined : { fontWeight: 700 }}
+        order={titleOrder ?? 1}
+        className='tracking-[-0.03em]! leading-[1.05]!'
+        style={titleOrder && titleOrder > 2 ? undefined : { fontWeight: 700, fontSize: '2.25rem' }}
       >
         {title}
       </Title>
