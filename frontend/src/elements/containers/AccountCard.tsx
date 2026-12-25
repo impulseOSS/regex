@@ -55,7 +55,7 @@ export default function AccountCard({ title, icon, order, blocked, className, ch
         <Icon icon={icon} className='text-[0.75rem]' />
         {title}
       </h2>
-      <Card radius='xl' p='lg' className='h-full'>
+      <Card radius='xl' p='lg' className='h-full apple-group'>
         {children}
       </Card>
     </section>
