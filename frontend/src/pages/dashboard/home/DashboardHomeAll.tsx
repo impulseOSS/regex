@@ -141,13 +141,14 @@ export default function DashboardHomeAll() {
         ) : (
           <div
             className={classNames(
-              'gap-4 grid md:grid-cols-2',
+              'flex flex-col overflow-hidden rounded-xl bg-(--apple-bg-elevated) border-[0.5px] border-(--apple-hairline) shadow-(--apple-shadow-sm) divide-y divide-(--apple-separator)',
               loading && 'opacity-50 pointer-events-none transition-opacity',
             )}
           >
             {pageServers.map((server) => (
               <ServerItem
                 key={server.uuid}
+                variant='row'
                 server={server}
                 showContextMenu
                 showGroupAddButton

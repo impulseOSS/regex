@@ -1,7 +1,8 @@
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
-import TitleCard from '@/elements/data-display/TitleCard.tsx';
+import Card from '@/elements/data-display/Card.tsx';
+import Icon from '@/elements/data-display/Icon.tsx';
 
 export interface AccountCardProps {
   requireTwoFactorActivation?: boolean;
@@ -39,18 +40,24 @@ interface AccountCardComponentProps {
 }
 
 export default function AccountCard({ title, icon, order, blocked, className, children }: AccountCardComponentProps) {
+  /* iOS Settings pattern: a small-caps group label sits above an inset
+   * rounded group. No boxed title bar — the label is the header. */
   return (
-    <TitleCard
-      title={title}
-      icon={icon}
+    <section
       className={classNames(
-        'h-full',
+        'flex flex-col gap-2 min-w-0',
         orderClassNames[order],
         className,
         blocked && 'blur-xs pointer-events-none select-none',
       )}
     >
-      {children}
-    </TitleCard>
+      <h2 className='apple-section-label flex items-center gap-2 px-4 select-none'>
+        <Icon icon={icon} className='text-[0.75rem]' />
+        {title}
+      </h2>
+      <Card radius='xl' p='lg' className='h-full'>
+        {children}
+      </Card>
+    </section>
   );
 }

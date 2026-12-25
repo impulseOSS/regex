@@ -48,6 +48,7 @@ export default function ServerItem({
   onSelectionChange,
   onClick,
   showSelection = true,
+  variant = 'card',
   sKeyPressedRef,
 }: {
   server: z.infer<typeof serverSchema>;
@@ -60,6 +61,7 @@ export default function ServerItem({
   onSelectionChange?: (selected: boolean) => void;
   onClick?: (event: React.MouseEvent) => void;
   showSelection?: boolean;
+  variant?: 'card' | 'row';
   sKeyPressedRef?: React.RefObject<boolean>;
 }) {
   const { t } = useTranslations();
@@ -170,7 +172,11 @@ export default function ServerItem({
                 }}
               >
                 <Card
-                  className='@container duration-200 h-full flex flex-col justify-between overflow-hidden min-w-0'
+                  className={classNames(
+                    '@container duration-200 h-full flex flex-col justify-between overflow-hidden min-w-0',
+                    variant === 'row' &&
+                      'rounded-none! border-0! shadow-none! bg-transparent! hover:bg-(--apple-fill)! hover:shadow-none! h-auto! px-4! py-3!',
+                  )}
                   hoverable
                 >
                   <div className='flex flex-col @md:flex-row @md:items-center gap-2 justify-between overflow-hidden min-w-0'>

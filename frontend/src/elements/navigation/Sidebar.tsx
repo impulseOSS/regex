@@ -140,11 +140,11 @@ function Sidebar({ children, header, footer }: SidebarProps) {
 
       {/* Desktop: floating translucent sidebar panel */}
       <nav
-        className='apple-glass my-3 ml-3 top-3 sticky! hidden! lg:block! h-[calc(100vh-24px)] w-64! shrink-0 overflow-hidden rounded-[20px]! transition-[width] duration-200 ease-(--apple-ease)'
+        className='apple-glass sticky! top-0 hidden! lg:block! h-screen w-64! shrink-0 overflow-hidden rounded-none! border-r-[0.5px] border-(--apple-hairline) transition-[width] duration-200 ease-(--apple-ease)'
         id='sidebar-desktop'
         aria-label='Sidebar'
       >
-        <div id='sidebar-content' className='h-full flex flex-col px-1.5 py-1'>
+        <div id='sidebar-content' className='h-full flex flex-col px-3 py-3'>
           {header && <div className='shrink-0'>{header}</div>}
           <div className='flex flex-col flex-1 overflow-y-auto min-h-0 -mx-1.5 px-1.5 gap-0.5 *:shrink-0'>
             {children}
