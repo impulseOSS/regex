@@ -1160,7 +1160,8 @@ html[data-animations='off'] *::after {
   border-top: 0.5px solid var(--apple-separator);
 }
 
-.apple-settings .mantine-Stack-root > *:first-child {
+.apple-settings .mantine-Stack-root > *:first-child,
+.apple-settings .mantine-Stack-root > input + * {
   border-top: none;
   padding-top: 0;
 }
