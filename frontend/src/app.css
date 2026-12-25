@@ -1207,3 +1207,35 @@ html[data-animations='off'] *::after {
   background-color: var(--apple-fill);
   font-weight: 400;
 }
+
+/* ------------------------------------------------------------------ */
+/*  Tables — native list rows: roomy, quiet headers, soft row hover   */
+/* ------------------------------------------------------------------ */
+table thead th {
+  padding: 0.625rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 510;
+  color: var(--apple-text-secondary);
+  letter-spacing: 0;
+  background-color: color-mix(in srgb, var(--apple-bg) 60%, transparent);
+  white-space: nowrap;
+}
+
+table tbody td {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--apple-text);
+  vertical-align: middle;
+}
+
+table tbody tr {
+  transition: background-color 140ms var(--apple-ease);
+}
+
+table tbody tr:hover td {
+  background-color: var(--apple-fill);
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
