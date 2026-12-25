@@ -1200,3 +1200,10 @@ html[data-animations='off'] *::after {
     grid-row: auto;
   }
 }
+
+/* Inline code / IDs: quiet secondary text on a soft fill, not loud accent blue */
+.mantine-Code-root {
+  color: var(--apple-text-secondary);
+  background-color: var(--apple-fill);
+  font-weight: 400;
+}
