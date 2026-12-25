@@ -185,7 +185,9 @@ export default function ApplicationContainer() {
           if (!twoFactorLockout && !emailNeedsMail) submit();
         })}
       >
-        <FormEngine form={form} fields={fields} />
+        <div className='apple-group apple-settings rounded-2xl p-5 bg-(--apple-bg-elevated) border-[0.5px] border-(--apple-hairline)'>
+          <FormEngine form={form} fields={fields} />
+        </div>
 
         <Group mt='md'>
           <SettingsSaveButton loading={loading} disabled={!form.isValid() || twoFactorLockout || emailNeedsMail} />
