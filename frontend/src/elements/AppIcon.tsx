@@ -3,6 +3,9 @@ import classNames from 'classnames';
 import { makeComponentHookable } from 'shared';
 import { useGlobalStore } from '@/stores/global.ts';
 
+/* App identity, presented the way Apple presents an app icon: a rounded
+ * "squircle" glyph with a soft grounding shadow and the app name set in
+ * headline weight beside (or under, on sign-in screens) it. */
 function AppIcon({ className }: { className?: string }) {
   const settings = useGlobalStore((state) => state.settings);
   const isLight = useComputedColorScheme('dark') === 'light';
@@ -11,7 +14,7 @@ function AppIcon({ className }: { className?: string }) {
     <div className={classNames('w-full mt-1 select-none', className)}>
       <img
         src={isLight ? (settings.app.bannerLight ?? settings.app.banner) : settings.app.banner}
-        className='w-full h-auto'
+        className='w-full h-auto rounded-2xl'
         alt={settings.app.name}
       />
     </div>
@@ -19,10 +22,10 @@ function AppIcon({ className }: { className?: string }) {
     <div className={classNames('h-16 w-full flex flex-row items-center justify-between mt-1 select-none', className)}>
       <img
         src={isLight ? (settings.app.iconLight ?? settings.app.icon) : settings.app.icon}
-        className='h-12 w-12'
+        className='h-12 w-12 rounded-[12px] shadow-(--apple-shadow-sm)'
         alt=''
       />
-      <h1 className='grow text-md font-bold! ml-2'>{settings.app.name}</h1>
+      <h1 className='grow text-md font-[590]! tracking-[-0.01em] ml-2.5'>{settings.app.name}</h1>
     </div>
   );
 }

@@ -24,10 +24,8 @@ import type { IconLike } from '@/elements/data-display/Icon.tsx';
 import getReauthentication from '@/api/me/account/reauthentication/getReauthentication.ts';
 import ReauthenticationAlert from '@/elements/auth/ReauthenticationAlert.tsx';
 import ActionIcon from '@/elements/buttons/ActionIcon.tsx';
-import Button from '@/elements/buttons/Button.tsx';
 import CloseButton from '@/elements/buttons/CloseButton.tsx';
 import Avatar from '@/elements/data-display/Avatar.tsx';
-import Card from '@/elements/data-display/Card.tsx';
 import Icon from '@/elements/data-display/Icon.tsx';
 import MantineDivider from '@/elements/layout/Divider.tsx';
 import ContextMenu, { ContextMenuItem } from '@/elements/overlays/ContextMenu.tsx';
@@ -68,6 +66,8 @@ type SidebarProps = {
   footer?: ReactNode;
 };
 
+/* Apple sidebar: a floating translucent panel (HIG: sidebars, materials)
+ * with large continuous corners, hosting a source-list style navigation. */
 function Sidebar({ children, header, footer }: SidebarProps) {
   const { pathname } = useLocation();
 
@@ -91,28 +91,26 @@ function Sidebar({ children, header, footer }: SidebarProps) {
 
   return (
     <>
-      <Card
-        className='lg:hidden! sticky! top-5 z-50 flex-row! items-center justify-end -ml-1 mt-5 h-12 w-16 rounded-l-none!'
-        p='xs'
-      >
-        <ActionIcon onClick={() => setIsMobileMenuOpen(true)} variant='subtle'>
+      {/* Mobile: floating glass navigation bar (HIG: toolbars) */}
+      <div className='lg:hidden sticky top-3 z-50 mx-3 mt-3 flex h-13 items-center gap-2 pr-2 pl-1 apple-glass rounded-2xl'>
+        <ActionIcon onClick={() => setIsMobileMenuOpen(true)} variant='subtle' size='lg' aria-label='Open navigation'>
           <FontAwesomeIcon size='lg' icon={faBars} />
         </ActionIcon>
-      </Card>
 
-      <div className='lg:hidden -mt-12 mb-4 ml-20 mr-4 h-12 flex flex-col justify-center min-w-0'>
-        {pageHeader && (
-          <>
-            <Title order={3} lineClamp={1}>
-              {pageHeader.title}
-            </Title>
-            {pageHeader.subtitle && (
-              <Text size='xs' c='dimmed' truncate>
-                {pageHeader.subtitle}
-              </Text>
-            )}
-          </>
-        )}
+        <div className='flex flex-col justify-center min-w-0 flex-1'>
+          {pageHeader && (
+            <>
+              <Title order={4} lineClamp={1} className='leading-tight!'>
+                {pageHeader.title}
+              </Title>
+              {pageHeader.subtitle && (
+                <Text size='xs' c='dimmed' truncate>
+                  {pageHeader.subtitle}
+                </Text>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       <Drawer
@@ -120,7 +118,14 @@ function Sidebar({ children, header, footer }: SidebarProps) {
         onClose={() => setIsMobileMenuOpen(false)}
         withCloseButton={false}
         size='100%'
-        styles={{ body: { height: '100%' } }}
+        styles={{
+          body: {
+            height: '100%',
+            backgroundColor: 'var(--apple-sidebar-bg)',
+            backdropFilter: 'blur(28px) saturate(180%)',
+          },
+          content: { backgroundColor: 'transparent' },
+        }}
       >
         <CloseButton size='xl' className='absolute! right-4 z-10' onClick={() => setIsMobileMenuOpen(false)} />
 
@@ -133,17 +138,18 @@ function Sidebar({ children, header, footer }: SidebarProps) {
         </CloseMobileMenuContext.Provider>
       </Drawer>
 
-      <Card
-        className='my-2 ml-2 top-2 sticky! hidden! lg:block! h-[calc(100vh-16px)] w-64! overflow-hidden transition-[width] duration-200 ease-in-out'
-        p='sm'
+      {/* Desktop: floating translucent sidebar panel */}
+      <nav
+        className='apple-glass my-3 ml-3 top-3 sticky! hidden! lg:block! h-[calc(100vh-24px)] w-64! shrink-0 overflow-hidden rounded-[20px]! transition-[width] duration-200 ease-(--apple-ease)'
         id='sidebar-desktop'
+        aria-label='Sidebar'
       >
-        <div id='sidebar-content' className='h-full flex flex-col'>
+        <div id='sidebar-content' className='h-full flex flex-col px-1.5 py-1'>
           {header && <div className='shrink-0'>{header}</div>}
-          <div className='flex flex-col flex-1 overflow-y-auto min-h-0'>{children}</div>
+          <div className='flex flex-col flex-1 overflow-y-auto min-h-0 -mx-1.5 px-1.5 gap-0.5'>{children}</div>
           {footer && <div className='shrink-0 pt-2'>{footer}</div>}
         </div>
-      </Card>
+      </nav>
     </>
   );
 }
@@ -159,13 +165,14 @@ type LinkProps = {
   activeMatches?: string[];
 };
 
+/* Source-list row: quiet by default, neutral fill on hover, tinted accent
+ * pill when active — the iPadOS sidebar selection treatment. */
 function Link({ to, end, icon, customIcon, name, title = name, className, activeMatches }: LinkProps) {
   const { t } = useTranslations();
   const { addWindow } = useWindows();
   const closeMobileMenu = useContext(CloseMobileMenuContext);
   const { pathname } = useLocation();
   const pendingPathname = usePendingPathname();
-  const isLight = useComputedColorScheme('dark') === 'light';
   const resolvedIcon = useCustomIcon(customIcon, icon);
   const extraActive =
     activeMatches?.some((pattern) => matchPath({ path: pattern, end: false }, pendingPathname ?? pathname)) ?? false;
@@ -232,19 +239,20 @@ function Link({ to, end, icon, customIcon, name, title = name, className, active
               extraActive;
 
             return (
-              <Button
-                color={isActive ? 'blue' : 'gray'}
+              <div
+                data-active={isActive || undefined}
                 className={classNames(
-                  'transition-colors duration-150',
-                  isActive && 'cursor-default! active',
+                  'flex items-center w-full min-h-9 rounded-[10px] px-2.5 py-1.5 text-sm cursor-pointer select-none',
+                  'transition-[background-color,color] duration-150 ease-(--apple-ease)',
+                  isActive
+                    ? 'bg-(--apple-accent-soft) text-(--apple-accent-text) font-[590] cursor-default!'
+                    : 'text-(--mantine-color-text) font-normal hover:bg-(--apple-fill)',
                   className,
                 )}
-                variant={isLight && isActive ? 'outline' : 'subtle'}
-                fullWidth
-                styles={{ label: { width: '100%' } }}
               >
-                {resolvedIcon && <Icon icon={resolvedIcon} className='mr-2' />} {name}
-              </Button>
+                {resolvedIcon && <Icon icon={resolvedIcon} className='mr-2.5 shrink-0' />}
+                <span className='truncate'>{name}</span>
+              </div>
             );
           }}
         </NavLink>
@@ -253,8 +261,13 @@ function Link({ to, end, icon, customIcon, name, title = name, className, active
   );
 }
 
+/* Section header: small-caps footnote, like the Settings app sidebar. */
 function Divider({ label }: { label?: string }) {
-  return <MantineDivider className='my-2' label={label} />;
+  if (!label) {
+    return <MantineDivider className='my-2!' style={{ borderColor: 'var(--apple-separator)', opacity: 0.6 }} />;
+  }
+
+  return <div className='apple-section-label pt-4 pb-1.5 px-2.5 select-none truncate'>{label}</div>;
 }
 
 function Footer() {
@@ -507,6 +520,8 @@ function Footer() {
     return null;
   }
 
+  const displayName = user.nameFirst && user.nameLast ? `${user.nameFirst} ${user.nameLast}` : user.username;
+
   return (
     <>
       {!impersonating && reauthentication?.level && reauthentication.expires && (
@@ -515,10 +530,8 @@ function Footer() {
 
       <ContextMenu items={items}>
         {({ openMenu }) => (
-          <Card
-            className='flex flex-row! justify-between items-center min-h-fit'
-            p='xs'
-            hoverable={!accountHidden}
+          <div
+            className='flex flex-row justify-between items-center min-h-fit rounded-xl p-1.5 transition-colors duration-150 ease-(--apple-ease) hover:bg-(--apple-fill)'
             id='sidebar-account-card'
             onContextMenu={(e) => {
               e.preventDefault();
@@ -527,9 +540,9 @@ function Footer() {
           >
             {accountHidden ? (
               <div className='flex items-center flex-1 min-w-0'>
-                <Avatar size={40} className='select-none shrink-0' src={user.avatar} name={user.username} />
-                <span className='font-sans font-normal text-sm whitespace-nowrap leading-tight ml-3 overflow-hidden text-ellipsis'>
-                  {user.nameFirst && user.nameLast ? `${user.nameFirst} ${user.nameLast}` : user.username}
+                <Avatar size={34} className='select-none shrink-0' src={user.avatar} name={user.username} />
+                <span className='font-sans font-[590] text-sm whitespace-nowrap leading-tight ml-2.5 overflow-hidden text-ellipsis'>
+                  {displayName}
                 </span>
               </div>
             ) : (
@@ -541,15 +554,16 @@ function Footer() {
                   navigate('/account');
                 }}
               >
-                <Avatar size={40} className='select-none shrink-0' src={user.avatar} name={user.username} />
-                <span className='font-sans font-normal text-sm whitespace-nowrap leading-tight ml-3 overflow-hidden text-ellipsis'>
-                  {user.nameFirst && user.nameLast ? `${user.nameFirst} ${user.nameLast}` : user.username}
+                <Avatar size={34} className='select-none shrink-0' src={user.avatar} name={user.username} />
+                <span className='font-sans font-[590] text-sm whitespace-nowrap leading-tight ml-2.5 overflow-hidden text-ellipsis'>
+                  {displayName}
                 </span>
               </NavLink>
             )}
 
             <ActionIcon
               variant='subtle'
+              color='gray'
               className='shrink-0'
               onClick={(e) => {
                 e.preventDefault();
@@ -558,7 +572,7 @@ function Footer() {
             >
               <FontAwesomeIcon icon={faEllipsisVertical} />
             </ActionIcon>
-          </Card>
+          </div>
         )}
       </ContextMenu>
 

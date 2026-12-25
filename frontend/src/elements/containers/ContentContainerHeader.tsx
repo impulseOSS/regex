@@ -18,6 +18,9 @@ export interface ContentContainerHeaderProps {
   hoistToNavbar?: boolean;
 }
 
+/* Apple large-title header (HIG: typography, layout): a bold, tightly
+ * tracked title with a quiet footnote underneath, and an iOS-style
+ * capsule search field when the page is searchable. */
 export default function ContentContainerHeader({
   title,
   subtitle,
@@ -34,28 +37,40 @@ export default function ContentContainerHeader({
   if (hideTitleComponent) return null;
 
   const titleBlock = (
-    <div className={classNames({ 'hidden lg:block': hoisted })}>
-      <Title order={titleOrder}>{title}</Title>
+    <div className={classNames('min-w-0', { 'hidden lg:block': hoisted })}>
+      <Title
+        order={titleOrder ?? 2}
+        className='tracking-[-0.022em]! leading-tight!'
+        style={titleOrder && titleOrder > 2 ? undefined : { fontWeight: 700 }}
+      >
+        {title}
+      </Title>
       {subtitle ? (
-        <Text size='xs' c='dimmed'>
+        <Text size='sm' c='dimmed' mt={2}>
           {subtitle}
         </Text>
       ) : null}
     </div>
   );
 
+  const searchField = setSearch && (
+    <TextInput
+      placeholder={t('common.input.search', {})}
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+      leftSection={<FontAwesomeIcon icon={faSearch} size='sm' />}
+      radius='xl'
+      w={250}
+      classNames={{ input: 'rounded-full!' }}
+    />
+  );
+
   if (setSearch) {
     return (
-      <Group justify='space-between' mb='md'>
+      <Group justify='space-between' mb='lg' align='end'>
         {titleBlock}
-        <Group>
-          <TextInput
-            placeholder={t('common.input.search', {})}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            leftSection={<FontAwesomeIcon icon={faSearch} />}
-            w={250}
-          />
+        <Group gap='sm'>
+          {searchField}
           {contentRight}
         </Group>
       </Group>
@@ -64,21 +79,12 @@ export default function ContentContainerHeader({
 
   if (contentRight) {
     return (
-      <Group justify='space-between' mb='md'>
+      <Group justify='space-between' mb='lg' align='end'>
         {titleBlock}
-        <Group>{contentRight}</Group>
+        <Group gap='sm'>{contentRight}</Group>
       </Group>
     );
   }
 
-  return (
-    <div className={classNames('mb-4', { 'hidden lg:block': hoisted })}>
-      <Title order={titleOrder}>{title}</Title>
-      {subtitle ? (
-        <Text size='xs' c='dimmed'>
-          {subtitle}
-        </Text>
-      ) : null}
-    </div>
-  );
+  return <div className={classNames('mb-6', { 'hidden lg:block': hoisted })}>{titleBlock}</div>;
 }

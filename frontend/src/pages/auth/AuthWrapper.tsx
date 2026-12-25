@@ -23,6 +23,9 @@ export interface Props {
   children: ReactNode;
 }
 
+/* Apple sign-in experience: a calm, centered sheet on the system
+ * background, large-title typography and the app icon presented like
+ * an app on the Home Screen (HIG: onboarding, typography, layout). */
 function AuthWrapper(props: Props) {
   const modifiedProps = useMemo(() => {
     let currentProps = props;
@@ -64,13 +67,23 @@ function AuthWrapper(props: Props) {
   return (
     <ContentContainer title={settings.app.name}>
       <StepMotionProvider>
-        <div ref={containerRef} className='flex flex-col overflow-auto h-(--auth-page-height)'>
-          <div className='m-auto flex flex-col items-center px-2 md:px-0 max-w-100 w-full'>
+        <div ref={containerRef} className='flex flex-col overflow-auto h-(--auth-page-height) relative'>
+          {/* soft ambient backdrop, like an Apple ID sign-in screen */}
+          <div
+            aria-hidden
+            className='pointer-events-none absolute inset-x-0 top-0 h-[42vh]'
+            style={{
+              background:
+                'radial-gradient(80% 100% at 50% 0%, color-mix(in srgb, var(--apple-accent) 9%, transparent), transparent 70%)',
+            }}
+          />
+
+          <div className='m-auto flex flex-col items-center px-4 md:px-0 max-w-100 w-full relative py-8'>
             <ExtensionSlot components={authRegistry.prependedComponents} name='auth-prepended' />
             <ExtensionSlot components={registry?.prependedComponents ?? []} name='prepended' props={modifiedProps} />
 
             <m.div
-              className='mb-5 w-full sm:w-fit'
+              className='mb-7 w-full sm:w-fit flex justify-center'
               initial={playIntro ? { opacity: 0, scale: 0.85, y: 8 } : false}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.5, ease: stepEase }}
@@ -84,7 +97,9 @@ function AuthWrapper(props: Props) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: playIntro ? 0.12 : 0, ease: stepEase }}
             >
-              {title && <h1 className='text-3xl font-bold mb-4'>{title}</h1>}
+              {title && (
+                <h1 className='text-[1.75rem] leading-tight font-bold tracking-[-0.022em] mb-5 text-center'>{title}</h1>
+              )}
 
               <ExtensionSlot
                 components={registry?.prependedContentComponents ?? []}
@@ -102,7 +117,7 @@ function AuthWrapper(props: Props) {
 
               {settings.user.allowChangingLanguage && languages.length > 1 && (
                 <Select
-                  className='mt-4'
+                  className='mt-6'
                   size='xs'
                   aria-label={t('common.form.language', {})}
                   leftSection={<FontAwesomeIcon icon={faGlobe} size='sm' />}
@@ -115,7 +130,7 @@ function AuthWrapper(props: Props) {
                 />
               )}
 
-              <Copyright className='mt-4 text-sm' />
+              <Copyright className='mt-6 text-sm items-center!' />
             </m.div>
 
             <ExtensionSlot components={authRegistry.appendedComponents} name='auth-appended' />

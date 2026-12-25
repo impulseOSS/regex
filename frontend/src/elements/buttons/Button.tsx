@@ -7,6 +7,8 @@ export interface ButtonProps extends Omit<MantineButtonProps, 'onClick'> {
   onClick?: (event: ReactMouseEvent<HTMLButtonElement, MouseEvent>) => void | Promise<void>;
 }
 
+/* Apple push button: capsule shape (from the theme), semibold label,
+ * dimmed while disabled (HIG: buttons) instead of a hard border swap. */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ children, className, type = 'button', onClick, loading, disabled, variant = 'filled', ...rest }, ref) => {
     return (
@@ -21,9 +23,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...rest}
         style={{
           cursor: loading ? 'wait' : undefined,
-          fontWeight: 'normal',
-          border: disabled ? '1px solid var(--mantine-color-default-border)' : undefined,
-          color: disabled ? 'var(--mantine-color-dimmed)' : undefined,
+          opacity: disabled && variant !== 'subtle' && variant !== 'transparent' ? 0.4 : undefined,
           ...rest.style,
         }}
       >

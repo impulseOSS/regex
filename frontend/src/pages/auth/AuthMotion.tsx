@@ -99,8 +99,8 @@ export function StepCard({
   const arrived = useArrivedFromStep(direction);
 
   return (
-    <Card padding={0}>
-      <AnimatedHeight innerClassName='p-(--mantine-spacing-md)' persistKey='auth-card' continueFromPrevious={arrived}>
+    <Card padding={0} className='w-full rounded-[20px]! shadow-(--apple-shadow-md)!'>
+      <AnimatedHeight innerClassName='p-5' persistKey='auth-card' continueFromPrevious={arrived}>
         {lead && (
           <m.div
             className='mb-(--mantine-spacing-md)'
@@ -139,13 +139,17 @@ export function StepHeader({
     <AnimatedHeight persistKey='auth-header' continueFromPrevious={arrived}>
       <StepTransition stepKey={titleKey} direction={direction}>
         <StepItem>
-          <Title order={2}>{title}</Title>
+          <Title order={2} className='tracking-[-0.02em]! text-center! w-full'>
+            {title}
+          </Title>
         </StepItem>
       </StepTransition>
       <StepTransition stepKey={subtitleKey} direction={direction}>
         {subtitle && (
           <StepItem>
-            <Text c='dimmed'>{subtitle}</Text>
+            <Text c='dimmed' className='text-center! w-full'>
+              {subtitle}
+            </Text>
           </StepItem>
         )}
       </StepTransition>

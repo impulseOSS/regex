@@ -8,9 +8,10 @@ export const Modal = makeComponentHookable(
       <MantineModal
         centered
         overlayProps={{
-          backgroundOpacity: 0.55,
-          blur: 3,
+          backgroundOpacity: 0.4,
+          blur: 8,
         }}
+        radius='xl'
         removeScrollProps={{ removeScrollBar: false }}
         ref={ref}
         className={className}
@@ -27,7 +28,7 @@ export const Modal = makeComponentHookable(
 
 export const ModalFooter = makeComponentHookable(({ children }: { children: React.ReactNode }) => {
   return (
-    <Group mt='md' justify='flex-end'>
+    <Group mt='lg' justify='flex-end' gap='sm'>
       {children}
     </Group>
   );

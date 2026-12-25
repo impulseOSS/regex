@@ -270,9 +270,10 @@ export default function Table({
         flush
           ? undefined
           : {
-              borderRadius: 'var(--mantine-radius-md)',
-              border: '1px solid var(--mantine-color-default-border)',
-              background: 'var(--mantine-color-default)',
+              borderRadius: 'var(--apple-radius-lg)',
+              border: '0.5px solid var(--apple-hairline)',
+              background: 'var(--apple-bg-elevated)',
+              boxShadow: 'var(--apple-shadow-xs)',
               overflow: 'hidden',
             }
       }

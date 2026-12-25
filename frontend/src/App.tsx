@@ -148,7 +148,7 @@ export default function App({
           <MantineProvider
             theme={variantTheme.theme}
             cssVariablesResolver={variantTheme.cssVariablesResolver}
-            defaultColorScheme='dark'
+            defaultColorScheme='auto'
             forceColorScheme={getForcedColorScheme()}
             deduplicateInlineStyles
           >
@@ -186,7 +186,7 @@ export default function App({
           <MantineProvider
             theme={variantTheme.theme}
             cssVariablesResolver={variantTheme.cssVariablesResolver}
-            defaultColorScheme='dark'
+            defaultColorScheme='auto'
             forceColorScheme={getForcedColorScheme()}
             deduplicateInlineStyles
           >

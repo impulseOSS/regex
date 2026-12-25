@@ -12,7 +12,7 @@ import { ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react
 
 const loadMotionFeatures = () => import('@/lib/motionFeatures.ts').then((module) => module.default);
 
-export const stepEase: Easing = [0.22, 1, 0.36, 1];
+export const stepEase: Easing = [0.32, 0.72, 0, 1];
 
 export function StepMotionProvider({ children }: { children: ReactNode }) {
   return (

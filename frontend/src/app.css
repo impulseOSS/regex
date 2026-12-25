@@ -26,27 +26,26 @@ html:has(.fixed-viewport) {
   scrollbar-gutter: auto;
 }
 
-@font-face {
-  font-family: 'Helvetica';
-  font-style: normal;
-  font-weight: normal;
-  font-display: swap;
-  src:
-    local('Helvetica'),
-    url('./assets/fonts/Helvetica.woff2') format('woff2');
-}
+/* ================================================================== */
+/*  Apple design system — foundations                                  */
+/*  Tokens follow the Apple Human Interface Guidelines                */
+/*  (developer.apple.com/design/human-interface-guidelines)            */
+/* ================================================================== */
 
 @theme {
+  /* San Francisco is the system font on every Apple platform; the rest
+   * of the stack is the graceful fallback chain for other platforms. */
   --font-sans:
-    'Helvetica', 'Arial', system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-    'Noto Color Emoji';
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'SF Pro', 'Helvetica Neue', 'Segoe UI',
+    system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', Consolas, monospace;
 
   --color-neutral-850: oklch(25.4% 0 0);
 
   --animate-progress-indeterminate: progress-indeterminate 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   --animate-ring-indeterminate: ring-indeterminate 1.4s linear infinite;
   --animate-scrolling-text: scrolling-text 6s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.3s ease-out 0.15s both;
+  --animate-fade-in: fade-in 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s both;
 
   @keyframes progress-indeterminate {
     from {
@@ -91,14 +90,13 @@ html:has(.fixed-viewport) {
     }
   }
 
-  /* Server status colors - for status indicators (circles, cards, etc.) */
-  --color-server-status-running: #22c55e;
-  --color-server-status-offline: #ef4444;
-  --color-server-status-starting: #eab308;
-  --color-server-status-stopping: #eab308;
+  /* Server status — Apple system colors (green / red / orange) */
+  --color-server-status-running: #34c759;
+  --color-server-status-offline: #ff3b30;
+  --color-server-status-starting: #ff9500;
+  --color-server-status-stopping: #ff9500;
 }
 
-/* Custom utility classes for server status colors */
 @layer utilities {
   .bg-server-status-running {
     background-color: var(--color-server-status-running);
@@ -114,6 +112,42 @@ html:has(.fixed-viewport) {
 
   .bg-server-status-stopping {
     background-color: var(--color-server-status-stopping);
+  }
+
+  /* Frosted material (HIG: materials) — translucent, blurred, saturated,
+   * hairline border and a faint specular highlight along the top edge. */
+  .apple-glass {
+    background-color: var(--apple-material-thick);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 0.5px solid var(--apple-hairline);
+    box-shadow:
+      inset 0 0.5px 0 var(--apple-specular),
+      var(--apple-shadow-md);
+  }
+
+  .apple-glass-thin {
+    background-color: var(--apple-material-thin);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid var(--apple-hairline);
+  }
+
+  /* Inset grouped section — the signature iOS/macOS settings surface. */
+  .apple-group {
+    background-color: var(--apple-bg-elevated);
+    border: 0.5px solid var(--apple-hairline);
+    border-radius: 1rem;
+    box-shadow: var(--apple-shadow-xs);
+  }
+
+  /* Small-caps footnote used above grouped sections and sidebar groups. */
+  .apple-section-label {
+    font-size: 0.6875rem;
+    font-weight: 590;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--apple-text-secondary);
   }
 
   .file-tree-drop-target {
@@ -136,7 +170,78 @@ html:has(.fixed-viewport) {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Semantic tokens — light appearance                                */
+/*  iOS system colors, backgrounds, labels, materials                 */
+/* ------------------------------------------------------------------ */
 :root {
+  /* Accent & system colors (light appearances) */
+  --apple-blue: #007aff;
+  --apple-blue-dark: #0a84ff;
+  --apple-green: #34c759;
+  --apple-red: #ff3b30;
+  --apple-orange: #ff9500;
+  --apple-yellow: #ffcc00;
+  --apple-teal: #30b0c7;
+  --apple-purple: #af52de;
+  --apple-pink: #ff2d55;
+
+  /* Interactive accent — theme variants (e.g. graphite) may override */
+  --apple-accent: var(--apple-blue);
+  --apple-accent-soft: rgba(0, 122, 255, 0.12);
+  --apple-accent-soft-hover: rgba(0, 122, 255, 0.18);
+  --apple-accent-text: #007aff;
+  --apple-focus-ring: rgba(0, 122, 255, 0.45);
+
+  /* Background hierarchy (HIG: system backgrounds) */
+  --apple-bg: #f2f2f7; /* systemGroupedBackground */
+  --apple-bg-elevated: #ffffff; /* secondarySystemGroupedBackground */
+  --apple-bg-elevated-2: #ffffff;
+  --apple-bg-inset: #e9e9ee;
+
+  /* Label hierarchy */
+  --apple-text: #000000;
+  --apple-text-secondary: rgba(60, 60, 67, 0.6);
+  --apple-text-tertiary: rgba(60, 60, 67, 0.3);
+
+  /* Fills, separators, hairlines */
+  --apple-fill: rgba(120, 120, 128, 0.12);
+  --apple-fill-secondary: rgba(120, 120, 128, 0.16);
+  --apple-fill-hover: rgba(120, 120, 128, 0.2);
+  --apple-separator: rgba(60, 60, 67, 0.29);
+  --apple-hairline: rgba(0, 0, 0, 0.08);
+  --apple-specular: rgba(255, 255, 255, 0.65);
+
+  /* Materials (HIG: materials — translucency + blur + saturation) */
+  --apple-material-thin: rgba(255, 255, 255, 0.6);
+  --apple-material-thick: rgba(255, 255, 255, 0.78);
+  --apple-material-chrome: rgba(242, 242, 247, 0.72);
+  --apple-material-menu: rgba(255, 255, 255, 0.82);
+  --apple-sidebar-bg: rgba(242, 242, 247, 0.72);
+
+  /* Controls */
+  --apple-segmented-thumb: #ffffff;
+  --apple-control-knob: #ffffff;
+  --apple-control-off: rgba(120, 120, 128, 0.32);
+
+  /* Elevation */
+  --apple-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --apple-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --apple-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --apple-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  /* Continuous-corner radii */
+  --apple-radius-sm: 0.5rem;
+  --apple-radius-md: 0.75rem;
+  --apple-radius-lg: 1rem;
+  --apple-radius-xl: 1.25rem;
+
+  /* Motion (HIG: brief, purposeful, spring-like) */
+  --apple-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --apple-ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --apple-duration: 200ms;
+  --apple-duration-slow: 320ms;
+
   /* Fallback until useContainerAutoHeight measures the real room in AuthWrapper. */
   --auth-page-height: 100dvh;
 
@@ -154,6 +259,558 @@ html:has(.fixed-viewport) {
   --file-manager-tree-min-content-width: 39rem;
   --file-manager-tree-columns: minmax(20rem, 1fr) 6.5rem 8.5rem 2rem;
 }
+
+/* ------------------------------------------------------------------ */
+/*  Semantic tokens — dark appearance                                 */
+/*  HIG dark mode: deeper base, elevated lighter surfaces, brighter   */
+/*  accent variants, translucent materials                            */
+/* ------------------------------------------------------------------ */
+:root[data-mantine-color-scheme='dark'] {
+  --apple-accent: var(--apple-blue-dark);
+  --apple-accent-soft: rgba(10, 132, 255, 0.22);
+  --apple-accent-soft-hover: rgba(10, 132, 255, 0.3);
+  --apple-accent-text: #409cff;
+  --apple-focus-ring: rgba(10, 132, 255, 0.6);
+
+  /* Background hierarchy — true black base, elevated gray surfaces */
+  --apple-bg: #000000; /* systemGroupedBackground (dark) */
+  --apple-bg-elevated: #1c1c1e; /* secondarySystemGroupedBackground (dark) */
+  --apple-bg-elevated-2: #2c2c2e; /* tertiarySystemGroupedBackground (dark) */
+  --apple-bg-inset: #2c2c2e;
+
+  /* Label hierarchy (dark) */
+  --apple-text: #ffffff;
+  --apple-text-secondary: rgba(235, 235, 245, 0.6);
+  --apple-text-tertiary: rgba(235, 235, 245, 0.3);
+
+  /* Fills, separators, hairlines (dark) */
+  --apple-fill: rgba(120, 120, 128, 0.24);
+  --apple-fill-secondary: rgba(120, 120, 128, 0.32);
+  --apple-fill-hover: rgba(120, 120, 128, 0.4);
+  --apple-separator: rgba(84, 84, 88, 0.65);
+  --apple-hairline: rgba(255, 255, 255, 0.1);
+  --apple-specular: rgba(255, 255, 255, 0.12);
+
+  /* Materials (dark) */
+  --apple-material-thin: rgba(28, 28, 30, 0.6);
+  --apple-material-thick: rgba(28, 28, 30, 0.78);
+  --apple-material-chrome: rgba(22, 22, 24, 0.72);
+  --apple-material-menu: rgba(30, 30, 32, 0.82);
+  --apple-sidebar-bg: rgba(22, 22, 24, 0.72);
+
+  /* Controls (dark) */
+  --apple-segmented-thumb: #636366;
+  --apple-control-knob: #ffffff;
+  --apple-control-off: rgba(120, 120, 128, 0.36);
+
+  /* Elevation — shadows deepen in the dark */
+  --apple-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --apple-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --apple-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --apple-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  /* Server status — dark appearance variants */
+  --color-server-status-running: #30d158;
+  --color-server-status-offline: #ff453a;
+  --color-server-status-starting: #ff9f0a;
+  --color-server-status-stopping: #ff9f0a;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mantine semantic variables — Apple light appearance               */
+/* ------------------------------------------------------------------ */
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-body: var(--apple-bg);
+  --mantine-color-text: var(--apple-text);
+  --mantine-color-dimmed: var(--apple-text-secondary);
+  --mantine-color-bright: #000000;
+  --mantine-color-placeholder: var(--apple-text-tertiary);
+  --mantine-color-anchor: var(--apple-accent-text);
+  --mantine-color-error: #d70015;
+  --mantine-color-default: var(--apple-bg-elevated);
+  --mantine-color-default-hover: var(--apple-fill);
+  --mantine-color-default-color: var(--apple-text);
+  --mantine-color-default-border: var(--apple-hairline);
+  --mantine-color-disabled: var(--apple-fill);
+  --mantine-color-disabled-color: var(--apple-text-tertiary);
+  --mantine-color-disabled-border: transparent;
+
+  --mantine-primary-color-filled: var(--apple-accent);
+  --mantine-primary-color-filled-hover: color-mix(in srgb, var(--apple-accent) 88%, #000000);
+  --mantine-primary-color-light: var(--apple-accent-soft);
+  --mantine-primary-color-light-hover: var(--apple-accent-soft-hover);
+  --mantine-primary-color-light-color: var(--apple-accent-text);
+
+  --mantine-color-blue-light: var(--apple-accent-soft);
+  --mantine-color-blue-light-hover: var(--apple-accent-soft-hover);
+  --mantine-color-blue-light-color: var(--apple-accent-text);
+  --mantine-color-blue-outline: var(--apple-accent-text);
+  --mantine-color-blue-outline-hover: var(--apple-accent-soft);
+  --mantine-color-blue-text: var(--apple-accent-text);
+
+  --mantine-color-red-light: rgba(255, 59, 48, 0.12);
+  --mantine-color-red-light-hover: rgba(255, 59, 48, 0.18);
+  --mantine-color-red-light-color: #d70015;
+  --mantine-color-red-text: #d70015;
+
+  --mantine-color-green-light: rgba(52, 199, 89, 0.14);
+  --mantine-color-green-light-hover: rgba(52, 199, 89, 0.2);
+  --mantine-color-green-light-color: #248a3d;
+  --mantine-color-green-text: #248a3d;
+
+  --mantine-color-yellow-light: rgba(255, 204, 0, 0.16);
+  --mantine-color-yellow-light-hover: rgba(255, 204, 0, 0.24);
+  --mantine-color-yellow-light-color: #b39200;
+  --mantine-color-yellow-text: #b39200;
+
+  --mantine-color-orange-light: rgba(255, 149, 0, 0.14);
+  --mantine-color-orange-light-hover: rgba(255, 149, 0, 0.2);
+  --mantine-color-orange-light-color: #c86a00;
+  --mantine-color-orange-text: #c86a00;
+
+  --mantine-color-gray-light: var(--apple-fill);
+  --mantine-color-gray-light-hover: var(--apple-fill-secondary);
+  --mantine-color-gray-light-color: var(--apple-text);
+  --mantine-color-gray-text: var(--apple-text-secondary);
+
+  --mantine-focus-ring: var(--apple-focus-ring);
+  --mantine-primary-color-contrast: #ffffff;
+
+  /* Chart colors — Apple system palette */
+  --chart-grid-color: rgba(60, 60, 67, 0.12);
+  --chart-tick-color: rgba(60, 60, 67, 0.6);
+  --chart-series-1: #007aff;
+  --chart-series-2: #ff9500;
+  --chart-series-3: #af52de;
+  --chart-series-4: #34c759;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mantine semantic variables — Apple dark appearance                */
+/* ------------------------------------------------------------------ */
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-body: var(--apple-bg);
+  --mantine-color-text: var(--apple-text);
+  --mantine-color-dimmed: var(--apple-text-secondary);
+  --mantine-color-bright: #ffffff;
+  --mantine-color-placeholder: var(--apple-text-tertiary);
+  --mantine-color-anchor: var(--apple-accent-text);
+  --mantine-color-error: #ff453a;
+  --mantine-color-default: var(--apple-bg-elevated);
+  --mantine-color-default-hover: var(--apple-fill);
+  --mantine-color-default-color: var(--apple-text);
+  --mantine-color-default-border: var(--apple-hairline);
+  --mantine-color-disabled: var(--apple-fill);
+  --mantine-color-disabled-color: var(--apple-text-tertiary);
+  --mantine-color-disabled-border: transparent;
+
+  --mantine-primary-color-filled: var(--apple-accent);
+  --mantine-primary-color-filled-hover: color-mix(in srgb, var(--apple-accent) 86%, #ffffff);
+  --mantine-primary-color-light: var(--apple-accent-soft);
+  --mantine-primary-color-light-hover: var(--apple-accent-soft-hover);
+  --mantine-primary-color-light-color: var(--apple-accent-text);
+
+  --mantine-color-blue-light: var(--apple-accent-soft);
+  --mantine-color-blue-light-hover: var(--apple-accent-soft-hover);
+  --mantine-color-blue-light-color: var(--apple-accent-text);
+  --mantine-color-blue-outline: var(--apple-accent-text);
+  --mantine-color-blue-outline-hover: var(--apple-accent-soft);
+  --mantine-color-blue-text: var(--apple-accent-text);
+
+  --mantine-color-red-filled: #ff453a;
+  --mantine-color-red-filled-hover: #ff6961;
+  --mantine-color-red-light: rgba(255, 69, 58, 0.18);
+  --mantine-color-red-light-hover: rgba(255, 69, 58, 0.26);
+  --mantine-color-red-light-color: #ff6961;
+  --mantine-color-red-outline: #ff453a;
+  --mantine-color-red-text: #ff6961;
+
+  --mantine-color-green-filled: #30d158;
+  --mantine-color-green-filled-hover: #4cd573;
+  --mantine-color-green-light: rgba(48, 209, 88, 0.18);
+  --mantine-color-green-light-hover: rgba(48, 209, 88, 0.26);
+  --mantine-color-green-light-color: #4cd573;
+  --mantine-color-green-outline: #30d158;
+  --mantine-color-green-text: #4cd573;
+
+  --mantine-color-yellow-filled: #ffd60a;
+  --mantine-color-yellow-filled-hover: #ffdf3d;
+  --mantine-color-yellow-light: rgba(255, 214, 10, 0.16);
+  --mantine-color-yellow-light-hover: rgba(255, 214, 10, 0.24);
+  --mantine-color-yellow-light-color: #ffd60a;
+  --mantine-color-yellow-outline: #ffd60a;
+  --mantine-color-yellow-text: #ffd60a;
+
+  --mantine-color-orange-filled: #ff9f0a;
+  --mantine-color-orange-filled-hover: #ffb340;
+  --mantine-color-orange-light: rgba(255, 159, 10, 0.18);
+  --mantine-color-orange-light-hover: rgba(255, 159, 10, 0.26);
+  --mantine-color-orange-light-color: #ffb340;
+  --mantine-color-orange-outline: #ff9f0a;
+  --mantine-color-orange-text: #ffb340;
+
+  --mantine-color-teal-filled: #40c8e0;
+  --mantine-color-teal-filled-hover: #6bd4e8;
+  --mantine-color-teal-light: rgba(64, 200, 224, 0.18);
+  --mantine-color-teal-light-hover: rgba(64, 200, 224, 0.26);
+  --mantine-color-teal-light-color: #6bd4e8;
+  --mantine-color-teal-outline: #40c8e0;
+  --mantine-color-teal-text: #6bd4e8;
+
+  --mantine-color-cyan-filled: #64d2ff;
+  --mantine-color-cyan-filled-hover: #8bdfff;
+  --mantine-color-cyan-light: rgba(100, 210, 255, 0.18);
+  --mantine-color-cyan-light-hover: rgba(100, 210, 255, 0.26);
+  --mantine-color-cyan-light-color: #8bdfff;
+  --mantine-color-cyan-outline: #64d2ff;
+  --mantine-color-cyan-text: #8bdfff;
+
+  --mantine-color-violet-filled: #bf5af2;
+  --mantine-color-violet-filled-hover: #cf7ff5;
+  --mantine-color-violet-light: rgba(191, 90, 242, 0.18);
+  --mantine-color-violet-light-hover: rgba(191, 90, 242, 0.26);
+  --mantine-color-violet-light-color: #cf7ff5;
+  --mantine-color-violet-outline: #bf5af2;
+  --mantine-color-violet-text: #cf7ff5;
+
+  --mantine-color-grape-filled: #bf5af2;
+  --mantine-color-grape-filled-hover: #cf7ff5;
+  --mantine-color-grape-light: rgba(191, 90, 242, 0.18);
+  --mantine-color-grape-light-hover: rgba(191, 90, 242, 0.26);
+  --mantine-color-grape-light-color: #cf7ff5;
+  --mantine-color-grape-outline: #bf5af2;
+  --mantine-color-grape-text: #cf7ff5;
+
+  --mantine-color-pink-filled: #ff375f;
+  --mantine-color-pink-filled-hover: #ff5c7c;
+  --mantine-color-pink-light: rgba(255, 55, 95, 0.18);
+  --mantine-color-pink-light-hover: rgba(255, 55, 95, 0.26);
+  --mantine-color-pink-light-color: #ff5c7c;
+  --mantine-color-pink-outline: #ff375f;
+  --mantine-color-pink-text: #ff5c7c;
+
+  --mantine-color-indigo-filled: #5e5ce6;
+  --mantine-color-indigo-filled-hover: #7b79eb;
+  --mantine-color-indigo-light: rgba(94, 92, 230, 0.18);
+  --mantine-color-indigo-light-hover: rgba(94, 92, 230, 0.26);
+  --mantine-color-indigo-light-color: #7b79eb;
+  --mantine-color-indigo-outline: #5e5ce6;
+  --mantine-color-indigo-text: #7b79eb;
+
+  --mantine-color-gray-filled: #8e8e93;
+  --mantine-color-gray-filled-hover: #aeaeb2;
+  --mantine-color-gray-light: var(--apple-fill);
+  --mantine-color-gray-light-hover: var(--apple-fill-secondary);
+  --mantine-color-gray-light-color: var(--apple-text);
+  --mantine-color-gray-outline: #8e8e93;
+  --mantine-color-gray-text: var(--apple-text-secondary);
+
+  --mantine-color-dark-filled: var(--apple-fill-secondary);
+  --mantine-color-dark-filled-hover: var(--apple-fill-hover);
+  --mantine-color-dark-light: var(--apple-fill);
+  --mantine-color-dark-light-hover: var(--apple-fill-secondary);
+  --mantine-color-dark-light-color: var(--apple-text);
+  --mantine-color-dark-outline: #636366;
+  --mantine-color-dark-text: var(--apple-text-secondary);
+
+  --mantine-focus-ring: var(--apple-focus-ring);
+  --mantine-primary-color-contrast: #ffffff;
+
+  /* Chart colors — Apple system palette, dark variants */
+  --chart-grid-color: rgba(235, 235, 245, 0.1);
+  --chart-tick-color: rgba(235, 235, 245, 0.6);
+  --chart-series-1: #0a84ff;
+  --chart-series-2: #ff9f0a;
+  --chart-series-3: #bf5af2;
+  --chart-series-4: #30d158;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base typography & document                                        */
+/*  HIG: legible system font, proper smoothing, no light weights      */
+/* ------------------------------------------------------------------ */
+
+/* containment on body stops its background propagating to the canvas, so html paints it */
+html {
+  scrollbar-gutter: stable;
+  background-color: var(--mantine-color-body, #000000);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply font-sans;
+  background-color: var(--mantine-color-body, #000000);
+  color: var(--mantine-color-text);
+  container-type: inline-size;
+  container-name: page;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: -0.003em;
+}
+
+/* fallback container for portaled content; .page-container nests inside it per window */
+.page-container {
+  container-type: inline-size;
+  container-name: page;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-sans;
+  color: var(--mantine-color-text);
+}
+
+h1 {
+  letter-spacing: -0.022em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h2 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h3,
+h4 {
+  letter-spacing: -0.014em;
+  font-weight: 600;
+}
+
+p {
+  @apply font-sans;
+  line-height: 1.5;
+  color: var(--mantine-color-text);
+}
+
+form {
+  @apply m-0;
+}
+
+textarea,
+select,
+input,
+button,
+button:focus,
+button:focus-visible {
+  @apply outline-none;
+}
+
+strong {
+  font-weight: 590;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--apple-accent) 26%, transparent);
+}
+
+/* HIG accessibility: honour the Increase Contrast setting with stronger
+ * hairlines, separators and secondary labels. */
+@media (prefers-contrast: more) {
+  :root {
+    --apple-hairline: rgba(0, 0, 0, 0.24);
+    --apple-separator: rgba(60, 60, 67, 0.55);
+    --apple-text-secondary: rgba(60, 60, 67, 0.85);
+  }
+
+  :root[data-mantine-color-scheme='dark'] {
+    --apple-hairline: rgba(255, 255, 255, 0.26);
+    --apple-separator: rgba(180, 180, 190, 0.85);
+    --apple-text-secondary: rgba(235, 235, 245, 0.85);
+  }
+}
+
+/* macOS-style overlay scrollbars: slim, rounded, auto-dimmed */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 128, 0.4) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 0.5625rem;
+  height: 0.5625rem;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 120, 128, 0.4);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120, 120, 128, 0.6);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Fields — iOS-style filled text fields for every Mantine input     */
+/* ------------------------------------------------------------------ */
+.mantine-Input-input {
+  background-color: var(--apple-fill);
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  color: var(--mantine-color-text);
+  transition:
+    background-color 160ms var(--apple-ease),
+    border-color 160ms var(--apple-ease),
+    box-shadow 160ms var(--apple-ease);
+}
+
+.mantine-Input-input:hover:not(:disabled):not([data-error]) {
+  background-color: var(--apple-fill-secondary);
+}
+
+.mantine-Input-input:focus:not([data-error]),
+.mantine-Input-input:focus-within:not([data-error]) {
+  background-color: var(--apple-bg-elevated);
+  border-color: var(--apple-accent);
+  box-shadow: 0 0 0 3.5px var(--apple-accent-soft);
+}
+
+:root[data-mantine-color-scheme='dark'] .mantine-Input-input:focus:not([data-error]),
+:root[data-mantine-color-scheme='dark'] .mantine-Input-input:focus-within:not([data-error]) {
+  background-color: var(--apple-bg-elevated-2);
+}
+
+.mantine-Input-input[data-error] {
+  border-color: var(--apple-red);
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--apple-red) 18%, transparent);
+}
+
+.mantine-Input-input::placeholder {
+  color: var(--apple-text-tertiary);
+}
+
+.mantine-Input-input:disabled {
+  background-color: var(--apple-fill);
+  color: var(--apple-text-tertiary);
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Cards & surfaces — elevated grouped-background look               */
+/* ------------------------------------------------------------------ */
+.mantine-Modal-content,
+.mantine-Drawer-content,
+.mantine-Modal-root {
+  background-color: var(--apple-bg-elevated);
+}
+
+.mantine-Modal-content {
+  border: 0.5px solid var(--apple-hairline);
+}
+
+.mantine-Drawer-content {
+  border-color: var(--apple-hairline);
+  background-color: var(--apple-bg-elevated);
+}
+
+.mantine-Drawer-content[data-position='right'] {
+  border-top-left-radius: var(--apple-radius-xl);
+  border-bottom-left-radius: var(--apple-radius-xl);
+}
+
+.mantine-Drawer-content[data-position='left'] {
+  border-top-right-radius: var(--apple-radius-xl);
+  border-bottom-right-radius: var(--apple-radius-xl);
+}
+
+.mantine-Drawer-content[data-position='bottom'] {
+  border-top-left-radius: var(--apple-radius-xl);
+  border-top-right-radius: var(--apple-radius-xl);
+}
+
+.mantine-Drawer-content[data-position='top'] {
+  border-bottom-left-radius: var(--apple-radius-xl);
+  border-bottom-right-radius: var(--apple-radius-xl);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Sub-navigation — iOS-style segmented control                      */
+/* ------------------------------------------------------------------ */
+.sub-navigation .sub-navigation-list {
+  z-index: 1;
+  flex-wrap: nowrap;
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  background-color: var(--apple-fill);
+  border: none;
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sub-navigation .sub-navigation-list::-webkit-scrollbar {
+  display: none;
+}
+
+.sub-navigation .sub-navigation-list > * {
+  flex-shrink: 0;
+}
+
+.sub-navigation .sub-navigation-tab {
+  border: none !important;
+  border-radius: 999px !important;
+  font-weight: 500;
+  color: var(--apple-text-secondary);
+  background-color: transparent;
+  padding: 0.3125rem 0.875rem;
+  min-height: 1.75rem;
+  transition:
+    background-color 180ms var(--apple-ease),
+    color 180ms var(--apple-ease),
+    box-shadow 180ms var(--apple-ease);
+}
+
+@media (hover: hover) {
+  .sub-navigation .sub-navigation-tab:not([data-active]):hover {
+    background-color: transparent;
+    color: var(--mantine-color-text);
+  }
+}
+
+.sub-navigation .sub-navigation-list::before,
+.sub-navigation .sub-navigation-tab[data-active]::before,
+.sub-navigation .sub-navigation-tab[data-active]::after {
+  display: none;
+}
+
+.sub-navigation .sub-navigation-tab[data-active],
+.sub-navigation-menu-item[data-active] {
+  color: var(--mantine-color-text);
+}
+
+.sub-navigation .sub-navigation-tab[data-active] {
+  background-color: var(--apple-segmented-thumb);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.12),
+    0 0 0 0.5px var(--apple-hairline);
+  font-weight: 590;
+}
+
+.sub-navigation .sub-navigation-panel {
+  margin-top: 0.75rem;
+  border: none;
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layout utilities (unchanged behaviour, new language)              */
+/* ------------------------------------------------------------------ */
 
 .file-manager-workspace-grid {
   display: grid;
@@ -175,7 +832,7 @@ html:has(.fixed-viewport) {
 [data-file-manager-tree-actions] {
   opacity: 1;
   visibility: visible;
-  transition: opacity 120ms ease;
+  transition: opacity 160ms var(--apple-ease);
 }
 
 .file-manager-tree-shell[data-file-manager-tree-collapsed='true'] [data-file-manager-tree-header],
@@ -186,8 +843,8 @@ html:has(.fixed-viewport) {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 120ms ease,
-    visibility 0s linear 120ms;
+    opacity 160ms var(--apple-ease),
+    visibility 0s linear 160ms;
 }
 
 .file-manager-editor-resize-handle::after {
@@ -196,15 +853,15 @@ html:has(.fixed-viewport) {
   left: 50%;
   width: 2px;
   border-radius: var(--mantine-radius-xl);
-  background-color: var(--mantine-color-default-border);
+  background-color: var(--apple-separator);
   content: '';
   transform: translateX(-50%);
-  transition: background-color 120ms ease;
+  transition: background-color 160ms var(--apple-ease);
 }
 
 .file-manager-editor-resize-handle:hover::after,
 .file-manager-editor-resize-handle:focus-visible::after {
-  background-color: var(--mantine-primary-color-filled);
+  background-color: var(--apple-accent);
 }
 
 .selection-area-dragging {
@@ -213,16 +870,16 @@ html:has(.fixed-viewport) {
 }
 
 .selection-area-preview {
-  background-color: var(--mantine-color-blue-light) !important;
+  background-color: var(--apple-accent-soft) !important;
 }
 
 .selection-area-preview > [data-file-manager-tree-row] {
-  background-color: var(--mantine-color-blue-light) !important;
-  box-shadow: inset 3px 0 0 var(--mantine-color-blue-5) !important;
+  background-color: var(--apple-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--apple-accent) !important;
 }
 
 .file-manager-tree-viewport {
-  scrollbar-color: var(--mantine-color-default-border) transparent;
+  scrollbar-color: var(--apple-separator) transparent;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   overscroll-behavior: contain;
@@ -238,12 +895,12 @@ html:has(.fixed-viewport) {
 }
 
 .file-manager-tree-viewport::-webkit-scrollbar-thumb {
-  border-radius: var(--mantine-radius-xl);
-  background-color: var(--mantine-color-default-border);
+  border-radius: 999px;
+  background-color: var(--apple-separator);
 }
 
 .file-manager-tree-viewport::-webkit-scrollbar-thumb:hover {
-  background-color: var(--mantine-color-dimmed);
+  background-color: var(--apple-text-secondary);
 }
 
 @container page (width >= 48rem) {
@@ -293,336 +950,9 @@ html:has(.fixed-viewport) {
   }
 }
 
-.sub-navigation .sub-navigation-list {
-  z-index: 1;
-  flex-wrap: nowrap;
-}
-
-.sub-navigation .sub-navigation-list > * {
-  flex-shrink: 0;
-}
-
-@media (hover: hover) {
-  .sub-navigation .sub-navigation-tab:not([data-active]):hover {
-    background-color: var(--mantine-color-gray-light-hover);
-  }
-}
-
-.sub-navigation .sub-navigation-list::before,
-.sub-navigation .sub-navigation-tab[data-active]::before,
-.sub-navigation .sub-navigation-tab[data-active]::after {
-  display: none;
-}
-
-.sub-navigation .sub-navigation-tab[data-active],
-.sub-navigation-menu-item[data-active] {
-  color: var(--mantine-color-blue-outline);
-}
-
-[data-mantine-color-scheme='dark'] .sub-navigation .sub-navigation-tab[data-active],
-[data-mantine-color-scheme='dark'] .sub-navigation-menu-item[data-active] {
-  color: var(--mantine-color-blue-light-color);
-}
-
-.sub-navigation .sub-navigation-panel {
-  margin-top: calc(-0.0625rem * var(--mantine-scale));
-  border: calc(0.0625rem * var(--mantine-scale)) solid var(--tab-border-color);
-  border-radius: var(--tabs-radius);
-}
-
-.sub-navigation:has(
-    > .sub-navigation-list > :first-child[data-active],
-    > .sub-navigation-list > :first-child > [data-active]
-  )
-  > .sub-navigation-panel {
-  border-top-left-radius: 0;
-}
-
-:root[data-mantine-color-scheme='light'] {
-  --mantine-color-body: #f0eff0;
-
-  /* Chart colors */
-  --chart-grid-color: rgba(0, 0, 0, 0.09);
-  --chart-tick-color: #6b7280;
-  --chart-series-1: #0891b2;
-  --chart-series-2: #d97706;
-  --chart-series-3: #7c3aed;
-  --chart-series-4: #16a34a;
-}
-
-:root[data-mantine-color-scheme='dark'] {
-  --mantine-color-anchor: var(--mantine-color-blue-4);
-  --mantine-color-blue-filled: var(--mantine-color-blue-8);
-  --mantine-color-blue-filled-hover: var(--mantine-color-blue-9);
-  --mantine-color-blue-light: rgba(34, 139, 230, 0.15);
-  --mantine-color-blue-light-color: var(--mantine-color-blue-3);
-  --mantine-color-blue-light-hover: rgba(34, 139, 230, 0.2);
-  --mantine-color-blue-outline: var(--mantine-color-blue-4);
-  --mantine-color-blue-outline-hover: rgba(77, 171, 247, 0.05);
-  --mantine-color-blue-text: var(--mantine-color-blue-4);
-  --mantine-color-body: var(--mantine-color-dark-7);
-  --mantine-color-bright: var(--mantine-color-white);
-  --mantine-color-cyan-filled: var(--mantine-color-cyan-8);
-  --mantine-color-cyan-filled-hover: var(--mantine-color-cyan-9);
-  --mantine-color-cyan-light: rgba(21, 170, 191, 0.15);
-  --mantine-color-cyan-light-color: var(--mantine-color-cyan-3);
-  --mantine-color-cyan-light-hover: rgba(21, 170, 191, 0.2);
-  --mantine-color-cyan-outline: var(--mantine-color-cyan-4);
-  --mantine-color-cyan-outline-hover: rgba(59, 201, 219, 0.05);
-  --mantine-color-cyan-text: var(--mantine-color-cyan-4);
-  --mantine-color-dark-filled: var(--mantine-color-dark-8);
-  --mantine-color-dark-filled-hover: var(--mantine-color-dark-9);
-  --mantine-color-dark-light: rgba(46, 46, 46, 0.15);
-  --mantine-color-dark-light-color: var(--mantine-color-dark-3);
-  --mantine-color-dark-light-hover: rgba(46, 46, 46, 0.2);
-  --mantine-color-dark-outline: var(--mantine-color-dark-4);
-  --mantine-color-dark-outline-hover: rgba(66, 66, 66, 0.05);
-  --mantine-color-dark-text: var(--mantine-color-dark-4);
-  --mantine-color-default: var(--mantine-color-dark-6);
-  --mantine-color-default-border: var(--mantine-color-dark-4);
-  --mantine-color-default-color: var(--mantine-color-white);
-  --mantine-color-default-hover: var(--mantine-color-dark-5);
-  --mantine-color-dimmed: var(--mantine-color-dark-2);
-  --mantine-color-disabled: var(--mantine-color-dark-6);
-  --mantine-color-disabled-border: var(--mantine-color-dark-4);
-  --mantine-color-disabled-color: var(--mantine-color-dark-3);
-  --mantine-color-error: var(--mantine-color-red-8);
-  --mantine-color-grape-filled: var(--mantine-color-grape-8);
-  --mantine-color-grape-filled-hover: var(--mantine-color-grape-9);
-  --mantine-color-grape-light: rgba(190, 75, 219, 0.15);
-  --mantine-color-grape-light-color: var(--mantine-color-grape-3);
-  --mantine-color-grape-light-hover: rgba(190, 75, 219, 0.2);
-  --mantine-color-grape-outline: var(--mantine-color-grape-4);
-  --mantine-color-grape-outline-hover: rgba(218, 119, 242, 0.05);
-  --mantine-color-grape-text: var(--mantine-color-grape-4);
-  --mantine-color-gray-filled: var(--mantine-color-gray-8);
-  --mantine-color-gray-filled-hover: var(--mantine-color-gray-9);
-  --mantine-color-gray-light: rgba(134, 142, 150, 0.15);
-  --mantine-color-gray-light-color: var(--mantine-color-gray-3);
-  --mantine-color-gray-light-hover: rgba(134, 142, 150, 0.2);
-  --mantine-color-gray-outline: var(--mantine-color-gray-4);
-  --mantine-color-gray-outline-hover: rgba(206, 212, 218, 0.05);
-  --mantine-color-gray-text: var(--mantine-color-gray-4);
-  --mantine-color-green-filled: var(--mantine-color-green-8);
-  --mantine-color-green-filled-hover: var(--mantine-color-green-9);
-  --mantine-color-green-light: rgba(64, 192, 87, 0.15);
-  --mantine-color-green-light-color: var(--mantine-color-green-3);
-  --mantine-color-green-light-hover: rgba(64, 192, 87, 0.2);
-  --mantine-color-green-outline: var(--mantine-color-green-4);
-  --mantine-color-green-outline-hover: rgba(105, 219, 124, 0.05);
-  --mantine-color-green-text: var(--mantine-color-green-4);
-  --mantine-color-indigo-filled: var(--mantine-color-indigo-8);
-  --mantine-color-indigo-filled-hover: var(--mantine-color-indigo-9);
-  --mantine-color-indigo-light: rgba(76, 110, 245, 0.15);
-  --mantine-color-indigo-light-color: var(--mantine-color-indigo-3);
-  --mantine-color-indigo-light-hover: rgba(76, 110, 245, 0.2);
-  --mantine-color-indigo-outline: var(--mantine-color-indigo-4);
-  --mantine-color-indigo-outline-hover: rgba(116, 143, 252, 0.05);
-  --mantine-color-indigo-text: var(--mantine-color-indigo-4);
-  --mantine-color-lime-filled: var(--mantine-color-lime-8);
-  --mantine-color-lime-filled-hover: var(--mantine-color-lime-9);
-  --mantine-color-lime-light: rgba(130, 201, 30, 0.15);
-  --mantine-color-lime-light-color: var(--mantine-color-lime-3);
-  --mantine-color-lime-light-hover: rgba(130, 201, 30, 0.2);
-  --mantine-color-lime-outline: var(--mantine-color-lime-4);
-  --mantine-color-lime-outline-hover: rgba(169, 227, 75, 0.05);
-  --mantine-color-lime-text: var(--mantine-color-lime-4);
-  --mantine-color-orange-filled: var(--mantine-color-orange-8);
-  --mantine-color-orange-filled-hover: var(--mantine-color-orange-9);
-  --mantine-color-orange-light: rgba(253, 126, 20, 0.15);
-  --mantine-color-orange-light-color: var(--mantine-color-orange-3);
-  --mantine-color-orange-light-hover: rgba(253, 126, 20, 0.2);
-  --mantine-color-orange-outline: var(--mantine-color-orange-4);
-  --mantine-color-orange-outline-hover: rgba(255, 169, 77, 0.05);
-  --mantine-color-orange-text: var(--mantine-color-orange-4);
-  --mantine-color-pink-filled: var(--mantine-color-pink-8);
-  --mantine-color-pink-filled-hover: var(--mantine-color-pink-9);
-  --mantine-color-pink-light: rgba(230, 73, 128, 0.15);
-  --mantine-color-pink-light-color: var(--mantine-color-pink-3);
-  --mantine-color-pink-light-hover: rgba(230, 73, 128, 0.2);
-  --mantine-color-pink-outline: var(--mantine-color-pink-4);
-  --mantine-color-pink-outline-hover: rgba(247, 131, 172, 0.05);
-  --mantine-color-pink-text: var(--mantine-color-pink-4);
-  --mantine-color-placeholder: var(--mantine-color-dark-3);
-  --mantine-color-red-filled: var(--mantine-color-red-8);
-  --mantine-color-red-filled-hover: var(--mantine-color-red-9);
-  --mantine-color-red-light: rgba(250, 82, 82, 0.15);
-  --mantine-color-red-light-color: var(--mantine-color-red-3);
-  --mantine-color-red-light-hover: rgba(250, 82, 82, 0.2);
-  --mantine-color-red-outline: var(--mantine-color-red-4);
-  --mantine-color-red-outline-hover: rgba(255, 135, 135, 0.05);
-  --mantine-color-red-text: var(--mantine-color-red-4);
-  --mantine-color-scheme: dark;
-  --mantine-color-teal-filled: var(--mantine-color-teal-8);
-  --mantine-color-teal-filled-hover: var(--mantine-color-teal-9);
-  --mantine-color-teal-light: rgba(18, 184, 134, 0.15);
-  --mantine-color-teal-light-color: var(--mantine-color-teal-3);
-  --mantine-color-teal-light-hover: rgba(18, 184, 134, 0.2);
-  --mantine-color-teal-outline: var(--mantine-color-teal-4);
-  --mantine-color-teal-outline-hover: rgba(56, 217, 169, 0.05);
-  --mantine-color-teal-text: var(--mantine-color-teal-4);
-  --mantine-color-text: var(--mantine-color-dark-0);
-  --mantine-color-violet-filled: var(--mantine-color-violet-8);
-  --mantine-color-violet-filled-hover: var(--mantine-color-violet-9);
-  --mantine-color-violet-light: rgba(121, 80, 242, 0.15);
-  --mantine-color-violet-light-color: var(--mantine-color-violet-3);
-  --mantine-color-violet-light-hover: rgba(121, 80, 242, 0.2);
-  --mantine-color-violet-outline: var(--mantine-color-violet-4);
-  --mantine-color-violet-outline-hover: rgba(151, 117, 250, 0.05);
-  --mantine-color-violet-text: var(--mantine-color-violet-4);
-  --mantine-color-yellow-filled: var(--mantine-color-yellow-8);
-  --mantine-color-yellow-filled-hover: var(--mantine-color-yellow-9);
-  --mantine-color-yellow-light: rgba(250, 176, 5, 0.15);
-  --mantine-color-yellow-light-color: var(--mantine-color-yellow-3);
-  --mantine-color-yellow-light-hover: rgba(250, 176, 5, 0.2);
-  --mantine-color-yellow-outline: var(--mantine-color-yellow-4);
-  --mantine-color-yellow-outline-hover: rgba(255, 212, 59, 0.05);
-  --mantine-color-yellow-text: var(--mantine-color-yellow-4);
-  --mantine-primary-color-contrast: var(--mantine-color-white);
-
-  /* Chart colors */
-  --chart-grid-color: rgba(255, 255, 255, 0.08);
-  --chart-tick-color: #9ca3af;
-  --chart-series-1: #22d3ee;
-  --chart-series-2: #facc15;
-  --chart-series-3: #a78bfa;
-  --chart-series-4: #4ade80;
-}
-
-:root[data-mantine-color-scheme='dark'][data-theme-variant='pure-black'] {
-  --mantine-color-dark-4: #2a2a2a;
-  --mantine-color-dark-5: #1f1f1f;
-  --mantine-color-dark-6: #141414;
-  --mantine-color-dark-7: #000000;
-  --mantine-color-dark-8: #000000;
-  --mantine-color-dark-9: #000000;
-  --mantine-color-body: #000000;
-  --mantine-color-dark-light: rgba(255, 255, 255, 0.06);
-  --mantine-color-dark-light-hover: rgba(255, 255, 255, 0.1);
-
-  .hljs {
-    background: #0a0a0a;
-  }
-}
-
-/* containment on body stops its background propagating to the canvas, so html paints it */
-html {
-  scrollbar-gutter: stable;
-  background-color: var(--mantine-color-body, #242424);
-}
-
-body {
-  @apply font-sans;
-  background-color: var(--mantine-color-body, #242424);
-  color: var(--mantine-color-text);
-  container-type: inline-size;
-  container-name: page;
-}
-
-/* fallback container for portaled content; .page-container nests inside it per window */
-.page-container {
-  container-type: inline-size;
-  container-name: page;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-medium tracking-normal;
-}
-
-p {
-  @apply leading-snug font-sans;
-  color: var(--mantine-color-text);
-}
-
-form {
-  @apply m-0;
-}
-
-textarea,
-select,
-input,
-button,
-button:focus,
-button:focus-visible {
-  @apply outline-none;
-}
-
-strong {
-  @apply font-semibold;
-}
-
-.monaco-editor .find-widget > .button.codicon-widget-close {
-  box-sizing: content-box;
-}
-
-.monaco-editor .findOptionsWidget {
-  top: 10px !important;
-}
-
-.workbench-hover-container {
-  width: max-content;
-}
-
-[data-mantine-color-scheme='dark'] {
-  .hljs {
-    background: #2b2b2b;
-    color: #f8f8f2;
-  }
-  .hljs-comment,
-  .hljs-quote {
-    color: #d4d0ab;
-  }
-  .hljs-deletion,
-  .hljs-name,
-  .hljs-regexp,
-  .hljs-selector-class,
-  .hljs-selector-id,
-  .hljs-tag,
-  .hljs-template-variable,
-  .hljs-variable {
-    color: #ffa07a;
-  }
-  .hljs-built_in,
-  .hljs-link,
-  .hljs-literal,
-  .hljs-meta,
-  .hljs-number,
-  .hljs-params,
-  .hljs-type {
-    color: #f5ab35;
-  }
-  .hljs-attribute {
-    color: gold;
-  }
-  .hljs-addition,
-  .hljs-bullet,
-  .hljs-string,
-  .hljs-symbol {
-    color: #abe338;
-  }
-  .hljs-section,
-  .hljs-title {
-    color: #00e0e0;
-  }
-  .hljs-keyword,
-  .hljs-selector-tag {
-    color: #dcc6e0;
-  }
-}
-
-[data-combobox-disabled]:has(.select-load-more) {
-  opacity: 1;
-  cursor: default;
-}
-
-[data-combobox-disabled]:has(.select-load-more) > span {
-  flex: 1;
-}
+/* ------------------------------------------------------------------ */
+/*  Motion — brief, spring-like entrances (HIG: motion)               */
+/* ------------------------------------------------------------------ */
 
 .context-menu-dropdown {
   transform-origin: top;
@@ -635,12 +965,12 @@ strong {
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px) scale(0.995);
   }
 }
 
 .page-enter {
-  animation: page-enter 250ms ease-out backwards;
+  animation: page-enter 320ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -658,4 +988,82 @@ html[data-animations='off'] *::before,
 html[data-animations='off'] *::after {
   transition-duration: 0.01ms !important;
   transition-delay: 0s !important;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Code blocks — Xcode-flavoured syntax highlighting (dark)         */
+/* ------------------------------------------------------------------ */
+.monaco-editor .find-widget > .button.codicon-widget-close {
+  box-sizing: content-box;
+}
+
+.monaco-editor .findOptionsWidget {
+  top: 10px !important;
+}
+
+.workbench-hover-container {
+  width: max-content;
+}
+
+[data-mantine-color-scheme='light'] {
+  .hljs {
+    background: var(--apple-bg-elevated);
+    color: #1d1d1f;
+  }
+}
+
+[data-mantine-color-scheme='dark'] {
+  .hljs {
+    background: #1c1c1e;
+    color: #f5f5f7;
+  }
+  .hljs-comment,
+  .hljs-quote {
+    color: #98989d;
+  }
+  .hljs-deletion,
+  .hljs-name,
+  .hljs-regexp,
+  .hljs-selector-class,
+  .hljs-selector-id,
+  .hljs-tag,
+  .hljs-template-variable,
+  .hljs-variable {
+    color: #ff6961;
+  }
+  .hljs-built_in,
+  .hljs-link,
+  .hljs-literal,
+  .hljs-meta,
+  .hljs-number,
+  .hljs-params,
+  .hljs-type {
+    color: #ffb340;
+  }
+  .hljs-attribute {
+    color: #ffd60a;
+  }
+  .hljs-addition,
+  .hljs-bullet,
+  .hljs-string,
+  .hljs-symbol {
+    color: #30d158;
+  }
+  .hljs-section,
+  .hljs-title {
+    color: #64d2ff;
+  }
+  .hljs-keyword,
+  .hljs-selector-tag {
+    color: #da8fff;
+  }
+}
+
+[data-combobox-disabled]:has(.select-load-more) {
+  opacity: 1;
+  cursor: default;
+}
+
+[data-combobox-disabled]:has(.select-load-more) > span {
+  flex: 1;
 }

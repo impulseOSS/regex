@@ -1,5 +1,5 @@
 import type { HookableComponentBase } from 'shared';
-import { faCircle, faPalette, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faAppleWhole, faCircleHalfStroke, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { type CSSVariablesResolver, type MantineThemeOverride } from '@mantine/core';
 import type { IconLike } from '@/elements/data-display/Icon.tsx';
 import type { LazyString } from '@/lib/lazy.ts';
@@ -78,20 +78,40 @@ export interface ThemeVariantCategory {
   category?: string;
 }
 
-export const DEFAULT_THEME_VARIANT = 'standard';
+export const DEFAULT_THEME_VARIANT = 'apple';
+
+/* Graphite — the neutral accent option, mirroring the macOS accent color setting. */
+const graphiteStylesheet = `
+:root[data-mantine-color-scheme='light'] {
+  --apple-accent: #6e6e73;
+  --apple-accent-soft: rgba(110, 110, 115, 0.14);
+  --apple-accent-soft-hover: rgba(110, 110, 115, 0.22);
+  --apple-accent-text: #4a4a4f;
+  --apple-focus-ring: rgba(110, 110, 115, 0.45);
+}
+:root[data-mantine-color-scheme='dark'] {
+  --apple-accent: #98989d;
+  --apple-accent-soft: rgba(152, 152, 157, 0.2);
+  --apple-accent-soft-hover: rgba(152, 152, 157, 0.28);
+  --apple-accent-text: #d1d1d6;
+  --apple-focus-ring: rgba(152, 152, 157, 0.55);
+}
+`;
 
 const BUILTIN_THEME_VARIANTS: ThemeVariantDefinition[] = [
   {
     id: DEFAULT_THEME_VARIANT,
-    label: () => getTranslations().t('elements.sidebar.button.themeStandard', {}),
-    icon: faPalette,
+    label: () => getTranslations().t('elements.sidebar.button.themeApple', {}),
+    icon: faAppleWhole,
     schemes: ['light', 'dark'],
   },
   {
-    id: 'pure-black',
-    label: () => getTranslations().t('elements.sidebar.button.themePureBlack', {}),
-    icon: faCircle,
-    schemes: ['dark'],
+    id: 'graphite',
+    label: () => getTranslations().t('elements.sidebar.button.themeGraphite', {}),
+    icon: faCircleHalfStroke,
+    schemes: ['light', 'dark'],
+    mantineTheme: { primaryColor: 'gray', primaryShade: { light: 7, dark: 5 } },
+    stylesheets: [() => Promise.resolve({ default: graphiteStylesheet })],
   },
 ];
 

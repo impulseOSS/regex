@@ -49,7 +49,11 @@ export default function QuickActionsTrigger() {
       leftSection={<FontAwesomeIcon icon={faMagnifyingGlass} size='sm' />}
       rightSection={hint ? <Kbd size='xs'>{hint}</Kbd> : undefined}
       onClick={() => setOpen(true)}
-      styles={{ label: { width: '100%', color: 'var(--mantine-color-dimmed)' } }}
+      styles={{
+        root: { borderRadius: '10px' },
+        section: { color: 'var(--apple-text-secondary)' },
+        label: { width: '100%', color: 'var(--apple-text-secondary)', fontWeight: 400, textAlign: 'start' },
+      }}
     >
       {t('elements.quickActions.trigger', {})}
     </Button>

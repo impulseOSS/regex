@@ -96,17 +96,17 @@ const getToastPositionClasses = (position: z.infer<typeof userToastPosition>) =>
 const getToastPositionInitial = (position: z.infer<typeof userToastPosition>) => {
   switch (position) {
     case 'top_left':
-      return { opacity: 0, x: -50, y: 0 };
+      return { opacity: 0, x: -50, y: 0, scale: 0.9 };
     case 'top_center':
-      return { opacity: 0, x: 0, y: -75 };
+      return { opacity: 0, x: 0, y: -75, scale: 0.9 };
     case 'top_right':
-      return { opacity: 0, x: 50, y: 0 };
+      return { opacity: 0, x: 50, y: 0, scale: 0.9 };
     case 'bottom_left':
-      return { opacity: 0, x: -50, y: 0 };
+      return { opacity: 0, x: -50, y: 0, scale: 0.9 };
     case 'bottom_center':
-      return { opacity: 0, x: 0, y: 75 };
+      return { opacity: 0, x: 0, y: 75, scale: 0.9 };
     case 'bottom_right':
-      return { opacity: 0, x: 50, y: 0 };
+      return { opacity: 0, x: 50, y: 0, scale: 0.9 };
   }
 };
 
@@ -310,10 +310,10 @@ const ToastProvider: FC<{ children: ReactNode }> = ({ children }) => {
                 <m.div
                   key={`toast_${toast.id}`}
                   initial={getToastPositionInitial(toastPosition)}
-                  animate={{ opacity: 1, x: 0, y: 0 }}
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   exit={getToastPositionInitial(toastPosition)}
-                  transition={{ duration: 0.3 }}
-                  className='w-72'
+                  transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+                  className='w-80'
                 >
                   <div className='relative mt-2'>
                     <Notification

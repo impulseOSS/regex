@@ -29,11 +29,11 @@ function TitleCard({
   rightSection,
 }: TitleCardProps) {
   return (
-    <Card withBorder radius='md' p={0} className={className}>
+    <Card radius='lg' p={0} className={className}>
       <Group
         id='title-card-header'
-        className={classNames('bg-(--mantine-color-default) light:bg-(--mantine-color-gray-0)', titleClassName)}
-        style={{ borderBottom: '1px solid var(--mantine-color-default-border)' }}
+        className={classNames(titleClassName)}
+        style={{ borderBottom: '0.5px solid var(--apple-separator)' }}
         gap='sm'
         px='md'
         py='sm'
@@ -42,23 +42,23 @@ function TitleCard({
         {icon && (
           <Box
             id='title-card-icon'
-            className={classNames(
-              'bg-(--mantine-color-default-hover) light:bg-(--mantine-color-gray-2)',
-              iconClassName,
-            )}
+            className={classNames(iconClassName)}
             style={{
               width: 28,
               height: 28,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              borderRadius: 6,
+              borderRadius: 8,
+              backgroundColor: 'var(--apple-fill)',
+              color: 'var(--apple-text-secondary)',
+              fontSize: '0.875rem',
             }}
           >
             <Icon icon={icon} />
           </Box>
         )}
-        <Title order={5} fw={600}>
+        <Title order={5} fw={590} className='tracking-[-0.01em]!'>
           {title}
         </Title>
         {rightSection}

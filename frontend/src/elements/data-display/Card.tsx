@@ -19,6 +19,8 @@ export interface CardProps extends MantineCardProps {
   progressMargin?: MantineSpacing;
 }
 
+/* Apple card: an elevated grouped-background surface — hairline border,
+ * soft diffuse shadow, continuous corners (HIG: materials, dark mode). */
 const Card = forwardRef<HTMLDivElement, CardProps & ComponentProps<'div'>>(
   (
     {
@@ -42,21 +44,22 @@ const Card = forwardRef<HTMLDivElement, CardProps & ComponentProps<'div'>>(
         ref={ref}
         className={classNames(
           'relative',
+          'bg-(--apple-bg-elevated)! border-[0.5px]! border-(--apple-hairline)! shadow-(--apple-shadow-sm)',
           className,
-          hoverable && 'transition-all! duration-190 hover:bg-white/2! hover:light:bg-black/3! cursor-pointer',
+          hoverable &&
+            'transition-[background-color,box-shadow,transform]! duration-200 ease-(--apple-ease) hover:bg-(--apple-bg-elevated-2)! hover:shadow-(--apple-shadow-md) cursor-pointer active:scale-[0.995]',
         )}
         pl={typeof pl === 'number' && leftStripeClassName ? pl + 4 : leftStripeClassName ? 20 : pl}
-        radius='md'
-        withBorder
+        radius='lg'
         {...rest}
       >
         {leftStripeClassName && (
-          <div className={classNames('absolute left-0 top-0 h-full w-1 mr-1', leftStripeClassName)} />
+          <div className={classNames('absolute left-0 top-0 h-full w-1 mr-1 rounded-l-2xl', leftStripeClassName)} />
         )}
         {children}
         {percent !== null && (
           <MantineCard.Section mt={progressMargin}>
-            <Progress value={percent} color={progressColor} size='sm' radius={0} transitionDuration={400} />
+            <Progress value={percent} color={progressColor} size='sm' radius='xl' transitionDuration={400} />
           </MantineCard.Section>
         )}
       </MantineCard>
