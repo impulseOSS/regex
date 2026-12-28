@@ -743,9 +743,6 @@
             "allServers": {
               "title": "Tüm Sunucular",
               "page": {
-                "input": {
-                  "showOtherUsersServers": "Diğer kullanıcıların sunucularını göster"
-                },
                 "modal": {
                   "addToServerGroup": {
                     "title": "{server} Sunucusunu Gruba Ekle",

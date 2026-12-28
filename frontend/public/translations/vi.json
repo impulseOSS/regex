@@ -1821,9 +1821,6 @@
             "allServers": {
               "title": "Tất Cả Máy Chủ",
               "page": {
-                "input": {
-                  "showOtherUsersServers": "Hiển thị máy chủ của người dùng khác"
-                },
                 "modal": {
                   "addToServerGroup": {
                     "title": "Thêm {server} vào Nhóm Máy Chủ",
@@ -1987,7 +1984,6 @@
               "title": "Tùy chọn",
               "form": {
                 "toastPosition": "Vị trí thông báo",
-                "startOnGroupedServers": "Bắt đầu trên trang Nhóm Máy Chủ",
                 "redactAddresses": "Ẩn địa chỉ máy chủ (nỗ lực tối đa, dành cho chia sẻ màn hình)",
                 "animations": "Bật hiệu ứng chuyển động giao diện"
               }

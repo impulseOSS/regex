@@ -32,8 +32,7 @@ export default function DashboardHome() {
       <SubNavigation
         baseUrl='/'
         items={tabs.sort(
-          (a, b) =>
-            Number(b.link === tabPath(defaultServersTab)) - Number(a.link === tabPath(defaultServersTab)),
+          (a, b) => Number(b.link === tabPath(defaultServersTab)) - Number(a.link === tabPath(defaultServersTab)),
         )}
       >
         <Outlet />
