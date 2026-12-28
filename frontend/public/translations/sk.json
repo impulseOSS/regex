@@ -815,9 +815,6 @@
             "allServers": {
               "title": "Všetky servery",
               "page": {
-                "input": {
-                  "showOtherUsersServers": "Zobraziť servery iných používateľov"
-                },
                 "modal": {
                   "addToServerGroup": {
                     "title": "Pridať {server} do skupiny serverov",

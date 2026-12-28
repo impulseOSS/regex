@@ -1227,9 +1227,6 @@
             "allServers": {
               "title": "所有伺服器",
               "page": {
-                "input": {
-                  "showOtherUsersServers": "顯示其他使用者的伺服器"
-                },
                 "modal": {
                   "addToServerGroup": {
                     "title": "將 {server} 加入伺服器群組",
